@@ -1,0 +1,26 @@
+# Generated and downloaded data: rebuild with scripts/make_datasets.py.
+# CTC data must not be redistributed, so it never goes in git.
+data/
+
+# Build outputs
+build/
+build-*/
+*.exe
+*.o
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Plots: commit figures used in the report with  git add -f figures/<name>.png
+figures/*
+!figures/README.md
+
+# Archives and editor clutter
+*.zip
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

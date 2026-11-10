@@ -1,0 +1,4 @@
+numpy>=1.22
+tifffile>=2022.5   # ctc_to_seq.py (reading CTC label masks)
+imagecodecs        # CTC TIFFs are LZW-compressed; tifffile needs this to decode them
+matplotlib>=3.5    # plot_seq.py only

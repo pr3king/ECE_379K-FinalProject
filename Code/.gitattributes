@@ -1,0 +1,6 @@
+# Windows and Lonestar6 (Linux) share this repo: store text with LF line endings.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.png binary
+*.pdf binary
