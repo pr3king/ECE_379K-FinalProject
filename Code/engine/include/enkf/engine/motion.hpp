@@ -54,25 +54,40 @@ ENKF_HD inline Philox4 philox_track(uint64_t seed, uint32_t frame, uint32_t inde
     return philox4x32_10(ctr, static_cast<uint32_t>(seed), static_cast<uint32_t>(seed >> 32));
 }
 
-// Four independent N(0, 1) floats from one Philox output (two Box-Muller pairs).
-// Uses 24 bits per uniform so the float conversion is exact; |z| <= 5.77.
+// Box-Muller uses 24 bits per uniform so the float conversion is exact.
+struct Normal2 {
+    float x, y;
+};
+
 struct Normal4 {
     float v[4];
 };
 
-ENKF_HD inline Normal4 normals4(const Philox4& r) {
+ENKF_HD inline Normal2 normal_pair(uint32_t first, uint32_t second) {
     const float inv24 = 5.9604644775390625e-8f;  // 2^-24
     const float two_pi = 6.2831853071795865f;
-    Normal4 out;
-    for (int k = 0; k < 2; ++k) {
-        const float u1 = static_cast<float>((r.v[2 * k] >> 8) + 1u) * inv24;  // (0, 1]
-        const float u2 = static_cast<float>(r.v[2 * k + 1] >> 8) * inv24;     // [0, 1)
-        const float rad = sqrtf(-2.0f * logf(u1));
-        const float th = two_pi * u2;
-        out.v[2 * k] = rad * cosf(th);
-        out.v[2 * k + 1] = rad * sinf(th);
+    const float u1 = static_cast<float>((first >> 8) + 1u) * inv24;  // (0, 1]
+    const float u2 = static_cast<float>(second >> 8) * inv24;        // [0, 1)
+    const float rad = sqrtf(-2.0f * logf(u1));
+    const float th = two_pi * u2;
+    return {rad * cosf(th), rad * sinf(th)};
+}
+
+ENKF_HD inline Normal2 normals2(const Philox4& r) { return normal_pair(r.v[0], r.v[1]); }
+
+ENKF_HD inline Normal4 normals4(const Philox4& r) {
+    const auto a = normals2(r), b = normal_pair(r.v[2], r.v[3]);
+    return {{a.x, a.y, b.x, b.y}};
+}
+
+template <class Model>
+ENKF_HD inline Normal4 process_noise(const Philox4& r) {
+    if constexpr (Model::N == ModelCV::N) {
+        const auto a = normals2(r);
+        return {{a.x, a.y, 0.f, 0.f}};
+    } else {
+        return normals4(r);
     }
-    return out;
 }
 
 // One step of the motion model for one ensemble member, in place.

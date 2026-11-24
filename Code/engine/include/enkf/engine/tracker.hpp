@@ -38,6 +38,7 @@
 #pragma once
 
 #include <enkf/detector.hpp>  // Measurements
+#include <enkf/engine/cache_aligned.hpp>
 #include <enkf/engine/config.hpp>
 #include <enkf/engine/filters.hpp>
 #include <enkf/engine/matcher.hpp>
@@ -108,7 +109,7 @@ public:
 // True if going from `a` to `b` needs a new tracker rather than a live update.
 inline bool needs_rebuild(const TrackerConfig& a, const TrackerConfig& b) {
     return a.filter != b.filter || a.model != b.model || a.ensemble_size != b.ensemble_size ||
-           a.seed != b.seed;
+           a.seed != b.seed || a.cuda_kernel != b.cuda_kernel;
 }
 
 // ------------------------------------------------------------------------
@@ -124,26 +125,40 @@ public:
         : M_(c.ensemble_size), mp_{c.accel_std, c.turn_noise, c.turn_persistence},
           ip_{c.init_pos_std, c.init_vel_std, c.init_turn_std}, r_(c.filter_sigma), seed_(c.seed) {
         if (M_ < 2) throw std::invalid_argument("ensemble_size must be >= 2");
+        constexpr size_t floats_per_line = cache_line_bytes / sizeof(float);
+        const size_t values = N * static_cast<size_t>(M_);
+        slot_stride_ = (values + floats_per_line - 1) / floats_per_line * floats_per_line;
     }
     void set_params(const TrackerConfig& c) {
         mp_ = MotionParams{c.accel_std, c.turn_noise, c.turn_persistence};
         ip_ = InitParams{c.init_pos_std, c.init_vel_std, c.init_turn_std};
         r_ = c.filter_sigma;
     }
-    void resize(size_t slots) { ens_.resize(slots * N * static_cast<size_t>(M_)); }
+    void resize(size_t slots) {
+        if (slots > ens_.max_size() / slot_stride_) throw std::length_error("CPU ensemble is too large");
+        ens_.resize(slots * slot_stride_);
+        means_.resize(slots);
+    }
     void init(size_t s, float zx, float zy, uint32_t frame, uint32_t uid) {
-        enkf_init<Model>(block(s), layout(), zx, zy, ip_, seed_, frame, uid);
+        means_[s] = enkf_init<Model>(block(s), layout(), zx, zy, ip_, seed_, frame, uid);
     }
-    void predict(size_t s, uint32_t frame, uint32_t uid) {
-        enkf_forecast<Model>(block(s), layout(), mp_, seed_, frame, uid);
+    PosStats predict(size_t s, uint32_t frame, uint32_t uid) {
+        const PosStats ps = enkf_forecast<Model>(block(s), layout(), mp_, seed_, frame, uid);
+        means_[s] = {ps.mx, ps.my};
+        return ps;
     }
-    PosStats position(size_t s) const { return enkf_position_stats(block(s), layout()); }
-    void update(size_t s, float zx, float zy, uint32_t frame, uint32_t uid) {
+    FilterPoint update(size_t s, float zx, float zy, uint32_t frame, uint32_t uid) {
         thread_local std::vector<float> scratch;  // one per OpenMP thread
         if (scratch.size() < 2 * static_cast<size_t>(M_)) scratch.resize(2 * static_cast<size_t>(M_));
-        enkf_analysis<N>(block(s), layout(), zx, zy, r_, seed_, frame, uid, scratch.data());
+        const FilterPoint xy = enkf_analysis<N>(block(s), layout(), zx, zy, r_, seed_, frame, uid,
+                                               scratch.data());
+        means_[s] = xy;
+        return xy;
     }
-    void mean_xy(size_t s, float& x, float& y) const { enkf_mean_xy(block(s), layout(), x, y); }
+    void mean_xy(size_t s, float& x, float& y) const {
+        x = means_[s].x;
+        y = means_[s].y;
+    }
     bool members(size_t s, std::vector<float>& xs, std::vector<float>& ys) const {
         const float* b = block(s);
         xs.assign(b, b + M_);
@@ -156,14 +171,16 @@ public:
 
 private:
     EnsLayout layout() const { return EnsLayout{M_, M_, 1}; }
-    float* block(size_t s) { return ens_.data() + s * N * static_cast<size_t>(M_); }
-    const float* block(size_t s) const { return ens_.data() + s * N * static_cast<size_t>(M_); }
+    float* block(size_t s) { return ens_.data() + s * slot_stride_; }
+    const float* block(size_t s) const { return ens_.data() + s * slot_stride_; }
     int M_;
+    size_t slot_stride_;
     MotionParams mp_;
     InitParams ip_;
     float r_;
     uint64_t seed_;
-    std::vector<float> ens_;
+    std::vector<float, CacheAlignedAllocator<float>> ens_;
+    std::vector<FilterPoint> means_;
 };
 
 class KalmanCvPolicy {
@@ -179,8 +196,10 @@ public:
     }
     void resize(size_t slots) { st_.resize(slots); }
     void init(size_t s, float zx, float zy, uint32_t, uint32_t) { kf_init(st_[s], zx, zy, ip_); }
-    void predict(size_t s, uint32_t, uint32_t) { kf_predict(st_[s], mp_); }
-    PosStats position(size_t s) const { return kf_position_stats(st_[s]); }
+    PosStats predict(size_t s, uint32_t, uint32_t) {
+        kf_predict(st_[s], mp_);
+        return kf_position_stats(st_[s]);
+    }
     void update(size_t s, float zx, float zy, uint32_t, uint32_t) { kf_update(st_[s], zx, zy, r_); }
     void mean_xy(size_t s, float& x, float& y) const {
         x = st_[s].x[0];
@@ -236,6 +255,7 @@ public:
         cfg_.model = keep.model;
         cfg_.ensemble_size = keep.ensemble_size;
         cfg_.seed = keep.seed;
+        cfg_.cuda_kernel = keep.cuda_kernel;
         filter_.set_params(cfg_);
         nth_ = 1;
 #if defined(_OPENMP)
@@ -273,8 +293,7 @@ private:
             if constexpr (Policy::uses_cuda) {
                 ps = filter_.prediction(i);
             } else {
-                filter_.predict(s, frame, uid_[s]);
-                ps = filter_.position(s);
+                ps = filter_.predict(s, frame, uid_[s]);
             }
             const float a = ps.cxx + r2, b = ps.cxy, c = ps.cyy + r2;  // S = P_pos + R
             const float det = a * c - b * b;

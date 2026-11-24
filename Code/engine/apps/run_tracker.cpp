@@ -4,6 +4,7 @@
 //
 // Usage:
 //   run_tracker <seq_dir> [options]
+//   run_tracker --synthetic TRACKS [--data-seed N] [options]
 //
 // Detector (what the tracker is given):
 //   --sigma S            injected noise, px per axis            (default 2)
@@ -24,11 +25,12 @@
 //                        annotated tracks (recommended for real cells, with --model cv)
 //   --seed N             EnKF random seed                       (default 0)
 // Execution:
-//   --backend cpu|hybrid use CUDA for the hybrid tracker's filter (default cpu)
+//   --backend cpu|hybrid|hybrid-warp choose the filter backend (default cpu)
 //   --threads T          OpenMP threads, 0 = all                (default 0)
 //   --oracle             match by true identity (test mode)
 //   --tile K             K x K copies of the sequence (load multiplier)
-//   --frames F           only the first F frames
+//   --frames F           only the first F frames (default 36 for synthetic)
+//   --warmup N           initial frames excluded from timing (default 0)
 // Output:
 //   --csv FILE           append one result row (bench/ format)
 //   --tracks-out FILE    every track every frame: frame,uid,status,x,y,meas
@@ -41,10 +43,16 @@
 
 #include <enkf/engine.hpp>
 
+#include "synthetic_sequence.hpp"
+
+#include <algorithm>
+#include <charconv>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <iomanip>
 #include <string>
 
 namespace {
@@ -53,32 +61,53 @@ struct Args {
     std::string seq_dir;
     enkf::DetectorConfig det;
     enkf::TrackerConfig trk;
-    bool filter_sigma_set = false, init_pos_set = false;
+    bool filter_sigma_set = false;
     bool oracle = false, quiet = false, fit_motion = false;
     std::string backend = "cpu";
     uint32_t tile = 1;
-    long frames = -1;
+    uint32_t frames = 0, warmup = 0, synthetic_tracks = 0;
+    uint64_t data_seed = 1;
     std::string csv, tracks_out, meas_out;
 };
 
 [[noreturn]] void usage(const char* argv0) {
     std::fprintf(stderr,
-                 "usage: %s <seq_dir> [--sigma S] [--dropout P] [--det-seed N] [--filter enkf|kf]\n"
+                 "usage: %s <seq_dir|--synthetic TRACKS> [--data-seed N]\n"
+                 "       [--sigma S] [--dropout P] [--det-seed N] [--filter enkf|kf]\n"
                  "       [--model ct|cv] [--ensemble M] [--filter-sigma S] [--accel-std A]\n"
                  "       [--turn-noise W] [--init-vel-std V] [--gate G] [--recover-gate G]\n"
-                 "       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid] [--threads T]\n"
-                 "       [--oracle] [--tile K] [--frames F] [--csv FILE] [--tracks-out FILE]\n"
+                 "       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid|hybrid-warp] [--threads T]\n"
+                 "       [--oracle] [--tile K] [--frames F] [--warmup N] [--csv FILE] [--tracks-out FILE]\n"
                  "       [--meas-out FILE] [--quiet]\n",
                  argv0);
     std::exit(2);
 }
 
+template <class Integer>
+Integer unsigned_arg(const char* value, const char* name) {
+    Integer result{};
+    const char* end = value + std::strlen(value);
+    const auto parsed = std::from_chars(value, end, result);
+    if (parsed.ec != std::errc{} || parsed.ptr != end)
+        throw std::invalid_argument(std::string(name) + " requires a nonnegative integer");
+    return result;
+}
+
 Args parse(int argc, char** argv) {
-    if (argc < 2 || argv[1][0] == '-') usage(argv[0]);
+    if (argc < 2) usage(argv[0]);
     Args a;
-    a.seq_dir = argv[1];
+    int first_option = 2;
+    if (std::strcmp(argv[1], "--synthetic") == 0) {
+        if (argc < 3) usage(argv[0]);
+        a.synthetic_tracks = unsigned_arg<uint32_t>(argv[2], "--synthetic");
+        if (!a.synthetic_tracks) throw std::invalid_argument("--synthetic requires at least one track");
+        first_option = 3;
+    } else {
+        if (argv[1][0] == '-') usage(argv[0]);
+        a.seq_dir = argv[1];
+    }
     a.det.sigma = 2.0f;
-    for (int i = 2; i < argc; ++i) {
+    for (int i = first_option; i < argc; ++i) {
         const std::string k = argv[i];
         auto val = [&]() -> const char* {
             if (i + 1 >= argc) usage(argv[0]);
@@ -109,12 +138,20 @@ Args parse(int argc, char** argv) {
         else if (k == "--seed") a.trk.seed = std::strtoull(val(), nullptr, 10);
         else if (k == "--backend") {
             a.backend = val();
-            if (a.backend != "cpu" && a.backend != "hybrid") usage(argv[0]);
+            if (a.backend != "cpu" && a.backend != "hybrid" && a.backend != "hybrid-warp") usage(argv[0]);
         }
         else if (k == "--threads") a.trk.threads = std::atoi(val());
         else if (k == "--oracle") a.oracle = true;
         else if (k == "--tile") a.tile = static_cast<uint32_t>(std::atoi(val()));
-        else if (k == "--frames") a.frames = std::atol(val());
+        else if (k == "--frames") {
+            const char* value = val();
+            a.frames = std::strcmp(value, "-1") == 0 ? 0 : unsigned_arg<uint32_t>(value, "--frames");
+        }
+        else if (k == "--warmup") a.warmup = unsigned_arg<uint32_t>(val(), "--warmup");
+        else if (k == "--data-seed") {
+            if (!a.synthetic_tracks) throw std::invalid_argument("--data-seed requires --synthetic");
+            a.data_seed = unsigned_arg<uint64_t>(val(), "--data-seed");
+        }
         else if (k == "--csv") a.csv = val();
         else if (k == "--tracks-out") a.tracks_out = val();
         else if (k == "--meas-out") a.meas_out = val();
@@ -127,6 +164,9 @@ Args parse(int argc, char** argv) {
     // By default the filter assumes the true noise level (matched R).
     if (!a.filter_sigma_set) a.trk.filter_sigma = a.det.sigma > 0 ? a.det.sigma : 0.5f;
     a.trk.init_pos_std = a.trk.filter_sigma;
+    if (a.backend == "hybrid-warp") a.trk.cuda_kernel = enkf::CudaKernel::Warp;
+    if (a.synthetic_tracks)
+        a.seq_dir = "synthetic-" + std::to_string(a.synthetic_tracks) + "-seed" + std::to_string(a.data_seed);
     return a;
 }
 
@@ -138,13 +178,15 @@ std::string env_or(const char* name, const char* fallback) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    Args a = parse(argc, argv);
     try {
+        Args a = parse(argc, argv);
 #if !defined(ENKF_ENABLE_CUDA)
-        if (a.backend == "hybrid")
+        if (a.backend != "cpu")
             throw std::invalid_argument("hybrid requires a build with -DENKF_ENABLE_CUDA=ON");
 #endif
-        enkf::Sequence seq = enkf::load_sequence(a.seq_dir);
+        enkf::Sequence seq = a.synthetic_tracks
+            ? enkf::synthetic_sequence(a.trk.model, a.synthetic_tracks, a.frames ? a.frames : 36, a.data_seed)
+            : enkf::load_sequence(a.seq_dir);
         if (a.fit_motion) {
             const enkf::MotionFit fit = enkf::fit_motion(seq);
             if (fit.ok()) {
@@ -156,12 +198,13 @@ int main(int argc, char** argv) {
                             fit.accel_std, fit.init_vel_std, fit.median_speed, fit.samples);
         }
         if (a.tile > 1) seq = enkf::tile_sequence(seq, a.tile, a.tile);
-        const uint32_t T = (a.frames > 0 && static_cast<uint32_t>(a.frames) < seq.num_frames)
-                               ? static_cast<uint32_t>(a.frames)
-                               : seq.num_frames;
+        const uint32_t T = a.frames ? std::min(a.frames, seq.num_frames) : seq.num_frames;
+        if (a.warmup && a.warmup >= T)
+            throw std::invalid_argument("--warmup must leave at least one timed frame");
+        const uint32_t timed_frames = T - a.warmup;
 
 #if defined(ENKF_ENABLE_CUDA)
-        auto tracker = a.backend == "hybrid" ? enkf::make_hybrid_tracker(a.trk) : enkf::make_cpu_tracker(a.trk);
+        auto tracker = a.backend == "cpu" ? enkf::make_cpu_tracker(a.trk) : enkf::make_hybrid_tracker(a.trk);
 #else
         auto tracker = enkf::make_cpu_tracker(a.trk);
 #endif
@@ -182,8 +225,16 @@ int main(int argc, char** argv) {
         }
 
         enkf::StageTimes sum;
+        using Clock = std::chrono::steady_clock;
+        double detector_ms = 0.0, first_frame_ms = 0.0;
+        uint64_t measurements = 0, active_tracks = 0;
         for (uint32_t t = 0; t < T; ++t) {
+            const auto det_start = Clock::now();
             det.run(seq, t, a.det, meas, truth);
+            if (t >= a.warmup) {
+                detector_ms += std::chrono::duration<double, std::milli>(Clock::now() - det_start).count();
+                measurements += meas.size();
+            }
             if (a.oracle) {
                 labels.resize(meas.size());
                 for (size_t j = 0; j < meas.size(); ++j) labels[j] = enkf::truth_of(seq, truth, j).true_id;
@@ -194,11 +245,15 @@ int main(int argc, char** argv) {
             grader.score(seq, meas, truth, *tracker);
 
             const enkf::StageTimes& st = tracker->last_times();
-            sum.predict_ms += st.predict_ms;
-            sum.match_ms += st.match_ms;
-            sum.update_ms += st.update_ms;
-            sum.manage_ms += st.manage_ms;
-            sum.transfer_ms += st.transfer_ms;
+            if (t == 0) first_frame_ms = st.total();
+            if (t >= a.warmup) {
+                sum.predict_ms += st.predict_ms;
+                sum.match_ms += st.match_ms;
+                sum.update_ms += st.update_ms;
+                sum.manage_ms += st.manage_ms;
+                sum.transfer_ms += st.transfer_ms;
+                active_tracks += tracker->tracks().size();
+            }
 
             if (tracks_out.is_open())
                 for (const enkf::TrackView& v : tracker->tracks())
@@ -210,8 +265,9 @@ int main(int argc, char** argv) {
         }
 
         const enkf::GradeSummary g = grader.summary();
-        const double f = T ? static_cast<double>(T) : 1.0;
+        const double f = timed_frames ? static_cast<double>(timed_frames) : 1.0;
         const double total = sum.total() / f;
+        const double frames_per_sec = total > 0 ? 1000.0 / total : 0.0;
 
         if (!a.quiet) {
             std::printf("%s%s\n", a.seq_dir.c_str(),
@@ -232,9 +288,11 @@ int main(int argc, char** argv) {
             std::printf("    tracks started       %zu after frame 0, for %zu cells that appeared\n", g.new_tracks,
                         g.new_cells);
             std::printf("\n  time per frame (ms; tracker only, excludes detector and grading)\n");
+            std::printf("    %u timed frames, %u warmup frames, first frame %.3f ms\n",
+                        timed_frames, a.warmup, first_frame_ms);
             std::printf("    predict %.3f   match %.3f   update %.3f   manage %.3f   total %.3f\n",
                         sum.predict_ms / f, sum.match_ms / f, sum.update_ms / f, sum.manage_ms / f, total);
-            if (a.backend == "hybrid")
+            if (a.backend != "cpu")
                 std::printf("    host/device copies %.3f (included in the stages above)\n", sum.transfer_ms / f);
         } else {
             std::printf("%s %s threads=%d rmse=%.3f raw=%.3f switches=%zu coverage=%.3f new_tracks=%zu new_cells=%zu ms/frame=%.3f\n",
@@ -243,18 +301,30 @@ int main(int argc, char** argv) {
         }
 
         if (!a.csv.empty()) {
+            const std::string legacy_header =
+                "engine,filter,model,dataset,tracks,frames,ensemble_size,sigma,filter_sigma,"
+                "dropout,threads,oracle,tile,predict_ms,match_ms,update_ms,manage_ms,"
+                "transfer_ms,overhead_ms,total_ms_per_frame,rmse_px,matched_rmse_px,"
+                "raw_rmse_px,id_switches,coverage,new_tracks,new_cells,git_commit,host";
+            const std::string header = legacy_header +
+                ",timed_frames,warmup_frames,first_frame_ms,detector_ms_per_frame,frames_per_sec,"
+                "measurements_per_sec,active_tracks_per_frame,filter_seed,detector_seed";
             std::ifstream probe(a.csv);
-            const bool fresh = !probe.good() || probe.peek() == std::ifstream::traits_type::eof();
+            std::string existing_header;
+            const bool fresh = !std::getline(probe, existing_header);
+            if (!existing_header.empty() && existing_header.back() == '\r') existing_header.pop_back();
             probe.close();
+            const bool legacy = !fresh && existing_header == legacy_header && a.warmup == 0;
+            if (!fresh && !legacy && existing_header != header)
+                throw std::runtime_error("CSV header differs from this run; use a new CSV file");
             std::ofstream out(a.csv, std::ios::app);
             if (!out) throw std::runtime_error("could not open CSV " + a.csv);
-            if (fresh)
-                out << "engine,filter,model,dataset,tracks,frames,ensemble_size,sigma,filter_sigma,"
-                       "dropout,threads,oracle,tile,predict_ms,match_ms,update_ms,manage_ms,"
-                       "transfer_ms,overhead_ms,total_ms_per_frame,rmse_px,matched_rmse_px,"
-                       "raw_rmse_px,id_switches,coverage,new_tracks,new_cells,git_commit,host\n";
-            out << a.backend << ',' << enkf::to_string(a.trk.filter) << ',' << enkf::to_string(a.trk.model) << ','
-                << a.seq_dir << ',' << g.true_cells_per_frame << ',' << T << ','
+            if (fresh) out << header << '\n';
+            out << std::setprecision(10) << a.backend << ',' << enkf::to_string(a.trk.filter) << ','
+                << enkf::to_string(a.trk.model) << ',';
+            if (legacy) out << a.seq_dir;
+            else out << std::quoted(a.seq_dir, '"', '"');
+            out << ',' << g.true_cells_per_frame << ',' << T << ','
                 << (a.trk.filter == enkf::FilterKind::EnKF ? a.trk.ensemble_size : 0) << ','
                 << a.det.sigma << ',' << a.trk.filter_sigma << ',' << a.det.dropout << ','
                 << tracker->threads() << ',' << (a.oracle ? 1 : 0) << ',' << a.tile << ','
@@ -262,8 +332,12 @@ int main(int argc, char** argv) {
                 << sum.manage_ms / f << ',' << sum.transfer_ms / f << ",0," << total << ',' << g.rmse << ',' << g.matched_rmse << ','
                 << g.raw_rmse << ',' << g.id_switches << ',' << g.coverage << ',' << g.new_tracks << ','
                 << g.new_cells << ','
-                << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", env_or("COMPUTERNAME", "").c_str())
-                << '\n';
+                << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", env_or("COMPUTERNAME", "").c_str());
+            if (!legacy)
+                out << ',' << timed_frames << ',' << a.warmup << ',' << first_frame_ms << ',' << detector_ms / f
+                    << ',' << frames_per_sec << ',' << measurements / f * frames_per_sec << ',' << active_tracks / f
+                    << ',' << a.trk.seed << ',' << a.det.seed;
+            out << '\n';
             out.flush();
             if (!out) throw std::runtime_error("could not write CSV " + a.csv);
         }

@@ -9,10 +9,6 @@
 
 namespace enkf {
 
-struct FilterPoint {
-    float x, y;
-};
-
 struct FilterTrack {
     uint32_t slot, uid;
 };

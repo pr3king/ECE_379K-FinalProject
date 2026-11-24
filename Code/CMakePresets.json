@@ -1,0 +1,39 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "cpu-native",
+      "displayName": "CPU benchmark for the build machine",
+      "binaryDir": "${sourceDir}/build-cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ENKF_NATIVE": true,
+        "ENKF_BUILD_GUI": false,
+        "ENKF_DATA_BUILD_TOOLS": false,
+        "ENKF_ENABLE_CUDA": false
+      }
+    },
+    {
+      "name": "tacc-a100",
+      "displayName": "Lonestar6 A100 benchmark",
+      "inherits": "cpu-native",
+      "binaryDir": "${sourceDir}/build-tacc-a100",
+      "cacheVariables": {
+        "ENKF_ENABLE_CUDA": true,
+        "CMAKE_CUDA_ARCHITECTURES": "80"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "cpu-native",
+      "configurePreset": "cpu-native",
+      "configuration": "Release"
+    },
+    {
+      "name": "tacc-a100",
+      "configurePreset": "tacc-a100",
+      "configuration": "Release"
+    }
+  ]
+}

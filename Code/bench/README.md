@@ -9,30 +9,53 @@ track management and transfers.
 | Executable and backend | What runs inside the measurement |
 | --- | --- |
 | `bench_filter --backend cpu --threads N` | The CPU EnKF on one thread or OpenMP threads, with one preassigned observation per track per frame |
-| `bench_filter --backend cuda` | The CUDA EnKF with input and state resident on one GPU for the timed loop, with the same preassigned observations |
-| `run_tracker --backend cpu\|hybrid` | The full tracker with gated matching, track lifecycle and reporting coordinates. The hybrid backend runs EnKF math on one GPU and includes host/device copies and waits in the phase times. |
+| `bench_filter --backend cuda` | GPU-resident EnKF with one CUDA thread per track and a layout interleaved across warp lanes |
+| `bench_filter --backend cuda-warp` | GPU-resident EnKF with one warp per track, coalesced member loads, and register reductions for ensembles of 2–128 members |
+| `run_tracker --backend cpu\|hybrid\|hybrid-warp` | Full tracking with CPU matching and track management. The hybrid backends use the respective CUDA kernels and include host/device copies and waits. |
 
-Both executables exclude the GUI, input generation/loading, grading and output
-writes from their timings. The CUDA math-only benchmark skips the matching step
-by construction. A GPU implementation of matching would be a separate
-experiment if matching or the round trips dominate the hybrid run.
+`run_tracker` receives CPU-generated measurements, runs the chosen tracker
+and scores its coordinates against ground truth. Both hybrid variants do
+matching and track management on the CPU and run the filter on CUDA. The GUI
+is a separate executable for visualization. Neither benchmark needs a window,
+display server, or SSH forwarding.
 
-## Local run
+## Laptop and A100 builds
 
-From `Code/`:
+The two CMake presets use separate build directories and the same filter math.
+They require CMake 3.21 or newer. Run the commands from `Code/`.
 
 ```bash
-cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release -DENKF_BUILD_GUI=OFF
-cmake --build build-bench -j
-./build-bench/bin/bench_filter --tracks 10000 --threads 1 --repeats 3
-./build-bench/bin/bench_filter --tracks 10000 --threads 8 --repeats 3 --verify
+# Laptop, CPU only
+cmake --preset cpu-native
+cmake --build --preset cpu-native -j
+./build-cpu/bin/bench_filter --tracks 10000 --threads 1 --repeats 3
+./build-cpu/bin/bench_filter --tracks 10000 --threads 8 --repeats 3 --verify
 ```
 
-Build with `-DENKF_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80` in a separate
-build directory for an NVIDIA A100. Then run `test_hybrid_tracker` and
-`bench_filter --backend cuda --tracks 10000 --verify` on the GPU node. CUDA
-supports the EnKF with both CT and CV motion. The exact Kalman filter remains
-available on the CPU with `run_tracker --filter kf --model cv`.
+On an 8-core, 16-thread laptop, compare `--threads 8` and `--threads 16` to
+measure the effect of simultaneous multithreading. Both presets use Release
+optimization and `-march=native` with GCC or Clang on the machine that builds
+them. Build a fresh binary on each machine so its CPU flags fit that host.
+
+```bash
+# A100 compute node with the GCC, CMake, and CUDA modules loaded
+cmake --preset tacc-a100
+cmake --build --preset tacc-a100 -j
+./build-tacc-a100/bin/test_hybrid_tracker
+./build-tacc-a100/bin/bench_filter --backend cuda --tracks 10000 --verify
+./build-tacc-a100/bin/bench_filter --backend cuda-warp --tracks 10000 --verify
+```
+
+The A100 build adds the GPU filter and hybrid tracker alongside the CPU
+backend. Its CUDA kernels target `sm_80` and support both CT and CV motion.
+The exact Kalman filter is available on the CPU with
+`run_tracker --filter kf --model cv`.
+
+Use the first A100 run as your baseline. You can implement optimizations here
+and check CPU correctness and CUDA compilation before submitting. Tune
+OpenMP placement and thread counts on each machine. Measure the effect of
+CUDA changes on the A100 using the same input, compiler settings, and seed as
+the baseline.
 
 ### Workload and timing
 
@@ -51,108 +74,135 @@ available on the CPU with `run_tracker --filter kf --model cv`.
   position RMSE against synthetic truth. In the full tracker, small floating-point
   differences can change assignments near a gate or a tie, so compare RMSE,
   coverage and ID switches alongside runtime.
-- To generate track data for the full tracker, use the existing generator. It
-  keeps the number of cells fixed with reflecting boundaries and preserves
-  density as the image grows. For example, with NumPy installed:
+- `run_tracker --synthetic N` generates a fixed population in memory with
+  reflecting boundaries and approximately constant density. `--data-seed`
+  controls the ground truth. All backends with the same settings see identical
+  inputs, including the detector noise. `run_tracker PATH` still accepts the
+  existing sequence files.
 
   ```bash
-  python3 enkf_data/python/generate_synthetic.py --out data/sweep_100000_bench \
-      --tracks 100000 --frames 30 --boundary reflect --seed 1
-  ./build-bench/bin/run_tracker data/sweep_100000_bench --threads 8 --backend cpu
+  ./build-cpu/bin/run_tracker --synthetic 100000 --frames 36 --warmup 6 --threads 8 --backend cpu
   ```
 
-  Use `--backend hybrid` with the CUDA build on the same sequence. To export
-  estimated coordinates for a short run, add `--tracks-out FILE`. The full
-  tracker CSV averages all requested frames, including first-frame track
-  creation. Its `transfer_ms` is already included in the phase times and
-  `total_ms_per_frame`.
+  `--frames` is the total number of frames for `run_tracker`. `--warmup 6`
+  excludes the first six tracker steps from steady-state timing. The Slurm job
+  uses one initialization frame plus `ENKF_WARMUP` warmup frames, then times
+  `ENKF_FRAMES` frames for both benchmarks. The tracker records `first_frame_ms`
+  separately. Accuracy metrics cover all processed frames. Add `--tracks-out`
+  to export estimated coordinates for a short run.
+- Tracker time measures the step from detections to updated tracks and includes
+  matching, management, CUDA kernels, transfers and waits. Detector time is
+  reported separately. Generation, grading and output writes run outside the
+  timed tracker step. `transfer_ms` is a subset of the stage times and already
+  included in `total_ms_per_frame`.
 
 ## UT TACC Lonestar6
 
-Submit from `Code/` on Lonestar6 using your class allocation. The job requests
-one A100 node and runs both CPU and CUDA on that node. The suite uses one GPU.
-It records the software and node metadata in `environment.txt`.
+The job uses allocation `TRA25006` and requests one `gpu-a100-dev` node for up
+to 45 minutes. Submit from the repository root or `Code/`. The job loads GCC,
+CMake 3.21+, and CUDA 12+ and builds on the allocated compute node. It then
+runs the correctness checks, timing sweeps, and available profilers. Headless
+data generation and timing require zero Python packages or downloads. Python
+3.6+ is optional for the standard-library summary script. You can select the
+regular A100 queue with `sbatch -p gpu-a100` if the development queue is busy.
 See the [Lonestar6 user guide](https://docs.tacc.utexas.edu/hpc/lonestar6/).
 
 ```bash
-# Short trial
-ENKF_TRACK_COUNTS="129 1000" ENKF_THREADS="1 4" ENKF_FRAMES=5 ENKF_REPEATS=1 \
-    sbatch -A YOUR_ALLOCATION bench/lonestar6/benchmark.slurm
+# From the repository root
+sbatch Code/bench/lonestar6/benchmark.slurm
 
-# Main math sweep plus the optional full tracker comparison (NumPy needed)
-ENKF_TRACKER_SIZES="1000 10000 100000" ENKF_TRACKER_THREADS=16 \
-    sbatch -A YOUR_ALLOCATION bench/lonestar6/benchmark.slurm
+# From Code/
+sbatch bench/lonestar6/benchmark.slurm
+
+# Short timing-only trial from Code/
+ENKF_TRACK_COUNTS="129 1000" ENKF_TRACKER_SIZES="129 1000" \
+    ENKF_THREADS="1 4" ENKF_FRAMES=5 ENKF_REPEATS=1 ENKF_PROFILE=0 \
+    sbatch bench/lonestar6/benchmark.slurm
 ```
 
-The default math sweep uses 100, 1,000, 10,000 and 100,000 tracks, 64 members,
-30 timed frames, five warmup frames and three repeats. CPU thread counts are
-1, 4, 16, 32, 64 and 128, subject to the CPUs visible to the job. To study
-ensemble size, use `ENKF_ENSEMBLES="16 64 128"` with fewer track counts or
-threads. Outputs go to `$SCRATCH/enkf-<jobid>/` by default. The job prints that
-path in `enkf-<jobid>.log`. The standard outputs are `filter.csv` and, when
-enabled, `tracker.csv`. Keep the CPU and CUDA measurements from the same
-job together.
+The default uses 64 ensemble members, 30 timed frames, five warmup frames, and
+three repeats. The filter sweep uses 100, 1,000, 10,000, and 100,000 tracks. The
+full tracker uses 1,000, 10,000, and 100,000 tracks. Both sweep CPU thread counts
+of 1, 2, 4, 8, 16, 32, 64, and 128 within the job's affinity and OpenMP limits.
+The full tracker evaluates each hybrid backend at the same host thread counts
+as its CPU baseline. Both sweeps use the warp variant for sizes up to 128
+members. The job checks tracker and filter outputs against the CPU before timing.
 
-The job loads GCC, CMake and CUDA modules. You can pin versions with
-`ENKF_GCC_MODULE`, `ENKF_CMAKE_MODULE` and `ENKF_CUDA_MODULE` using the names
-reported by `module spider`. Set `ENKF_PYTHON` to a Python with NumPy when
-running full tracker datasets. For an independent CPU-only scaling job, set
-`ENKF_CUDA=OFF` and submit with `sbatch -p development`.
+`ENKF_TRACK_COUNTS` and `ENKF_TRACKER_SIZES` select workload sizes. An empty
+`ENKF_TRACKER_SIZES` runs the filter sweep only. Use `ENKF_ENSEMBLES="16 64 128"`
+to study work per track and `ENKF_THREADS` or `ENKF_TRACKER_THREADS` to limit
+the thread sweep. The script always includes one CPU thread. `ENKF_SEED`,
+`ENKF_DATA_SEED`, and `ENKF_DET_SEED` control the reproducible inputs.
+
+The job prefers `gcc/11.2.0` and `cuda/12.8`, the toolchain from the SGEMM
+lab example. It tries other visible CUDA 12.x modules if needed and checks
+the versions of the tools it actually loads. Override module selection with
+`ENKF_GCC_MODULE`, `ENKF_CMAKE_MODULE`, or `ENKF_CUDA_MODULE` if needed.
+`ENKF_CUDA=OFF sbatch -p development` with the same script runs the CPU-only
+version. The job defaults to `OMP_PLACES=cores` and `OMP_PROC_BIND=spread`.
+
+### Results to keep
+
+Files go to `$SCRATCH/enkf/results/<jobid>/` by default. The job prints the path in
+`enkf-<jobid>.log`.
+
+| Path inside the results folder | What it gives you |
+| --- | --- |
+| `cpu-only/` | CPU `filter.csv` and `tracker.csv`, correctness log, and `perf` captures when available |
+| `gpu/` | GPU-resident `filter.csv` with both kernel mappings, correctness log, and Nsight Compute captures |
+| `hybrid/` | `tracker.csv` for both hybrid variants, correctness log, and Nsight Systems captures |
+| `comparison/` | Cross-backend `filter_summary.csv` and `tracker_summary.csv` with median/min/max, throughput, efficiency, and speedup against CPU baselines |
+| `setup/` | Module load log, environment and tool versions, GPU inventory, profiler status, and the build with `compile_commands.json` |
+
+The job generates summaries when `python3` is available. You can regenerate
+them after copying the raw CSVs with `python3 bench/summarize.py RUN_DIRECTORY`.
 
 ### What to measure for the report
 
-1. **CPU scaling.** At 100,000 tracks and 64 members, plot median frame time
-   and speedup relative to one CPU thread. If scaling stalls, compare
-   `predict_ms` with `update_ms` and check OpenMP placement and the actual
-   thread counts in the CSV.
+1. **CPU strong scaling.** At a fixed track count and ensemble size, plot
+   throughput and median frame time versus threads, with min–max bars. Report
+   speedup as `T1 / Tp` and parallel efficiency as `T1 / (p × Tp)`.
 2. **GPU crossover.** At 64 members, plot median wall time against track
-   count for the serial CPU, the fastest measured CPU setting and CUDA.
-   Report the first size where CUDA beats the fastest CPU, if it does. Repeat
-   at other ensemble sizes to vary the work per track.
-3. **Full tracker.** Compare CPU and hybrid at a thread count supported by
-   your scaling results. Use the stage breakdown to see whether matching,
-   copies, or management account for the time that remains. Show the
-   tracking accuracy metrics beside the speedup.
+   count for the serial CPU, the fastest measured OpenMP setting, and both
+   CUDA mappings. At each workload use the faster CUDA result for the speedup
+   relative to the fastest OpenMP result. Repeat at other ensemble sizes to
+   vary the work per track.
+3. **Full tracker.** Compare the best hybrid with the best CPU-only tracker
+   and show the same-host-thread comparison. Plot a stage breakdown and show
+   coverage, RMSE, and ID switches beside the speedup. The summary includes an
+   Amdahl estimate `1 / (1 − f)`, where `f` is the fastest CPU tracker's timed
+   forecast-plus-update share. This estimates the ceiling when only those two
+   stages accelerate. The hybrid may also change management cost and adds
+   transfer overhead. Show transfer as a subset of stage times.
 
 ### Profilers
 
-Collect profiler runs separately from the timing sweep. On a GPU compute node,
-reload the modules from the job environment and set `bin` to the run's
-`build/bin` directory. Use `command -v nsys ncu` to see which tools are on
-the path. An interactive A100 allocation uses
-`idev -A YOUR_ALLOCATION -p gpu-a100-dev -N 1 -n 1 -t 01:00:00`.
+The job runs separate profiler passes after the timing sweep. Set
+`ENKF_PROFILE=0` for timing only. `ENKF_PROFILE_TRACKS` and
+`ENKF_PROFILE_THREADS` select the profiler case. The job checks that Nsight
+Compute can read a numeric `sm__cycles_elapsed.avg` before collecting detailed
+counters. If access is denied, it records `ERR_NVGPUCTRPERM` and continues
+with the other measurements. See `setup/profile-status.txt` for the status
+and `gpu/profiles/ncu-counter-check.log` for the counter check. Use
+`ENKF_SANITIZE=1` to add Compute Sanitizer memcheck and synccheck.
 
 ```bash
-out="$SCRATCH/enkf-<jobid>"
-bin="$out/build/bin"
-
-nsys profile --trace=cuda,osrt --sample=none --cpuctxsw=none \
-    -o "$out/resident" "$bin/bench_filter" --backend cuda \
-    --tracks 100000 --ensemble 64 --warmup 5 --frames 12
-nsys profile --trace=cuda,osrt --sample=none --cpuctxsw=none \
-    -o "$out/hybrid" "$bin/run_tracker" "$out/sweep_100000" --backend hybrid \
-    --threads 16 --frames 20
-nsys stats --report cuda_gpu_kern_sum --report cuda_gpu_mem_time_sum "$out/hybrid.nsys-rep"
-
-ncu --set basic --kernel-name 'regex:observation_kernel' --launch-skip 6 --launch-count 1 \
-    -o "$out/analysis" "$bin/bench_filter" --backend cuda \
-    --tracks 100000 --ensemble 64 --warmup 5 --frames 3
+ENKF_SANITIZE=1 ENKF_TRACK_COUNTS=10000 ENKF_TRACKER_SIZES=10000 \
+    ENKF_THREADS="1 16" ENKF_PROFILE_TRACKS=10000 \
+    sbatch bench/lonestar6/benchmark.slurm
 ```
 
-In Nsight Systems, inspect the forecast and analysis kernels, PCIe copies,
-and gaps between launches. In Nsight Compute, look at occupancy, register
-usage and memory throughput. The command skips the initialization kernel and
-the five warmup analysis launches. If hardware counters are restricted on the
-node, the Nsight Systems trace and benchmark CSV still provide timings.
-See the [Nsight Systems user guide](https://docs.nvidia.com/nsight-systems/UserGuide/)
-and [Nsight Compute CLI guide](https://docs.nvidia.com/nsight-compute/NsightComputeCli/).
-
-For a CPU counter run, use `perf stat` on the compute node if available. At a
-large track count and frame count, the filter loop dominates the process-wide
-counts. Compare `task-clock`, cycles, instructions and cache misses at one
-thread and at the thread count where scaling starts to flatten.
-
-```bash
-OMP_PLACES=cores OMP_PROC_BIND=spread perf stat -e task-clock,cycles,instructions,cache-misses \
-    "$bin/bench_filter" --backend cpu --threads 16 --tracks 100000 --ensemble 64 --frames 50
-```
+- **`perf stat`** records CPU task-clock, cycles, instructions, cache misses,
+  context switches and migrations at one thread and the selected profile
+  thread count. Counters cover the whole benchmark process, including setup.
+- **Nsight Compute** captures one steady-state forecast and update launch per
+  CUDA mapping. Use registers/thread, achieved occupancy, SM and DRAM
+  utilization, DRAM bytes, global-load sectors/request, and warp stalls to
+  explain the difference. Compare profiler results with each other and use the
+  unprofiled `filter.csv` for headline speedups. The EnKF workload includes
+  random number generation and transcendental functions, so use track updates/s
+  as the throughput unit. [Nsight Compute profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/)
+- **Nsight Systems** traces each hybrid backend. Inspect kernel execution,
+  H2D/D2H copies, CUDA synchronization, and gaps between launches. The trace
+  and job timing CSVs remain useful when hardware counters are unavailable.
+  [Nsight Systems user guide](https://docs.nvidia.com/nsight-systems/UserGuide/)

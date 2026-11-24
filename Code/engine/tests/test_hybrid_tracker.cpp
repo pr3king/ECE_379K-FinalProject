@@ -32,10 +32,11 @@ void compare(const enkf::Tracker& cpu, const enkf::Tracker& hybrid, uint32_t fra
             throw std::runtime_error("ensemble member differs after CUDA download");
 }
 
-void test(enkf::MotionModel model, bool oracle) {
+void test(enkf::MotionModel model, enkf::CudaKernel kernel, int members, bool oracle) {
     enkf::TrackerConfig cfg;
     cfg.model = model;
-    cfg.ensemble_size = 17;
+    cfg.ensemble_size = members;
+    cfg.cuda_kernel = kernel;
     cfg.threads = 2;
     cfg.max_misses = 2;
     auto cpu = enkf::make_cpu_tracker(cfg);
@@ -81,8 +82,10 @@ void test(enkf::MotionModel model, bool oracle) {
 
 int main() {
     try {
-        test(enkf::MotionModel::CT, false);
-        test(enkf::MotionModel::CV, true);
+        test(enkf::MotionModel::CT, enkf::CudaKernel::Thread, 17, false);
+        test(enkf::MotionModel::CV, enkf::CudaKernel::Thread, 17, true);
+        test(enkf::MotionModel::CT, enkf::CudaKernel::Warp, 65, false);
+        test(enkf::MotionModel::CV, enkf::CudaKernel::Warp, 128, true);
         std::cout << "CPU and CUDA hybrid tracker checks passed\n";
         return 0;
     } catch (const std::exception& e) {

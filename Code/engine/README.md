@@ -81,7 +81,7 @@ Main flags (the full list is at the top of `apps/run_tracker.cpp`):
 | `--recover-gate G`, `--max-misses N` | recovery pass for lost tracks (0 = off), and how long tracks coast |
 | `--fit-motion` | estimate Q from the sequence's annotated tracks (use with `--model cv` on real cells) |
 | `--threads T` | OpenMP threads |
-| `--backend cpu\|hybrid` | choose CPU or CUDA for EnKF math, requires the CUDA build for `hybrid` |
+| `--backend cpu\|hybrid\|hybrid-warp` | choose CPU, CUDA thread per track, or CUDA warp per track |
 | `--oracle` | match by true identity (test mode) |
 | `--tile K` | K×K copies of the sequence (load multiplier) |
 | `--csv FILE` | append a result row for `bench/` |
@@ -171,19 +171,35 @@ Comparing the defaults, fitted Q, and fitted Q without the recovery pass
 (`--recover-gate 0`) on HeLa makes a good "tuning matters" figure for the
 report.
 
-## Hybrid CUDA tracker
+## Filter performance design
 
-The ensemble state stays on the GPU. One CUDA thread processes each active
-track using the shared host/device filter math. Storage interleaves groups
-of 32 tracks so nearby threads can load the same state component and member
-from consecutive addresses. The CPU gets the forecast statistics for gating,
-sends the assigned observations to CUDA, and reads back the filtered means.
-New tracks are initialized on the device. The hybrid backend supports EnKF
-with either motion model.
+The CPU keeps each state component's ensemble members contiguous and aligns
+each track's ensemble to a 64-byte cache line. OpenMP workers accumulate
+locally, use private observation-noise buffers, and update separate track
+slots. Matcher workers append to separate cache-line-aligned buffers before
+the merge and greedy assignment. Compact result arrays can still share a
+cache line at a thread's chunk boundary.
 
-Build with `-DENKF_ENABLE_CUDA=ON` and use `run_tracker ... --backend hybrid`.
-Run `test_hybrid_tracker` on a CUDA node to compare positions, ensembles and
-track management against the CPU. See the [benchmark guide](../bench/README.md)
+On both CPU and GPU, initialization, forecast, and update accumulate the
+position mean while producing the new coordinates. Forecast covariance still
+uses centered coordinates for numerical stability. Observation noise needs
+one Box–Muller pair per member.
+
+The hybrid CUDA tracker keeps ensemble state on the device. The CPU reads
+forecast statistics for gating, uploads assigned observations, and reads
+back updated means. New tracks are initialized on the GPU. Both models work
+with two CUDA mappings:
+
+- `hybrid` maps one CUDA thread per track. Storage interleaves groups of
+  32 slots for coalesced accesses with dense track batches.
+- `hybrid-warp` maps one warp per track for ensembles of 2–128 members. Each
+  lane loads its members from contiguous component rows and retains them and
+  their observation noise in registers during update. Warp shuffles reduce
+  the statistics. Warps process independent tracks, so the kernel needs zero
+  block-wide barriers and zero global observation-noise scratch.
+
+Run `test_hybrid_tracker` on a CUDA node to compare both mappings with the CPU
+for positions, ensembles and track management. See the [benchmark guide](../bench/README.md)
 for the A100 build, standalone filter benchmark and profiling workflow.
 
 ## For the GUI

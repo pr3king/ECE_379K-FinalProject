@@ -10,7 +10,8 @@ public:
 
     explicit CudaEnkfPolicy(const TrackerConfig& cfg)
         : filter_(cfg), name_(std::string("enkf-") + to_string(cfg.model) + "-M" +
-                              std::to_string(cfg.ensemble_size)) {}
+                              std::to_string(cfg.ensemble_size) +
+                              (cfg.cuda_kernel == CudaKernel::Warp ? "-warp" : "")) {}
 
     void set_params(const TrackerConfig& cfg) { filter_.set_params(cfg); }
 

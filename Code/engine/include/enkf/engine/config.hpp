@@ -15,6 +15,7 @@ namespace enkf {
 
 enum class MotionModel { CV, CT };  // constant velocity, coordinated turn
 enum class FilterKind { EnKF, KF }; // ensemble KF, or exact KF (CV only, the reference)
+enum class CudaKernel { Thread, Warp };  // one thread or one warp per track
 
 inline const char* to_string(MotionModel m) { return m == MotionModel::CV ? "cv" : "ct"; }
 inline const char* to_string(FilterKind f) { return f == FilterKind::EnKF ? "enkf" : "kf"; }
@@ -65,6 +66,7 @@ struct TrackerConfig {
     // ---- execution ----
     int threads = 0;      // OpenMP threads; 0 = OpenMP default (usually all cores)
     uint64_t seed = 0;    // EnKF random numbers (independent of the detector's seed)
+    CudaKernel cuda_kernel = CudaKernel::Thread;
 };
 
 }  // namespace enkf

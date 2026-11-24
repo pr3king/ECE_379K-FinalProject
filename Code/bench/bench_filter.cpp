@@ -25,7 +25,7 @@ struct Args {
 };
 
 void usage(std::ostream& out) {
-    out << "usage: bench_filter [--backend cpu|cuda] [--threads N] [--model ct|cv]\n"
+    out << "usage: bench_filter [--backend cpu|cuda|cuda-warp] [--threads N] [--model ct|cv]\n"
            "       [--tracks N] [--ensemble N] [--frames N] [--warmup N]\n"
            "       [--seed N] [--repeats N] [--verify] [--csv FILE]\n"
            "Frame 0 initializes the filter; --frames counts timed frames after --warmup.\n"
@@ -55,8 +55,8 @@ Args parse(int argc, char** argv) {
         if (i + 1 == argc) throw std::invalid_argument("missing value for " + std::string(flag));
         const std::string_view value = argv[++i];
         if (flag == "--backend") {
-            if (value != "cpu" && value != "cuda")
-                throw std::invalid_argument("--backend must be cpu or cuda");
+            if (value != "cpu" && value != "cuda" && value != "cuda-warp")
+                throw std::invalid_argument("--backend must be cpu, cuda or cuda-warp");
             a.backend = value;
         } else if (flag == "--model") {
             if (value != "cv" && value != "ct")
@@ -79,10 +79,15 @@ Args parse(int argc, char** argv) {
         throw std::invalid_argument("tracks, frames, repeats and threads must be positive; ensemble must be >= 2");
     if (a.frames >= std::numeric_limits<int>::max() - a.warmup)
         throw std::invalid_argument("too many frames");
-    if (a.backend == "cuda" && a.config.threads != 1)
+    if (a.backend != "cpu" && a.config.threads != 1)
         throw std::invalid_argument("--threads controls the CPU backend");
+    if (a.backend == "cuda-warp") {
+        a.config.cuda_kernel = enkf::CudaKernel::Warp;
+        if (a.config.ensemble_size > 128)
+            throw std::invalid_argument("cuda-warp supports ensembles up to 128 members");
+    }
 #if !defined(ENKF_ENABLE_CUDA)
-    if (a.backend == "cuda")
+    if (a.backend != "cpu")
         throw std::invalid_argument("CUDA requires a build with -DENKF_ENABLE_CUDA=ON");
 #endif
 #if !defined(_OPENMP)
@@ -181,16 +186,14 @@ Result run_cpu(const Args& a, const Workload& work, int threads) {
 #pragma omp parallel for schedule(static) num_threads(threads)
 #endif
         for (int i = 0; i < a.tracks; ++i) {
-            filter.predict(i, frame, i + 1);
-            result.predictions[i] = filter.position(i);
+            result.predictions[i] = filter.predict(i, frame, i + 1);
         }
         const auto forecast_end = Clock::now();
 #if defined(_OPENMP)
 #pragma omp parallel for schedule(static) num_threads(threads)
 #endif
         for (int i = 0; i < a.tracks; ++i) {
-            filter.update(i, input[i].x, input[i].y, frame, i + 1);
-            filter.mean_xy(i, result.means[i].x, result.means[i].y);
+            result.means[i] = filter.update(i, input[i].x, input[i].y, frame, i + 1);
         }
         const auto end = Clock::now();
         return enkf::FilterRunTimes{ms(start, forecast_end), ms(forecast_end, end), 0};
@@ -280,7 +283,7 @@ int run(const Args& a) {
     for (int repeat = 0; repeat < a.repeats; ++repeat) {
         Result result;
 #if defined(ENKF_ENABLE_CUDA)
-        if (a.backend == "cuda")
+        if (a.backend != "cpu")
             result.times = enkf::run_resident_cuda_filter(a.config, a.tracks, work.observations,
                                                           a.warmup, result.means, result.predictions);
         else

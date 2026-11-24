@@ -29,6 +29,8 @@
 
 #pragma once
 
+#include <enkf/engine/cache_aligned.hpp>
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -92,6 +94,11 @@ private:
         uint8_t recovery;  // 1 = only passes the wider recovery gate
     };
 
+    // Each push_back updates the vector header. Give each worker its own line.
+    struct alignas(cache_line_bytes) CandidateBuffer {
+        std::vector<Pair> pairs;
+    };
+
     void build_grid(const std::vector<MatchTrack>& tracks, const float* mx, const float* my, size_t n) {
         minx_ = maxx_ = mx[0];
         miny_ = maxy_ = my[0];
@@ -135,7 +142,7 @@ private:
 #endif
         (void)threads;
         if (static_cast<int>(local_.size()) < nth) local_.resize(nth);
-        for (int t = 0; t < nth; ++t) local_[t].clear();
+        for (int t = 0; t < nth; ++t) local_[t].pairs.clear();
         const auto nt = static_cast<int64_t>(tracks.size());
 
 #if defined(_OPENMP)
@@ -146,7 +153,7 @@ private:
 #if defined(_OPENMP)
             tid = omp_get_thread_num();
 #endif
-            std::vector<Pair>& out = local_[tid];
+            std::vector<Pair>& out = local_[tid].pairs;
 #if defined(_OPENMP)
 #pragma omp for schedule(dynamic, 256)
 #endif
@@ -180,14 +187,20 @@ private:
             }
         }
         pairs_.clear();
-        for (int t = 0; t < nth; ++t) pairs_.insert(pairs_.end(), local_[t].begin(), local_[t].end());
+        size_t total = 0;
+        for (int t = 0; t < nth; ++t) total += local_[t].pairs.size();
+        pairs_.reserve(total);
+        for (int t = 0; t < nth; ++t) {
+            const auto& candidates = local_[t].pairs;
+            pairs_.insert(pairs_.end(), candidates.begin(), candidates.end());
+        }
     }
 
     float minx_ = 0, maxx_ = 0, miny_ = 0, maxy_ = 0, cell_ = 1;
     int64_t nx_ = 1, ny_ = 1;
     std::vector<float> radii_;
     std::vector<uint32_t> start_, fill_, cell_of_, items_;
-    std::vector<std::vector<Pair>> local_;
+    std::vector<CandidateBuffer> local_;
     std::vector<Pair> pairs_;
     size_t recovered_ = 0;
 };

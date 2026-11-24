@@ -3,7 +3,7 @@
 // Two filters, both operating on ONE track at a time:
 //
 //   EnKF  (stochastic ensemble Kalman filter with perturbed observations)
-//         enkf_init, enkf_forecast, enkf_position_stats, enkf_analysis
+//         enkf_init, enkf_forecast, enkf_analysis
 //   KF    (exact Kalman filter, constant-velocity model only)
 //         kf_init, kf_predict, kf_position_stats, kf_update
 //
@@ -45,70 +45,89 @@ struct PosStats {
     float cxx, cxy, cyy;   // covariance
 };
 
+struct FilterPoint {
+    float x, y;
+};
+
 // ------------------------------------------------------------------------
 // EnKF
 // ------------------------------------------------------------------------
 
 // New track at measurement (zx, zy): members spread around it, unknown velocity.
 template <class Model>
-ENKF_HD inline void enkf_init(float* ens, EnsLayout L, float zx, float zy, const InitParams& ip,
-                              uint64_t seed, uint32_t frame, uint32_t uid) {
+ENKF_HD inline void enkf_init_member(float* s, float zx, float zy, const InitParams& ip,
+                                     uint64_t seed, uint32_t frame, uint32_t uid, uint32_t m) {
+    const Normal4 a = normals4(philox_track(seed, frame, m, kStreamEnkfInit, uid));
+    s[0] = zx + ip.pos_std * a.v[0];
+    s[1] = zy + ip.pos_std * a.v[1];
+    s[2] = ip.vel_std * a.v[2];
+    s[3] = ip.vel_std * a.v[3];
+    if constexpr (Model::N == 5) {
+        const Normal2 b = normals2(philox_track(seed, frame, m | 0x80000000u, kStreamEnkfInit, uid));
+        s[4] = ip.turn_std * b.x;
+    }
+}
+
+template <class Model>
+ENKF_HD inline FilterPoint enkf_init(float* ens, EnsLayout L, float zx, float zy, const InitParams& ip,
+                                     uint64_t seed, uint32_t frame, uint32_t uid) {
     constexpr int N = Model::N;
+    FilterPoint sum{};
     for (int m = 0; m < L.M; ++m) {
-        const Normal4 a =
-            normals4(philox_track(seed, frame, static_cast<uint32_t>(m), kStreamEnkfInit, uid));
         float s[N];
-        s[0] = zx + ip.pos_std * a.v[0];
-        s[1] = zy + ip.pos_std * a.v[1];
-        s[2] = ip.vel_std * a.v[2];
-        s[3] = ip.vel_std * a.v[3];
-        if constexpr (N == 5) {
-            const Normal4 b = normals4(philox_track(
-                seed, frame, static_cast<uint32_t>(m) | 0x80000000u, kStreamEnkfInit, uid));
-            s[N - 1] = ip.turn_std * b.v[0];
-        }
+        enkf_init_member<Model>(s, zx, zy, ip, seed, frame, uid, m);
+        sum.x += s[0];
+        sum.y += s[1];
         for (int d = 0; d < N; ++d) ens[d * L.stride_d + m * L.stride_m] = s[d];
     }
+    return {sum.x / L.M, sum.y / L.M};
 }
 
 // Forecast: push every member through the motion model with its own noise.
 template <class Model>
-ENKF_HD inline void enkf_forecast(float* ens, EnsLayout L, const MotionParams& p, uint64_t seed,
-                                  uint32_t frame, uint32_t uid) {
+ENKF_HD inline PosStats enkf_forecast(float* ens, EnsLayout L, const MotionParams& p, uint64_t seed,
+                                     uint32_t frame, uint32_t uid) {
     constexpr int N = Model::N;
+    float sx = 0.f, sy = 0.f;
     for (int m = 0; m < L.M; ++m) {
         float s[N];
         for (int d = 0; d < N; ++d) s[d] = ens[d * L.stride_d + m * L.stride_m];
-        const Normal4 w =
-            normals4(philox_track(seed, frame, static_cast<uint32_t>(m), kStreamEnkfProcess, uid));
+        const Normal4 w = process_noise<Model>(philox_track(seed, frame, m, kStreamEnkfProcess, uid));
         propagate<Model>(s, w, p);
+        sx += s[0];
+        sy += s[1];
         for (int d = 0; d < N; ++d) ens[d * L.stride_d + m * L.stride_m] = s[d];
     }
-}
-
-// Ensemble mean and covariance of position (state rows 0 and 1).
-ENKF_HD inline PosStats enkf_position_stats(const float* ens, EnsLayout L) {
-    float sx = 0.f, sy = 0.f;
-    for (int m = 0; m < L.M; ++m) {
-        sx += ens[m * L.stride_m];
-        sy += ens[L.stride_d + m * L.stride_m];
-    }
-    PosStats ps;
-    ps.mx = sx / L.M;
-    ps.my = sy / L.M;
+    const float mx = sx / L.M, my = sy / L.M;
+    // Compute covariance from centered coordinates for accuracy at large x/y.
     float cxx = 0.f, cxy = 0.f, cyy = 0.f;
     for (int m = 0; m < L.M; ++m) {
-        const float ax = ens[m * L.stride_m] - ps.mx;
-        const float ay = ens[L.stride_d + m * L.stride_m] - ps.my;
+        const float ax = ens[m * L.stride_m] - mx;
+        const float ay = ens[L.stride_d + m * L.stride_m] - my;
         cxx += ax * ax;
         cxy += ax * ay;
         cyy += ay * ay;
     }
     const float inv = 1.0f / static_cast<float>(L.M - 1);
-    ps.cxx = cxx * inv;
-    ps.cxy = cxy * inv;
-    ps.cyy = cyy * inv;
-    return ps;
+    return {mx, my, cxx * inv, cxy * inv, cyy * inv};
+}
+
+// Convert the unnormalized cross-covariance to the Kalman gain.
+template <int N>
+ENKF_HD inline void enkf_gain(float (&pxz)[N][2], int M, float r_std, float (&gain)[N][2]) {
+    const float inv = 1.0f / static_cast<float>(M - 1);
+    for (int d = 0; d < N; ++d) {
+        pxz[d][0] *= inv;
+        pxz[d][1] *= inv;
+    }
+    const float r2 = r_std * r_std;
+    const float s00 = pxz[0][0] + r2, s01 = pxz[0][1], s11 = pxz[1][1] + r2;
+    const float det = s00 * s11 - s01 * s01;
+    const float i00 = s11 / det, i01 = -s01 / det, i11 = s00 / det;
+    for (int d = 0; d < N; ++d) {
+        gain[d][0] = pxz[d][0] * i00 + pxz[d][1] * i01;
+        gain[d][1] = pxz[d][0] * i01 + pxz[d][1] * i11;
+    }
 }
 
 // Analysis: pull every member toward the measurement (zx, zy).
@@ -119,13 +138,13 @@ ENKF_HD inline PosStats enkf_position_stats(const float* ens, EnsLayout L) {
 // Centering the perturbations makes the mean update exactly K (z - H x_mean),
 // as in the Kalman filter, which removes most of the sampling noise.
 //
-// `scratch` (optional, 2*M floats) caches the perturbations between the two
-// passes so they're drawn once instead of twice. The CPU passes a per-thread
+// `scratch` (2*M floats, with the requested stride) caches perturbations across
+// the two passes so they're drawn once instead of twice. The CPU passes a per-thread
 // buffer. GPU threads can interleave their buffers with `scratch_stride`.
 template <int N>
-ENKF_HD inline void enkf_analysis(float* ens, EnsLayout L, float zx, float zy, float r_std,
-                                  uint64_t seed, uint32_t frame, uint32_t uid,
-                                  float* scratch = nullptr, int scratch_stride = 1) {
+ENKF_HD inline FilterPoint enkf_analysis(float* ens, EnsLayout L, float zx, float zy, float r_std,
+                                         uint64_t seed, uint32_t frame, uint32_t uid,
+                                         float* scratch, int scratch_stride = 1) {
     const int M = L.M;
     // Means
     float mean[N];
@@ -146,63 +165,36 @@ ENKF_HD inline void enkf_analysis(float* ens, EnsLayout L, float zx, float zy, f
             pxz[d][1] += ad * ay;
         }
     }
-    const float inv = 1.0f / static_cast<float>(M - 1);
-    for (int d = 0; d < N; ++d) {
-        pxz[d][0] *= inv;
-        pxz[d][1] *= inv;
-    }
-    // Pzz = H P H^T = position block of pxz (rows 0, 1); add R
-    const float r2 = r_std * r_std;
-    const float s00 = pxz[0][0] + r2, s01 = pxz[0][1], s11 = pxz[1][1] + r2;
-    const float det = s00 * s11 - s01 * s01;
-    const float i00 = s11 / det, i01 = -s01 / det, i11 = s00 / det;
     float K[N][2];
-    for (int d = 0; d < N; ++d) {
-        K[d][0] = pxz[d][0] * i00 + pxz[d][1] * i01;
-        K[d][1] = pxz[d][0] * i01 + pxz[d][1] * i11;
-    }
+    enkf_gain(pxz, M, r_std, K);
     // Perturbation mean (pass 1), for centering
     float vbx = 0.f, vby = 0.f;
     for (int m = 0; m < M; ++m) {
-        const Normal4 v = normals4(
-            philox_track(seed, frame, static_cast<uint32_t>(m), kStreamEnkfObservation, uid));
-        vbx += v.v[0];
-        vby += v.v[1];
-        if (scratch) {
-            scratch[(2 * m) * scratch_stride] = v.v[0];
-            scratch[(2 * m + 1) * scratch_stride] = v.v[1];
-        }
+        const Normal2 v = normals2(philox_track(seed, frame, m, kStreamEnkfObservation, uid));
+        vbx += v.x;
+        vby += v.y;
+        scratch[(2 * m) * scratch_stride] = v.x;
+        scratch[(2 * m + 1) * scratch_stride] = v.y;
     }
     vbx /= M;
     vby /= M;
     const float scale = r_std * sqrtf(static_cast<float>(M) / static_cast<float>(M - 1));
-    // Update every member (pass 2)
+    // Update and accumulate the posterior mean in the same pass.
+    FilterPoint sum{};
     for (int m = 0; m < M; ++m) {
-        float px, py;
-        if (scratch) {
-            px = scratch[(2 * m) * scratch_stride];
-            py = scratch[(2 * m + 1) * scratch_stride];
-        } else {
-            const Normal4 v = normals4(
-                philox_track(seed, frame, static_cast<uint32_t>(m), kStreamEnkfObservation, uid));
-            px = v.v[0];
-            py = v.v[1];
+        const float px = scratch[(2 * m) * scratch_stride];
+        const float py = scratch[(2 * m + 1) * scratch_stride];
+        float* x = ens + m * L.stride_m;
+        const float ix = zx + scale * (px - vbx) - x[0];
+        const float iy = zy + scale * (py - vby) - x[L.stride_d];
+        for (int d = 0; d < N; ++d) {
+            const float updated = x[d * L.stride_d] + (K[d][0] * ix + K[d][1] * iy);
+            x[d * L.stride_d] = updated;
+            if (d == 0) sum.x += updated;
+            if (d == 1) sum.y += updated;
         }
-        const float ix = zx + scale * (px - vbx) - ens[m * L.stride_m];
-        const float iy = zy + scale * (py - vby) - ens[L.stride_d + m * L.stride_m];
-        for (int d = 0; d < N; ++d) ens[d * L.stride_d + m * L.stride_m] += K[d][0] * ix + K[d][1] * iy;
     }
-}
-
-// Mean of position rows.
-ENKF_HD inline void enkf_mean_xy(const float* ens, EnsLayout L, float& x, float& y) {
-    float sx = 0.f, sy = 0.f;
-    for (int m = 0; m < L.M; ++m) {
-        sx += ens[m * L.stride_m];
-        sy += ens[L.stride_d + m * L.stride_m];
-    }
-    x = sx / L.M;
-    y = sy / L.M;
+    return {sum.x / M, sum.y / M};
 }
 
 // ------------------------------------------------------------------------
