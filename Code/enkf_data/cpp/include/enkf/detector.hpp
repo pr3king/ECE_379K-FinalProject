@@ -97,6 +97,9 @@ enum StreamTag : uint32_t {
     kStreamEnkfProcess = 2,    // reserved: EnKF process noise per ensemble member
     kStreamEnkfObservation = 3,// reserved: EnKF perturbed observations
     kStreamEnkfInit = 4,       // reserved: initial ensemble spread for new tracks
+    kStreamBenchInitial = 5,   // filter benchmark: initial true position and velocity
+    kStreamBenchMotion = 6,    // filter benchmark: true process noise
+    kStreamBenchMeasurement = 7, // filter benchmark: injected measurement noise
 };
 
 // --------------------------------------------------------------------------

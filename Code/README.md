@@ -31,9 +31,9 @@ labels travel separately and are used only to score the tracker.
 | Folder | What's in it | Status |
 |---|---|---|
 | `enkf_data/` | Stages 1 and 2: data generators and converters, the file format, the C++ loader and the fake detector. Has its own [README](enkf_data/README.md). | Done and tested |
-| `engine/` | Stage 3: the tracker. The multithreaded CPU tracker, the shared `Tracker` interface, grading, and `run_tracker`. Has its own [README](engine/README.md). | CPU done and tested; GPU next |
+| `engine/` | Stage 3: the tracker. CPU and hybrid CUDA filters, the shared `Tracker` interface, grading, and `run_tracker`. See the [engine README](engine/README.md). | CPU and optional CUDA build |
 | `gui/` | The live demo (`enkf_gui`): plays sequences with the tracker running live, video, trails, sliders, timing. Has its own [README](gui/README.md). | Done; logic tested, window needs a first build on your machine |
-| `bench/` | Benchmark runners, Lonestar6 job scripts, result CSVs, plotting scripts. | Later |
+| `bench/` | Filter-only benchmark, Lonestar6 Slurm job, profiling commands and experiment design. See the [benchmark README](bench/README.md). | Ready for measurements |
 | `scripts/` | Project-wide helpers: `make_datasets.py` rebuilds everything in `data/`; `run_tests.py` runs every test. | Done |
 | `docs/` | Proposal, planning documents, design notes, final report. | Ongoing |
 | `data/` | Generated and downloaded data. **Not committed.** Rebuild with `scripts/make_datasets.py`. | Local only |
@@ -69,14 +69,18 @@ cmake -S . -B build && cmake --build build
 1. **This file** for the big picture.
 2. **[enkf_data/README.md](enkf_data/README.md)**: how data is made, the file
    format, and the fake detector (noise, dropout, shuffling).
-3. **[engine/README.md](engine/README.md)**: the CPU tracker, how to run it
-   and read its output, and notes for the GPU port.
+3. **[engine/README.md](engine/README.md)**: the CPU and hybrid trackers, how
+   to run them, and how to read their output.
 4. **[gui/README.md](gui/README.md)**: running the live demo and what each
    control does.
 5. **[bench/README.md](bench/README.md)** when you work on the benchmarks.
 
 The format contract is in [enkf_data/FORMAT.md](enkf_data/FORMAT.md). You only
 need it if you change how data is stored.
+
+For headless CPU and GPU measurements, start with `build/bin/bench_filter
+--tracks 10000 --threads 8`. It generates its own moving-cell observations.
+See the [benchmark guide](bench/README.md) for the A100 build and TACC sweep.
 
 ## Datasets
 

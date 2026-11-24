@@ -24,6 +24,7 @@
 //                        annotated tracks (recommended for real cells, with --model cv)
 //   --seed N             EnKF random seed                       (default 0)
 // Execution:
+//   --backend cpu|hybrid use CUDA for the hybrid tracker's filter (default cpu)
 //   --threads T          OpenMP threads, 0 = all                (default 0)
 //   --oracle             match by true identity (test mode)
 //   --tile K             K x K copies of the sequence (load multiplier)
@@ -54,6 +55,7 @@ struct Args {
     enkf::TrackerConfig trk;
     bool filter_sigma_set = false, init_pos_set = false;
     bool oracle = false, quiet = false, fit_motion = false;
+    std::string backend = "cpu";
     uint32_t tile = 1;
     long frames = -1;
     std::string csv, tracks_out, meas_out;
@@ -64,7 +66,7 @@ struct Args {
                  "usage: %s <seq_dir> [--sigma S] [--dropout P] [--det-seed N] [--filter enkf|kf]\n"
                  "       [--model ct|cv] [--ensemble M] [--filter-sigma S] [--accel-std A]\n"
                  "       [--turn-noise W] [--init-vel-std V] [--gate G] [--recover-gate G]\n"
-                 "       [--max-misses N] [--fit-motion] [--seed N] [--threads T]\n"
+                 "       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid] [--threads T]\n"
                  "       [--oracle] [--tile K] [--frames F] [--csv FILE] [--tracks-out FILE]\n"
                  "       [--meas-out FILE] [--quiet]\n",
                  argv0);
@@ -105,6 +107,10 @@ Args parse(int argc, char** argv) {
         else if (k == "--max-misses") a.trk.max_misses = std::atoi(val());
         else if (k == "--fit-motion") a.fit_motion = true;
         else if (k == "--seed") a.trk.seed = std::strtoull(val(), nullptr, 10);
+        else if (k == "--backend") {
+            a.backend = val();
+            if (a.backend != "cpu" && a.backend != "hybrid") usage(argv[0]);
+        }
         else if (k == "--threads") a.trk.threads = std::atoi(val());
         else if (k == "--oracle") a.oracle = true;
         else if (k == "--tile") a.tile = static_cast<uint32_t>(std::atoi(val()));
@@ -134,6 +140,10 @@ std::string env_or(const char* name, const char* fallback) {
 int main(int argc, char** argv) {
     Args a = parse(argc, argv);
     try {
+#if !defined(ENKF_ENABLE_CUDA)
+        if (a.backend == "hybrid")
+            throw std::invalid_argument("hybrid requires a build with -DENKF_ENABLE_CUDA=ON");
+#endif
         enkf::Sequence seq = enkf::load_sequence(a.seq_dir);
         if (a.fit_motion) {
             const enkf::MotionFit fit = enkf::fit_motion(seq);
@@ -150,7 +160,11 @@ int main(int argc, char** argv) {
                                ? static_cast<uint32_t>(a.frames)
                                : seq.num_frames;
 
+#if defined(ENKF_ENABLE_CUDA)
+        auto tracker = a.backend == "hybrid" ? enkf::make_hybrid_tracker(a.trk) : enkf::make_cpu_tracker(a.trk);
+#else
         auto tracker = enkf::make_cpu_tracker(a.trk);
+#endif
         enkf::CpuDetector det;
         enkf::Measurements meas;
         enkf::MeasurementTruth truth;
@@ -184,6 +198,7 @@ int main(int argc, char** argv) {
             sum.match_ms += st.match_ms;
             sum.update_ms += st.update_ms;
             sum.manage_ms += st.manage_ms;
+            sum.transfer_ms += st.transfer_ms;
 
             if (tracks_out.is_open())
                 for (const enkf::TrackView& v : tracker->tracks())
@@ -219,6 +234,8 @@ int main(int argc, char** argv) {
             std::printf("\n  time per frame (ms; tracker only, excludes detector and grading)\n");
             std::printf("    predict %.3f   match %.3f   update %.3f   manage %.3f   total %.3f\n",
                         sum.predict_ms / f, sum.match_ms / f, sum.update_ms / f, sum.manage_ms / f, total);
+            if (a.backend == "hybrid")
+                std::printf("    host/device copies %.3f (included in the stages above)\n", sum.transfer_ms / f);
         } else {
             std::printf("%s %s threads=%d rmse=%.3f raw=%.3f switches=%zu coverage=%.3f new_tracks=%zu new_cells=%zu ms/frame=%.3f\n",
                         a.seq_dir.c_str(), tracker->name().c_str(), tracker->threads(), g.matched_rmse,
@@ -230,22 +247,25 @@ int main(int argc, char** argv) {
             const bool fresh = !probe.good() || probe.peek() == std::ifstream::traits_type::eof();
             probe.close();
             std::ofstream out(a.csv, std::ios::app);
+            if (!out) throw std::runtime_error("could not open CSV " + a.csv);
             if (fresh)
                 out << "engine,filter,model,dataset,tracks,frames,ensemble_size,sigma,filter_sigma,"
                        "dropout,threads,oracle,tile,predict_ms,match_ms,update_ms,manage_ms,"
                        "transfer_ms,overhead_ms,total_ms_per_frame,rmse_px,matched_rmse_px,"
                        "raw_rmse_px,id_switches,coverage,new_tracks,new_cells,git_commit,host\n";
-            out << "cpu," << enkf::to_string(a.trk.filter) << ',' << enkf::to_string(a.trk.model) << ','
+            out << a.backend << ',' << enkf::to_string(a.trk.filter) << ',' << enkf::to_string(a.trk.model) << ','
                 << a.seq_dir << ',' << g.true_cells_per_frame << ',' << T << ','
                 << (a.trk.filter == enkf::FilterKind::EnKF ? a.trk.ensemble_size : 0) << ','
                 << a.det.sigma << ',' << a.trk.filter_sigma << ',' << a.det.dropout << ','
                 << tracker->threads() << ',' << (a.oracle ? 1 : 0) << ',' << a.tile << ','
                 << sum.predict_ms / f << ',' << sum.match_ms / f << ',' << sum.update_ms / f << ','
-                << sum.manage_ms / f << ",0,0," << total << ',' << g.rmse << ',' << g.matched_rmse << ','
+                << sum.manage_ms / f << ',' << sum.transfer_ms / f << ",0," << total << ',' << g.rmse << ',' << g.matched_rmse << ','
                 << g.raw_rmse << ',' << g.id_switches << ',' << g.coverage << ',' << g.new_tracks << ','
                 << g.new_cells << ','
                 << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", env_or("COMPUTERNAME", "").c_str())
                 << '\n';
+            out.flush();
+            if (!out) throw std::runtime_error("could not write CSV " + a.csv);
         }
         return 0;
     } catch (const std::exception& e) {

@@ -2,8 +2,8 @@
 
 The tracker turns each frame's noisy, shuffled, unlabeled points (from the
 fake detector) into tracks: an id and an estimated position for every cell
-it follows. This folder holds the **multithreaded CPU tracker**, the
-interface every engine version shares, the grader, and a command-line runner.
+it follows. The CPU and hybrid CUDA trackers share the same host-side matching,
+track management, grader and command-line runner.
 
 ```
 detector ──Measurements──> Tracker::step() ──> tracker.tracks() ──> GUI (draw) / Grader (score)
@@ -19,9 +19,11 @@ engine/
     motion.hpp     CV and CT motion models + random-number helpers   (host + device)
     filters.hpp    per-track EnKF and exact-KF math                  (host + device)
     matcher.hpp    gated, greedy, one-to-one matching with a spatial grid
-    tracker.hpp    Tracker interface + the multithreaded CpuTracker
+    tracker.hpp    Tracker interface, OpenMP filters and shared tracking pipeline
     grader.hpp     accuracy metrics (the only user of the hidden truth)
   apps/run_tracker.cpp     headless runner: accuracy + timing + CSV output
+  src/cuda_filter.cu       batched forecast and analysis kernels, resident state
+  src/hybrid_tracker.cpp   CUDA filter plugged into host track management
   tests/test_tracker.cpp   correctness tests
 ```
 
@@ -79,6 +81,7 @@ Main flags (the full list is at the top of `apps/run_tracker.cpp`):
 | `--recover-gate G`, `--max-misses N` | recovery pass for lost tracks (0 = off), and how long tracks coast |
 | `--fit-motion` | estimate Q from the sequence's annotated tracks (use with `--model cv` on real cells) |
 | `--threads T` | OpenMP threads |
+| `--backend cpu\|hybrid` | choose CPU or CUDA for EnKF math, requires the CUDA build for `hybrid` |
 | `--oracle` | match by true identity (test mode) |
 | `--tile K` | K×K copies of the sequence (load multiplier) |
 | `--csv FILE` | append a result row for `bench/` |
@@ -168,29 +171,20 @@ Comparing the defaults, fitted Q, and fitted Q without the recovery pass
 (`--recover-gate 0`) on HeLa makes a good "tuning matters" figure for the
 report.
 
-## For the GPU port
+## Hybrid CUDA tracker
 
-These pieces are written to be reused, not rewritten:
+The ensemble state stays on the GPU. One CUDA thread processes each active
+track using the shared host/device filter math. Storage interleaves groups
+of 32 tracks so nearby threads can load the same state component and member
+from consecutive addresses. The CPU gets the forecast statistics for gating,
+sends the assigned observations to CUDA, and reads back the filtered means.
+New tracks are initialized on the device. The hybrid backend supports EnKF
+with either motion model.
 
-- **`motion.hpp` and `filters.hpp`** are `ENKF_HD` (host + device). Kernels
-  can call `enkf_forecast`, `enkf_position_stats`, `enkf_analysis` and
-  `enkf_init` directly. The ensemble layout is a parameter (`EnsLayout`), so
-  the GPU can interleave tracks for coalesced loads without changing the
-  math.
-- **The `Tracker` interface** is what the GUI and `run_tracker` use. A
-  `GpuTracker` that implements it drops in without touching either. Add a
-  `make_gpu_tracker()` next to `make_cpu_tracker()`.
-- **Slot-based storage**, with a free list and an active flag per slot, is
-  the CPU equivalent of the fixed-capacity arrays and active mask planned for
-  the GPU.
-- **Determinism carries over.** Because random numbers are keyed the same
-  way, the GPU's predict and update produce the same ensemble members as the
-  CPU, up to floating-point rounding. Comparing CPU and GPU track outputs is
-  a strong correctness check.
-- **Hybrid version:** predict and update move to the GPU and matching stays
-  on the CPU. After predict, copy back each track's predicted position and
-  innovation covariance (the `MatchTrack` fields), run `GatedMatcher` on the
-  CPU, then send one measurement slot per track for the update.
+Build with `-DENKF_ENABLE_CUDA=ON` and use `run_tracker ... --backend hybrid`.
+Run `test_hybrid_tracker` on a CUDA node to compare positions, ensembles and
+track management against the CPU. See the [benchmark guide](../bench/README.md)
+for the A100 build, standalone filter benchmark and profiling workflow.
 
 ## For the GUI
 

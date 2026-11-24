@@ -1,0 +1,5 @@
+add_executable(bench_filter bench_filter.cpp)
+target_link_libraries(bench_filter PRIVATE enkf::engine)
+if(ENKF_ENABLE_CUDA)
+  target_link_libraries(bench_filter PRIVATE enkf_cuda)
+endif()

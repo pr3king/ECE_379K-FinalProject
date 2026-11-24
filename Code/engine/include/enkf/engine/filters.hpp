@@ -121,11 +121,11 @@ ENKF_HD inline PosStats enkf_position_stats(const float* ens, EnsLayout L) {
 //
 // `scratch` (optional, 2*M floats) caches the perturbations between the two
 // passes so they're drawn once instead of twice. The CPU passes a per-thread
-// buffer; a GPU kernel can pass nullptr (or shared memory).
+// buffer. GPU threads can interleave their buffers with `scratch_stride`.
 template <int N>
 ENKF_HD inline void enkf_analysis(float* ens, EnsLayout L, float zx, float zy, float r_std,
                                   uint64_t seed, uint32_t frame, uint32_t uid,
-                                  float* scratch = nullptr) {
+                                  float* scratch = nullptr, int scratch_stride = 1) {
     const int M = L.M;
     // Means
     float mean[N];
@@ -169,8 +169,8 @@ ENKF_HD inline void enkf_analysis(float* ens, EnsLayout L, float zx, float zy, f
         vbx += v.v[0];
         vby += v.v[1];
         if (scratch) {
-            scratch[2 * m] = v.v[0];
-            scratch[2 * m + 1] = v.v[1];
+            scratch[(2 * m) * scratch_stride] = v.v[0];
+            scratch[(2 * m + 1) * scratch_stride] = v.v[1];
         }
     }
     vbx /= M;
@@ -180,8 +180,8 @@ ENKF_HD inline void enkf_analysis(float* ens, EnsLayout L, float zx, float zy, f
     for (int m = 0; m < M; ++m) {
         float px, py;
         if (scratch) {
-            px = scratch[2 * m];
-            py = scratch[2 * m + 1];
+            px = scratch[(2 * m) * scratch_stride];
+            py = scratch[(2 * m + 1) * scratch_stride];
         } else {
             const Normal4 v = normals4(
                 philox_track(seed, frame, static_cast<uint32_t>(m), kStreamEnkfObservation, uid));

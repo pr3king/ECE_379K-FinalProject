@@ -73,6 +73,7 @@ struct TrackView {
 // Wall-clock time of each stage in the latest step(), milliseconds.
 struct StageTimes {
     double predict_ms = 0, match_ms = 0, update_ms = 0, manage_ms = 0;
+    double transfer_ms = 0;  // host/device copies, already included in the stages above
     double total() const { return predict_ms + match_ms + update_ms + manage_ms; }
 };
 
@@ -117,6 +118,7 @@ inline bool needs_rebuild(const TrackerConfig& a, const TrackerConfig& b) {
 template <class Model>
 class EnkfPolicy {
 public:
+    static constexpr bool uses_cuda = false;
     static constexpr int N = Model::N;
     explicit EnkfPolicy(const TrackerConfig& c)
         : M_(c.ensemble_size), mp_{c.accel_std, c.turn_noise, c.turn_persistence},
@@ -166,6 +168,7 @@ private:
 
 class KalmanCvPolicy {
 public:
+    static constexpr bool uses_cuda = false;
     explicit KalmanCvPolicy(const TrackerConfig& c)
         : mp_{c.accel_std, c.turn_noise, c.turn_persistence},
           ip_{c.init_pos_std, c.init_vel_std, c.init_turn_std}, r_(c.filter_sigma) {}
@@ -194,13 +197,13 @@ private:
 };
 
 // ------------------------------------------------------------------------
-// The CPU tracker
+// Shared host-side tracking pipeline
 // ------------------------------------------------------------------------
 
 template <class Policy>
-class CpuTracker final : public Tracker {
+class TrackPipeline final : public Tracker {
 public:
-    explicit CpuTracker(const TrackerConfig& cfg) : cfg_(cfg), filter_(cfg) {
+    explicit TrackPipeline(const TrackerConfig& cfg) : cfg_(cfg), filter_(cfg) {
         nth_ = 1;
 #if defined(_OPENMP)
         nth_ = cfg.threads > 0 ? cfg.threads : omp_get_max_threads();
@@ -218,7 +221,7 @@ public:
 
     const std::vector<TrackView>& tracks() const override { return views_; }
     const StageTimes& last_times() const override { return times_; }
-    std::string name() const override { return "cpu-" + filter_.name(); }
+    std::string name() const override { return (Policy::uses_cuda ? "hybrid-" : "cpu-") + filter_.name(); }
     int threads() const override { return nth_; }
     bool members(uint32_t slot, std::vector<float>& xs, std::vector<float>& ys) const override {
         if (slot >= status_.size() || status_[slot] == TrackStatus::Free) return false;
@@ -260,13 +263,19 @@ private:
 
         // ---- 1. predict (parallel) ----
         const float r2 = cfg_.filter_sigma * cfg_.filter_sigma;
+        if constexpr (Policy::uses_cuda) filter_.predict_batch(active_, uid_, frame);
 #if defined(_OPENMP)
 #pragma omp parallel for schedule(static) num_threads(nth_)
 #endif
         for (int64_t i = 0; i < na; ++i) {
             const uint32_t s = active_[i];
-            filter_.predict(s, frame, uid_[s]);
-            const PosStats ps = filter_.position(s);
+            PosStats ps;
+            if constexpr (Policy::uses_cuda) {
+                ps = filter_.prediction(i);
+            } else {
+                filter_.predict(s, frame, uid_[s]);
+                ps = filter_.position(s);
+            }
             const float a = ps.cxx + r2, b = ps.cxy, c = ps.cyy + r2;  // S = P_pos + R
             const float det = a * c - b * b;
             const float lmax = 0.5f * (a + c) + std::sqrt(0.25f * (a - c) * (a - c) + b * b);
@@ -292,14 +301,18 @@ private:
         const auto t2 = clock::now();
 
         // ---- 3. update (parallel) ----
+        if constexpr (Policy::uses_cuda) {
+            filter_.update_batch(active_, uid_, track_meas_, meas);
+        } else {
 #if defined(_OPENMP)
 #pragma omp parallel for schedule(static) num_threads(nth_)
 #endif
-        for (int64_t i = 0; i < na; ++i) {
-            const int32_t j = track_meas_[i];
-            if (j >= 0) {
-                const uint32_t s = active_[i];
-                filter_.update(s, meas.x[j], meas.y[j], frame, uid_[s]);
+            for (int64_t i = 0; i < na; ++i) {
+                const int32_t j = track_meas_[i];
+                if (j >= 0) {
+                    const uint32_t s = active_[i];
+                    filter_.update(s, meas.x[j], meas.y[j], frame, uid_[s]);
+                }
             }
         }
         const auto t3 = clock::now();
@@ -312,6 +325,7 @@ private:
         times_.match_ms = ms(t1, t2);
         times_.update_ms = ms(t2, t3);
         times_.manage_ms = ms(t3, t4);
+        if constexpr (Policy::uses_cuda) times_.transfer_ms = filter_.transfer_ms();
     }
 
     void match_oracle(const Measurements& meas, const std::vector<int32_t>& labels) {
@@ -367,13 +381,17 @@ private:
             }
             births_.push_back(Birth{s, static_cast<uint32_t>(j)});
         }
-        const auto nb = static_cast<int64_t>(births_.size());
+        if constexpr (Policy::uses_cuda) {
+            filter_.init_batch(births_, uid_, meas);
+        } else {
+            const auto nb = static_cast<int64_t>(births_.size());
 #if defined(_OPENMP)
 #pragma omp parallel for schedule(static) num_threads(nth_)
 #endif
-        for (int64_t k = 0; k < nb; ++k) {
-            const Birth& b = births_[k];
-            filter_.init(b.slot, meas.x[b.meas], meas.y[b.meas], frame, uid_[b.slot]);
+            for (int64_t k = 0; k < nb; ++k) {
+                const Birth& b = births_[k];
+                filter_.init(b.slot, meas.x[b.meas], meas.y[b.meas], frame, uid_[b.slot]);
+            }
         }
 
         // Views of all active tracks, by slot.
@@ -458,6 +476,9 @@ private:
     StageTimes times_;
 };
 
+template <class Policy>
+using CpuTracker = TrackPipeline<Policy>;
+
 // Build a CPU tracker for the configured filter and motion model.
 inline std::unique_ptr<Tracker> make_cpu_tracker(const TrackerConfig& cfg) {
     if (cfg.filter == FilterKind::KF) {
@@ -468,5 +489,8 @@ inline std::unique_ptr<Tracker> make_cpu_tracker(const TrackerConfig& cfg) {
     if (cfg.model == MotionModel::CV) return std::make_unique<CpuTracker<EnkfPolicy<ModelCV>>>(cfg);
     return std::make_unique<CpuTracker<EnkfPolicy<ModelCT>>>(cfg);
 }
+
+// Available when linked with the optional enkf_cuda target.
+std::unique_ptr<Tracker> make_hybrid_tracker(const TrackerConfig& cfg);
 
 }  // namespace enkf

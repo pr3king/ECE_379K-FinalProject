@@ -14,6 +14,11 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
+option(ENKF_ENABLE_CUDA "Build the CUDA EnKF and enable the hybrid tracker" OFF)
+if(ENKF_ENABLE_CUDA)
+  enable_language(CUDA)
+endif()
+
 # Stages 1-2: loader, fake detector, and their tools/tests
 set(ENKF_DATA_BUILD_TOOLS ON CACHE BOOL "Build enkf_data tools and tests")
 add_subdirectory(enkf_data/cpp enkf_data)
