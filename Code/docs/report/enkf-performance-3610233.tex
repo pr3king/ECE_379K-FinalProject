@@ -1,0 +1,436 @@
+% Standalone report. Numerical data are embedded from Slurm job 3610233.
+% Compile twice with pdflatex to refresh the references.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.81in,bottom=0.76in,left=0.81in,right=0.81in,headheight=15pt]{geometry}
+\usepackage{booktabs,tabularx,amsmath,xcolor,float,fancyhdr,caption,microtype}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{Ink}{HTML}{152635}
+\definecolor{Muted}{HTML}{496071}
+\definecolor{Grid}{HTML}{DDE5EB}
+\definecolor{Cpu}{HTML}{24548A}
+\definecolor{ThreadGpu}{HTML}{AA4E1D}
+\definecolor{WarpGpu}{HTML}{087862}
+\definecolor{Forecast}{HTML}{3C70A3}
+\definecolor{Match}{HTML}{33495C}
+\definecolor{Update}{HTML}{45A28E}
+\definecolor{Manage}{HTML}{BC8538}
+
+\hypersetup{pdftitle={EnKF performance on Lonestar6},pdfsubject={ECE 379K benchmark results for Slurm job 3610233}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries ECE 379K}
+\fancyhead[R]{\sffamily\footnotesize\color{Muted} LONESTAR6 \enspace\textbar\enspace JOB 3610233}
+\fancyfoot[L]{\sffamily\footnotesize\color{Muted} EnKF performance measurements}
+\fancyfoot[R]{\sffamily\footnotesize\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\intextsep}{9pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\color{Ink}
+
+\newcommand{\reportheading}[1]{{\sffamily\LARGE\bfseries #1\par}\vspace{0.25em}}
+\newcommand{\reportsubheading}[1]{{\sffamily\large\bfseries #1\par}\vspace{0.2em}}
+\newcommand{\timesx}{\ensuremath{\times}}
+\pgfplotsset{
+  report axis/.style={
+    axis line style={Muted},
+    tick style={Muted},
+    tick label style={font=\sffamily\scriptsize,text=Ink},
+    label style={font=\sffamily\small,text=Ink},
+    title style={font=\sffamily\small\bfseries,text=Ink},
+    legend style={font=\sffamily\scriptsize,text=Ink,draw=none,fill=none},
+    grid=major,
+    major grid style={Grid},
+    tick align=outside,
+    minor tick num=0
+  },
+  cpu line/.style={Cpu,very thick,mark=*,mark size=2pt},
+  thread line/.style={ThreadGpu,very thick,mark=square*,mark size=2.2pt},
+  warp line/.style={WarpGpu,very thick,mark=triangle*,mark size=2.8pt},
+  repeat range/.style={error bars/.cd,y dir=both,y explicit,error bar style={line width=0.55pt}},
+  cpu baseline/.style={Muted,densely dashed,line width=0.8pt,mark=none}
+}
+\pgfplotscreateplotcyclelist{stages}{
+  {fill=Forecast,draw=white},
+  {fill=Match,draw=white},
+  {fill=Update,draw=white},
+  {fill=Manage,draw=white}
+}
+
+\begin{document}
+
+{\sffamily\Huge\bfseries EnKF performance on Lonestar6\par}
+{\sffamily\color{Muted} November 24, 2026 \enspace\textbar\enspace 64-member coordinated-turn EnKF}
+
+At 100,000 tracks, the fastest GPU-resident filter was \textbf{10.09\timesx{} faster}
+than the fastest CPU filter. The fastest hybrid tracker completed the full tracker
+step in \textbf{30.69 ms/frame} versus \textbf{32.94 ms/frame} for CPU-only
+tracking, a \textbf{1.07\timesx{}} speedup.
+
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Hardware & One Lonestar6 node with two 64-core AMD EPYC 7763 sockets and one
+A100 PCIe GPU used. One hardware thread per CPU core. \\
+Build and placement & GCC 11.2.0, CUDA 12.8, Release, \texttt{sm\_80}.
+OpenMP used \texttt{OMP\_PLACES=cores} and \texttt{OMP\_PROC\_BIND=spread}. \\
+Timing & Three repeats per configuration with 30 timed frames each after warmup.
+The same synthetic inputs were used across backends within each experiment. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\vspace{0.6em}
+\reportsubheading{CPU strong scaling at 100,000 tracks}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  report axis,width=0.97\linewidth,height=7.45cm,
+  xmode=log,log basis x=2,ymode=log,log basis y=2,
+  xmin=0.9,xmax=153,ymin=0.82,ymax=167,
+  xtick={1,2,4,8,16,32,64,128},xticklabels={1,2,4,8,16,32,64,128},
+  ytick={1,2,4,8,16,32,64,128},yticklabels={1,2,4,8,16,32,64,128},
+  xlabel={OpenMP threads},ylabel={Speedup over one thread ($\times$)},
+  legend style={at={(0.015,0.98)},anchor=north west}
+]
+  \addplot[cpu line,repeat range] coordinates {(1,1) += (0,0.00119552233) -= (0,0.000783305054)
+(2,1.9891273) += (0,0.00792051171) -= (0,0.000320391085)
+(4,3.99539577) += (0,0.000652812284) -= (0,0.0230654482)
+(8,6.84605609) += (0,0.00802429906) -= (0,0.0247212666)
+(16,15.7986128) += (0,0.121586107) -= (0,0.0945679725)
+(32,29.1937779) += (0,0.225322201) -= (0,0.511525716)
+(64,58.5653772) += (0,0.0311325594) -= (0,2.05077038)
+(128,96.0533726) += (0,0.473158698) -= (0,0.313453228)};
+  \addlegendentry{CPU filter only}
+  \addplot[ThreadGpu,very thick,mark=square*,mark size=2.2pt,repeat range] coordinates {(1,1) += (0,0.000787232768) -= (0,0.00062046556)
+(2,1.8935706) += (0,0.00185235054) -= (0,0.00367730305)
+(4,3.46216361) += (0,0.00722129449) -= (0,0.0898353338)
+(8,5.8944152) += (0,0.00355679273) -= (0,0.0401752339)
+(16,9.28969688) += (0,0.0942988223) -= (0,0.00416991524)
+(32,12.6039362) += (0,0.0249440074) -= (0,0.0256684182)
+(64,15.8336089) += (0,0.26118561) -= (0,0.50114554)
+(128,18.017884) += (0,0.32856289) -= (0,9.74850695)};
+  \addlegendentry{Full CPU tracker}
+  \addplot[cpu baseline] coordinates {(1,1) (128,128)};
+  \addlegendentry{Ideal linear scaling}
+\end{axis}
+\end{tikzpicture}
+\caption{Speedup uses the one-thread median for each experiment as its baseline.
+Whiskers show the min--max of the three timing repeats expressed as speedups
+against that fixed baseline.}
+\label{fig:cpu}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}r rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{Filter only} & \multicolumn{3}{c}{Full CPU tracker}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Threads & ms/frame & Speedup & Efficiency & ms/frame & Speedup & Efficiency \\
+\midrule
+1 & 572.69 & 1.00\timesx{} & 100.0\% & 593.57 & 1.00\timesx{} & 100.0\% \\
+2 & 287.91 & 1.99\timesx{} & 99.5\% & 313.47 & 1.89\timesx{} & 94.7\% \\
+4 & 143.34 & 4.00\timesx{} & 99.9\% & 171.45 & 3.46\timesx{} & 86.6\% \\
+8 & 83.65 & 6.85\timesx{} & 85.6\% & 100.70 & 5.89\timesx{} & 73.7\% \\
+16 & 36.25 & 15.80\timesx{} & 98.7\% & 63.90 & 9.29\timesx{} & 58.1\% \\
+32 & 19.62 & 29.19\timesx{} & 91.2\% & 47.09 & 12.60\timesx{} & 39.4\% \\
+64 & 9.78 & 58.57\timesx{} & 91.5\% & 37.49 & 15.83\timesx{} & 24.7\% \\
+128 & 5.96 & 96.05\timesx{} & 75.0\% & 32.94 & 18.02\timesx{} & 14.1\% \\
+\bottomrule
+\end{tabular}
+\caption{Median time and strong-scaling efficiency $T_1/(pT_p)$ at 100,000 tracks.}
+\end{table}
+
+\clearpage
+\reportheading{GPU-resident filter}
+
+This experiment supplies preassigned observations and times forecast and update.
+The CUDA timing window starts after inputs have been uploaded and initialization
+and warmup have finished. The CPU comparison uses the fastest measured thread
+count at each track count.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  report axis,width=0.97\linewidth,height=8.15cm,
+  xmode=log,ymode=log,
+  xmin=76,xmax=137000,ymin=0.018,ymax=10,
+  xtick={100,1000,10000,100000},xticklabels={100,1k,10k,100k},
+  ytick={0.02,0.05,0.1,0.2,0.5,1,2,5,10},yticklabels={0.02,0.05,0.1,0.2,0.5,1,2,5,10},
+  xlabel={Tracks per frame},ylabel={Median wall time (ms/frame)},
+  legend style={at={(0.015,0.98)},anchor=north west}
+]
+  \addplot[cpu line,repeat range] coordinates {(100,0.0430313667) += (0,0.00083523333) -= (0,0.00031626667)
+(1000,0.110473733) += (0,0.0002498) -= (0,0.0030748)
+(10000,0.578204233) += (0,0.0059439) -= (0,0.0006916)
+(100000,5.96224417) += (0,0.019520433) -= (0,0.029226034)};
+  \addlegendentry{Fastest measured CPU}
+  \addplot[thread line,repeat range] coordinates {(100,0.2489826) += (0,0.0001088333) -= (0,8.58667e-05)
+(1000,0.2548069) += (0,9.14667e-05) -= (0,0.0002859)
+(10000,0.283030667) += (0,0.0004068) -= (0,7.14667e-05)
+(100000,1.03278167) += (0,0.001231633) -= (0,0.0997562003)};
+  \addlegendentry{CUDA, thread per track}
+  \addplot[warp line,repeat range] coordinates {(100,0.0282896) += (0,0.00015663333) -= (0,6.613333e-05)
+(1000,0.0314075) += (0,2.87e-05) -= (0,5.813333e-05)
+(10000,0.0919458333) += (0,1.5e-05) -= (0,4.176666e-05)
+(100000,0.5908504) += (0,0.0002140667) -= (0,0.0001185667)};
+  \addlegendentry{CUDA, warp per track}
+\end{axis}
+\end{tikzpicture}
+\caption{Filter wall time by workload. Each marker is the median of three
+repeats and whiskers span the min--max. Short whiskers may sit inside the marker.}
+\label{fig:filter}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rr rrr rr@{}}
+\toprule
+Tracks & CPU threads & CPU & Thread CUDA & Warp CUDA & Warp speedup & Warp rate \\
+\midrule
+100 & 64 & 0.0430 & 0.2490 & 0.0283 & 1.52\timesx{} & 3.535 \\
+1,000 & 128 & 0.1105 & 0.2548 & 0.0314 & 3.52\timesx{} & 31.840 \\
+10,000 & 128 & 0.5782 & 0.2830 & 0.0919 & 6.29\timesx{} & 108.760 \\
+100,000 & 128 & 5.9622 & 1.0328 & 0.5909 & 10.09\timesx{} & 169.248 \\
+\bottomrule
+\end{tabular}
+\caption{Time columns are ms/frame. Warp speedup is relative to the fastest
+measured CPU, and warp rate is in millions of track updates/s.}
+\end{table}
+
+\vspace{0.3em}
+\reportsubheading{A100 kernel counters at 100,000 tracks}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll rrrrrr@{}}
+\toprule
+Mapping & Kernel & Time ($\mu$s) & Reg./thread & Occupancy & SM peak & DRAM MB & Sectors/req. \\
+\midrule
+Thread per track & Forecast & 344.13 & 32 & 35.3\% & 61.7\% & 284.7 & 4.00 \\
+Thread per track & Update & 671.36 & 40 & 42.3\% & 24.7\% & 599.1 & 4.01 \\
+Warp per track & Forecast & 317.41 & 38 & 71.0\% & 75.3\% & 240.6 & 4.00 \\
+Warp per track & Update & 364.86 & 48 & 58.2\% & 72.8\% & 240.1 & 3.50 \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\small
+Nsight Compute sampled one warmed launch per kernel. Occupancy is achieved
+occupancy, SM peak is measured SM throughput as a percentage of peak, and DRAM MB
+is total reads plus writes. Sectors/req. refers to global loads. The warp update
+reduced DRAM traffic from 599.1 to 240.1 MB and sampled kernel time from
+671.4 to 364.9 $\mu$s. The speedups above use unprofiled timings.
+
+\clearpage
+\normalsize
+\reportheading{Full tracker speedup}
+
+The full tracker measures the path from detections to updated tracks, including
+CPU matching, track management, and hybrid CUDA transfers and waits. Input
+generation, the synthetic detector, grading, and GUI rendering are outside
+the timed tracker step. Both hybrid variants use the same CPU matcher.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  report axis,
+  group style={group size=3 by 1,horizontal sep=0.75cm,ylabels at=edge left,yticklabels at=edge left},
+  width=0.314\linewidth,height=7.85cm,
+  xmode=log,log basis x=2,ymode=log,log basis y=2,
+  xmin=0.88,xmax=154,ymin=0.37,ymax=29,
+  xtick={1,4,16,64,128},xticklabels={1,4,16,64,128},
+  ytick={0.5,1,2,4,8,16},yticklabels={0.5,1,2,4,8,16},
+  xlabel={Host threads},ylabel={Speedup vs. same-thread CPU ($\times$)}
+]
+\nextgroupplot[title={1,000 tracks},legend to name=hybridlegend,legend columns=3]
+  \addplot[cpu baseline] coordinates {(1,1) (128,1)};
+  \addlegendentry{Same-thread CPU}
+  \addplot[thread line] coordinates {(1,9.19250067)
+(2,3.98564135)
+(4,2.2764949)
+(8,1.46197541)
+(16,0.895497434)
+(32,0.690347127)
+(64,0.527451404)
+(128,0.492471344)};
+  \addlegendentry{Thread hybrid}
+  \addplot[warp line] coordinates {(1,18.5405611)
+(2,7.42043977)
+(4,4.41971745)
+(8,2.6663543)
+(16,1.71583283)
+(32,1.2796224)
+(64,0.995614294)
+(128,0.874873413)};
+  \addlegendentry{Warp hybrid}
+\nextgroupplot[title={10,000 tracks}]
+  \addplot[cpu baseline] coordinates {(1,1) (128,1)};
+  \addplot[thread line] coordinates {(1,19.4465629)
+(2,8.71442694)
+(4,5.10498359)
+(8,3.0154834)
+(16,1.88124464)
+(32,1.3228025)
+(64,1.07483241)
+(128,0.907801291)};
+  \addplot[warp line] coordinates {(1,21.9541311)
+(2,9.66541094)
+(4,5.61309436)
+(8,3.36788771)
+(16,2.08741721)
+(32,1.47342138)
+(64,1.19900906)
+(128,0.99534631)};
+\nextgroupplot[title={100,000 tracks}]
+  \addplot[cpu baseline] coordinates {(1,1) (128,1)};
+  \addplot[thread line] coordinates {(1,18.5909251)
+(2,9.03162767)
+(4,5.30744829)
+(8,3.22066575)
+(16,2.03978309)
+(32,1.4790102)
+(64,1.17986043)
+(128,1.03328049)};
+  \addplot[warp line] coordinates {(1,18.8647626)
+(2,9.260351)
+(4,5.42395026)
+(8,3.23942592)
+(16,2.06354939)
+(32,1.51104563)
+(64,1.22155394)
+(128,1.05983864)};
+\end{groupplot}
+\end{tikzpicture}
+
+\vspace{7pt}
+\pgfplotslegendfromname{hybridlegend}
+\caption{Hybrid median speedup at each host thread count $p$, calculated as
+$T_{\mathrm{CPU}}(p)/T_{\mathrm{hybrid}}(p)$. Values above 1 indicate a faster
+hybrid tracker at the same $p$. Each point uses three repeats.}
+\label{fig:hybrid}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}r rrr rr@{}}
+\toprule
+& \multicolumn{3}{c}{Best ms/frame (host threads)} & \multicolumn{2}{c}{Speedup vs. best CPU} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Tracks & CPU & Thread hybrid & Warp hybrid & Thread hybrid & Warp hybrid \\
+\midrule
+1,000 & 0.42 (128) & 0.64 (1) & 0.32 (1) & 0.65\timesx{} & 1.31\timesx{} \\
+10,000 & 3.09 (128) & 3.03 (1) & 2.68 (1) & 1.02\timesx{} & 1.15\timesx{} \\
+100,000 & 32.94 (128) & 31.27 (8) & 30.69 (64) & 1.05\timesx{} & 1.07\timesx{} \\
+\bottomrule
+\end{tabular}
+\caption{Best measured configuration for each backend, chosen independently
+by median frame time over the sweep.}
+\end{table}
+
+At 100,000 tracks, the three runs for the best CPU setting (128 threads) took
+32.35, 32.94, and 71.78 ms/frame. The best warp hybrid setting (64 threads)
+ranged from 30.46 to 30.81 ms/frame. The 1.07\timesx{} best-versus-best
+result is a single-job median comparison. The wide CPU repeat range matters
+when interpreting a gain of this size.
+
+\clearpage
+\reportheading{Where full-tracker time goes}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  report axis,xbar stacked,cycle list name=stages,
+  width=0.90\linewidth,height=6.5cm,
+  xmin=0,xmax=36,xtick={0,5,10,15,20,25,30,35},
+  ytick={0,1,2},yticklabels={Warp hybrid (64),Thread hybrid (8),CPU only (128)},
+  enlarge y limits=0.30,
+  bar width=14pt,
+  ymajorgrids=false,
+  xlabel={Time per frame (ms)},
+  legend style={at={(0.5,1.035)},anchor=south,legend columns=4}
+]
+  \addplot coordinates {(4.72941153,2) (3.9916744,1) (4.3376753,0)};
+  \addlegendentry{Forecast}
+  \addplot coordinates {(21.6717573,2) (21.7635642,1) (21.0976826,0)};
+  \addlegendentry{Match}
+  \addplot coordinates {(3.1469066,2) (1.90149403,1) (1.56533227,0)};
+  \addlegendentry{Update}
+  \addplot coordinates {(3.3953409,2) (3.6102549,1) (3.68810637,0)};
+  \addlegendentry{Manage}
+\end{axis}
+\end{tikzpicture}
+\caption{Stage times at 100,000 tracks from the median-total repeat of each
+backend's fastest setting. The bars sum to that repeat's total.}
+\label{fig:stages}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Backend & Threads & Forecast & Match & Update & Manage & Total & Copies$^*$ \\
+\midrule
+CPU only & 128 & 4.73 & 21.67 & 3.15 & 3.40 & 32.94 & 0.000 \\
+Thread hybrid & 8 & 3.99 & 21.76 & 1.90 & 3.61 & 31.27 & 0.666 \\
+Warp hybrid & 64 & 4.34 & 21.10 & 1.57 & 3.69 & 30.69 & 0.625 \\
+\bottomrule
+\end{tabular}
+\caption{Stage and copy times in ms/frame. $^*$Copy time is already included in
+the stage columns.}
+\end{table}
+
+At 100,000 tracks, matching took 21.10 ms/frame, about 68.7\% of the
+fastest warp hybrid run. Forecast and update accounted for 23.9\% of the
+fastest CPU run. If those two stages alone became instantaneous and the other
+costs stayed fixed, Amdahl's law would give an estimated ceiling of
+1.31\timesx{}. The filter-only 10.09\timesx{} gain applies to a narrower timing
+window, so matching is the main reason the full-tracker gain is smaller.
+
+\reportsubheading{Tracking accuracy and correctness}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Backend & Host threads & RMSE (px) & Coverage & ID switches \\
+\midrule
+CPU only & 128 & 2.0281 & 94.355\% & 139,701 \\
+Thread hybrid & 8 & 2.0281 & 94.355\% & 139,725 \\
+Warp hybrid & 64 & 2.0273 & 94.355\% & 139,661 \\
+\bottomrule
+\end{tabular}
+\caption{Median tracking quality at 100,000 tracks for the fastest setting of
+each backend. Accuracy and ID switches use all 36 processed frames, including
+warmup.}
+\end{table}
+
+\small
+The CPU tracker passed 20 checks, the hybrid tracker suite passed, and each of the
+10 GPU-versus-CPU checks passed the 0.05 px tolerance. The largest logged
+difference was approximately 0.0001 px. The job produced 336 unprofiled timing
+rows. Source measurements are in the CPU-only, GPU, and hybrid CSVs under job
+directory \texttt{3610233}. The transfer copy recorded the Git revision as
+\texttt{unknown}.
+
+\end{document}
