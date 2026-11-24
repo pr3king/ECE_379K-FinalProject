@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/scratch/11852/prk565/enkf/results/3610233/setup/build/cmake_install.cmake",
+		"/scratch/11852/prk565/enkf/results/3610233/setup/build/enkf_data/cmake_install.cmake",
+		"/scratch/11852/prk565/enkf/results/3610233/setup/build/engine/cmake_install.cmake",
+		"/scratch/11852/prk565/enkf/results/3610233/setup/build/gui/cmake_install.cmake",
+		"/scratch/11852/prk565/enkf/results/3610233/setup/build/bench/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

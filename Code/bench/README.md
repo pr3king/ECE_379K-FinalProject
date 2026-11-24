@@ -103,8 +103,10 @@ to 45 minutes. Submit from the repository root or `Code/`. The job loads GCC,
 CMake 3.21+, and CUDA 12+ and builds on the allocated compute node. It then
 runs the correctness checks, timing sweeps, and available profilers. Headless
 data generation and timing require zero Python packages or downloads. Python
-3.6+ is optional for the standard-library summary script. You can select the
-regular A100 queue with `sbatch -p gpu-a100` if the development queue is busy.
+3.6+ is optional for the standard-library summary script. A source-only copy
+of `Code/` works and records the commit as `unknown` when Git metadata is absent.
+You can select the regular A100 queue with `sbatch -p gpu-a100` if the development
+queue is busy.
 See the [Lonestar6 user guide](https://docs.tacc.utexas.edu/hpc/lonestar6/).
 
 ```bash

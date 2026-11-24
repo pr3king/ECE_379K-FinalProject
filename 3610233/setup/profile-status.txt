@@ -1,0 +1,15 @@
+perf-1: OK
+perf-16: OK
+ncu-counter-check: OK
+ncu-cuda-forecast: OK
+ncu-cuda-forecast-export: OK
+ncu-cuda-observation: OK
+ncu-cuda-observation-export: OK
+ncu-cuda-warp-forecast: OK
+ncu-cuda-warp-forecast-export: OK
+ncu-cuda-warp-observation: OK
+ncu-cuda-warp-observation-export: OK
+nsys-hybrid: OK
+nsys-hybrid-stats: OK
+nsys-hybrid-warp: OK
+nsys-hybrid-warp-stats: OK

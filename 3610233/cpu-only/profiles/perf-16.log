@@ -1,0 +1,1 @@
+cpu threads=16 model=ct tracks=100000 ensemble=64 repeat=1 predict=22.0659 ms update=14.4240 ms wall=36.4901 ms/frame filtered_rmse=1.4497 px

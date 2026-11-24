@@ -1,0 +1,6 @@
+synthetic-100000-seed1 hybrid-enkf-ct-M64 threads=16 rmse=2.024 raw=2.827 switches=28831 coverage=0.856 new_tracks=610 new_cells=0 ms/frame=31.870
+Collecting data...
+Generating '/tmp/nsys-report-a2be.qdstrm'
+[1/1] [0%                          ] nsys-hybrid.nsys-rep[1/1] [0%                          ] nsys-hybrid.nsys-rep[1/1] [7%                          ] nsys-hybrid.nsys-rep[1/1] [======35%                   ] nsys-hybrid.nsys-rep[1/1] [==============63%           ] nsys-hybrid.nsys-rep[1/1] [==============64%           ] nsys-hybrid.nsys-rep[1/1] [====================84%     ] nsys-hybrid.nsys-rep[1/1] [========================100%] nsys-hybrid.nsys-rep[1/1] [========================100%] nsys-hybrid.nsys-rep
+Generated:
+    /scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.nsys-rep

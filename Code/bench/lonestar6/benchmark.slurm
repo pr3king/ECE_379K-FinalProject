@@ -113,8 +113,13 @@ if [[ $cuda == ON ]]; then
     fi
 fi
 
-export ENKF_GIT_COMMIT
-ENKF_GIT_COMMIT=$(git rev-parse --short HEAD)
+git_checkout=false
+revision=
+if git ls-files --error-unmatch CMakeLists.txt >/dev/null 2>&1 &&
+    revision=$(git rev-parse --short HEAD 2>/dev/null); then
+    git_checkout=true
+fi
+export ENKF_GIT_COMMIT="${revision:-${ENKF_GIT_COMMIT:-unknown}}"
 export HOSTNAME
 export OMP_PLACES="${OMP_PLACES:-cores}" OMP_PROC_BIND="${OMP_PROC_BIND:-spread}" OMP_DYNAMIC=FALSE
 available=$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc)
@@ -166,7 +171,11 @@ tracker_frames=$(( tracker_warmup + frames ))
     echo "Slurm account: ${SLURM_JOB_ACCOUNT:-TRA25006}, partition: ${SLURM_JOB_PARTITION:-gpu-a100-dev}"
     hostname
     echo "CMake preset: $preset"
-    git status --short
+    if $git_checkout; then
+        git status --short
+    else
+        echo "Source copied without Git metadata"
+    fi
     module list 2>&1
     lscpu
     echo "CPUs visible to job: $available"

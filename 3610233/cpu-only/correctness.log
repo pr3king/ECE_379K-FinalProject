@@ -1,0 +1,35 @@
+1. EnKF converges to the exact Kalman filter (linear model, oracle matching)
+     M =   8: mean |EnKF - KF| = 1.3534 px
+     M =  32: mean |EnKF - KF| = 0.3729 px
+     M = 128: mean |EnKF - KF| = 0.1689 px
+     M = 512: mean |EnKF - KF| = 0.0816 px
+  [PASS] difference shrinks as the ensemble grows
+  [PASS] M=512 is 16.6x closer than M=8 (theory ~8x for 1/sqrt(M))
+  [PASS] M=512 mean is within 0.082 px of the exact KF
+2. The filter reduces measurement noise
+  [PASS] CV EnKF, oracle: 1.424 px vs raw 2.826 px
+  [PASS] CT EnKF, oracle: 1.583 px vs raw 2.826 px
+  [PASS] CT EnKF, real matching: 1.660 px vs raw 2.826 px
+3. Grid matcher equals brute force
+  [PASS] identical assignments, including the recovery pass, on 20 random scenes (5503 matches)
+4. Same results for any thread count
+  [PASS] 1 thread and 3 threads give bit-identical tracks every frame
+  [PASS] same for the exact KF
+5. Coasting through dropped detections
+  [PASS] 30% dropout: 90.7% of cells still followed
+  [PASS] error including coasting frames 2.228 px < raw 2.857 px
+6. Track life cycle
+  [PASS] tracks are tentative for 2 frames and confirmed on the 3rd hit
+  [PASS] after the cell vanishes, its track coasts (frame 9: 25 tracks)
+  [PASS] and is deleted after max_misses + 1 missed frames (24 tracks)
+7. Well-separated cells: no identity mistakes
+  [PASS] ID switches: 0
+  [PASS] coverage 95.0% (max 95%: 2 of 40 frames are pre-confirmation)
+8. Recovery pass: a cell that moves unexpectedly keeps its track
+  [PASS] Q 4x too small: 96 lost tracks without recovery, 2 with
+  [PASS] Q 10x too small: 84 lost tracks; with Q fitted to the data: 1
+9. Fitting the motion noise to a dataset
+  [PASS] true accel_std 0.20 -> estimated 0.199
+  [PASS] true accel_std 0.80 -> estimated 0.796
+
+all tracker checks passed

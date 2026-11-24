@@ -1,0 +1,34 @@
+Generating SQLite file /scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid-warp.sqlite from /scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid-warp.nsys-rep
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid-warp.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     50.7          4694668         13  361128.3  363969.0    350401    364641       5736.4  void enkf::<unnamed>::warp_observation_kernel<enkf::ModelCT, (int)2, (bool)0>(float *, int, enkf::I…
+     44.1          4087082         13  314390.9  317025.0    304801    317601       5332.4  void enkf::<unnamed>::warp_forecast_kernel<enkf::ModelCT, (int)2>(float *, int, enkf::MotionParams,…
+      5.2           481984         14   34427.4    8720.0      8544    368704      96211.5  void enkf::<unnamed>::warp_observation_kernel<enkf::ModelCT, (int)2, (bool)1>(float *, int, enkf::I…
+
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid-warp.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)            Operation           
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ------------------------------
+     51.5          2431077     40   60776.9   51584.0      2496    135520      51765.6  [CUDA memcpy Device-to-Host]  
+     42.8          2022468     67   30186.1   47616.0      1824     50465      22690.8  [CUDA memcpy Host-to-Device]  
+      5.6           266465      9   29607.2   10304.0      4960    124800      40140.3  [CUDA memcpy Device-to-Device]
+
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid-warp.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)   Med (ns)  Min (ns)  Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  ---------  --------  --------  ---------  -----------  ----------------------
+     84.9        204287671         34  6008460.9  155989.0      4749  197897717   33906662.8  cudaMalloc            
+      5.3         12794611         40   319865.3    9072.0      5139   12355455    1951808.5  cudaLaunchKernel      
+      4.6         10986238         40   274656.0  399457.0     13044     421484     184559.5  cudaStreamSynchronize 
+      3.5          8507313        116    73338.9   47620.0      4949     338017      86713.6  cudaMemcpy            
+      1.6          3965746         34   116639.6  121604.0      6722     306066      83926.9  cudaFree              
+      0.0             1202          1     1202.0    1202.0      1202       1202          0.0  cuModuleGetLoadingMode
+

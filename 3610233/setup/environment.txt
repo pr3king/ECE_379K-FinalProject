@@ -1,0 +1,76 @@
+commit: unknown
+Slurm job: 3610233
+Slurm account: TRA25006, partition: gpu-a100-dev
+c301-001.ls6.tacc.utexas.edu
+CMake preset: tacc-a100
+Source copied without Git metadata
+
+Currently Loaded Modules:
+  1) autotools/1.4   4) TACC            7) impi/19.0.9
+  2) pmix/3.2.3      5) gcc/11.2.0      8) cmake/4.1.1
+  3) xalt/3.1        6) python3/3.9.7   9) cuda/12.8   (g)
+
+  Where:
+   g:  built for GPU
+
+ 
+
+Architecture:        x86_64
+CPU op-mode(s):      32-bit, 64-bit
+Byte Order:          Little Endian
+CPU(s):              128
+On-line CPU(s) list: 0-127
+Thread(s) per core:  1
+Core(s) per socket:  64
+Socket(s):           2
+NUMA node(s):        2
+Vendor ID:           AuthenticAMD
+CPU family:          25
+Model:               1
+Model name:          AMD EPYC 7763 64-Core Processor
+Stepping:            1
+CPU MHz:             2450.000
+CPU max MHz:         3529.0520
+CPU min MHz:         1500.0000
+BogoMIPS:            4890.71
+Virtualization:      AMD-V
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            512K
+L3 cache:            32768K
+NUMA node0 CPU(s):   0-63
+NUMA node1 CPU(s):   64-127
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid extd_apicid aperfmperf pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 invpcid_single hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local clzero irperf xsaveerptr wbnoinvd amd_ppin brs arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca
+CPUs visible to job: 128
+Cpus_allowed_list:	0-127
+OMP_PLACES=cores OMP_PROC_BIND=spread OMP_DYNAMIC=FALSE OMP_THREAD_LIMIT=unset
+model=ct filter_seed=0 data_seed=1 detector_seed=0 ensemble_sizes=64
+warmup_frames=5 timed_frames=30 repeats=3
+filter_counts=100 1000 10000 100000 filter_threads=1 2 4 8 16 32 64 128
+tracker_counts=1000 10000 100000 tracker_threads=1 2 4 8 16 32 64 128 tracker_warmup=6
+g++ (GCC) 11.2.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cmake version 4.1.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Jan_15_19:20:09_PST_2025
+Cuda compilation tools, release 12.8, V12.8.61
+Build cuda_12.8.r12.8/compiler.35404655_0
+index, uuid, name, pci.bus_id, driver_version, memory.total [MiB]
+0, GPU-fa9e7095-75a8-8bcf-d6b2-9b1500bf8153, NVIDIA A100-PCIE-40GB, 00000000:21:00.0, 570.195.03, 40960 MiB
+1, GPU-582a4431-f318-d4dc-6430-05ea91b35d6a, NVIDIA A100-PCIE-40GB, 00000000:81:00.0, 570.195.03, 40960 MiB
+2, GPU-31d056e7-31a7-9830-3009-94b3cc1bd78d, NVIDIA A100-PCIE-40GB, 00000000:E2:00.0, 570.195.03, 40960 MiB
+CUDA_VISIBLE_DEVICES=unset
+perf version 4.18.0-553.150.1.el8_10.x86_64
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2024 NVIDIA Corporation
+Version 2025.1.0.0 (build 35237751) (public-release)
+NVIDIA Nsight Systems version 2024.6.2.225-246235244400v0
+NVIDIA (R) Compute Sanitizer
+Copyright (c) 2020-2025 NVIDIA Corporation
+Version 2025.1.0.0 (build 35351055) (public-release)

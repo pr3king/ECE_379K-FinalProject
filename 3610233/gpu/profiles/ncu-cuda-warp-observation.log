@@ -1,0 +1,5 @@
+==PROF== Connected to process 2513676 (/scratch/11852/prk565/enkf/results/3610233/setup/build/bin/bench_filter)
+==PROF== Profiling "warp_observation_kernel": 0%....50%....100% - 38 passes
+cuda-warp model=ct tracks=100000 ensemble=64 repeat=1 predict=0.2760 ms update=1903.2919 ms wall=1903.5817 ms/frame filtered_rmse=1.8799 px
+==PROF== Disconnected from process 2513676
+==PROF== Report: /scratch/11852/prk565/enkf/results/3610233/gpu/profiles/ncu-cuda-warp-observation.ncu-rep

@@ -1,0 +1,34 @@
+Generating SQLite file /scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.sqlite from /scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.nsys-rep
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     60.5          9814802         13  754984.8  754657.0    746881    763298       4824.9  void enkf::<unnamed>::observation_kernel<enkf::ModelCT, (bool)0>(float *, float *, int, enkf::InitP…
+     27.5          4468202         13  343707.8  343713.0    343009    344513        440.7  void enkf::<unnamed>::forecast_kernel<enkf::ModelCT>(float *, int, enkf::MotionParams, unsigned lon…
+     12.0          1944517         14  138894.1  117664.0    117441    411457      78452.9  void enkf::<unnamed>::observation_kernel<enkf::ModelCT, (bool)1>(float *, float *, int, enkf::InitP…
+
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)            Operation           
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ------------------------------
+     51.5          2444102     40   61102.6   52032.5      2464    135744      52048.9  [CUDA memcpy Device-to-Host]  
+     42.9          2033926     67   30357.1   48192.0      1824     49088      22816.2  [CUDA memcpy Host-to-Device]  
+      5.6           266369      9   29596.6   10208.0      5024    124896      40155.3  [CUDA memcpy Device-to-Device]
+
+Processing [/scratch/11852/prk565/enkf/results/3610233/hybrid/profiles/nsys-hybrid.sqlite] with [/opt/apps/cuda/12.8/nsight-systems-2024.6.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls  Avg (ns)   Med (ns)  Min (ns)  Max (ns)   StdDev (ns)           Name         
+ --------  ---------------  ---------  ---------  --------  --------  ---------  -----------  ----------------------
+     82.7        206523886         44  4693724.7  149567.0      2585  196227382   29547886.5  cudaMalloc            
+      7.2         17891873         40   447296.8  423893.5    120657     813291     279522.4  cudaStreamSynchronize 
+      4.9         12311848         40   307796.2    8772.0      4769   11853951    1872439.9  cudaLaunchKernel      
+      3.5          8669409        116    74736.3   47815.0      4659     321416      87445.1  cudaMemcpy            
+      1.8          4403306         44   100075.1  108820.0      2936     271962      72971.7  cudaFree              
+      0.0             1392          1     1392.0    1392.0      1392       1392          0.0  cuModuleGetLoadingMode
+

@@ -1,0 +1,5 @@
+==PROF== Connected to process 2513381 (/scratch/11852/prk565/enkf/results/3610233/setup/build/bin/bench_filter)
+==PROF== Profiling "forecast_kernel": 0%....50%....100% - 38 passes
+cuda model=ct tracks=100000 ensemble=64 repeat=1 predict=1929.7874 ms update=0.5494 ms wall=1930.3501 ms/frame filtered_rmse=1.8799 px
+==PROF== Disconnected from process 2513381
+==PROF== Report: /scratch/11852/prk565/enkf/results/3610233/gpu/profiles/ncu-cuda-forecast.ncu-rep
