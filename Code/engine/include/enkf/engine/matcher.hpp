@@ -21,8 +21,8 @@
 //      candidates into a thread-local list
 //   3. merge and sort all candidates                    serial, O(c log c)
 //   4. greedy assignment                                serial, O(c)
-// Steps 3-4 are the serial fraction, so matching is where Amdahl's law
-// shows up in the CPU timing breakdown.
+// The components mode partitions each pass by shared endpoints and sorts
+// and assigns independent components in parallel.
 //
 // Determinism: candidates are sorted on a full key (tentative, cost, track,
 // measurement), so the result doesn't depend on which thread found what.
@@ -30,10 +30,13 @@
 #pragma once
 
 #include <enkf/engine/cache_aligned.hpp>
+#include <enkf/engine/config.hpp>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <numeric>
 #include <vector>
 
 #if defined(_OPENMP)
@@ -51,6 +54,12 @@ struct MatchTrack {
     float recover_radius = 0.f;  // px; search radius for the recovery pass (0 = none)
 };
 
+struct MatchMetrics {
+    double grid_ms = 0, search_ms = 0, merge_ms = 0, partition_ms = 0, sort_ms = 0, assign_ms = 0;
+    size_t candidates = 0, normal_components = 0, recovery_components = 0, eligible_recovery_pairs = 0;
+    size_t largest_normal_pairs = 0, largest_recovery_pairs = 0;
+};
+
 class GatedMatcher {
 public:
     // track_meas[i] = measurement for tracks[i] or -1;
@@ -58,34 +67,46 @@ public:
     // recover_gate = 0 disables the recovery pass.
     void run(const std::vector<MatchTrack>& tracks, const float* mx, const float* my, size_t n,
              float gate, int threads, std::vector<int32_t>& track_meas,
-             std::vector<int32_t>& meas_track, float recover_gate = 0.f) {
+             std::vector<int32_t>& meas_track, float recover_gate = 0.f,
+             MatcherMode mode = MatcherMode::Global) {
         track_meas.assign(tracks.size(), -1);
         meas_track.assign(n, -1);
         recovered_ = 0;
+        metrics_ = {};
+        pairs_.clear();
         if (tracks.empty() || n == 0) return;
+        auto start = Clock::now();
         build_grid(tracks, mx, my, n);
+        metrics_.grid_ms = lap(start);
         collect_candidates(tracks, mx, my, gate, recover_gate, threads);
-        // Pass 1 candidates first (normal gate), then recovery candidates.
-        std::sort(pairs_.begin(), pairs_.end(), [](const Pair& a, const Pair& b) {
-            if (a.recovery != b.recovery) return a.recovery < b.recovery;
-            if (a.tentative != b.tentative) return a.tentative < b.tentative;
-            if (a.cost != b.cost) return a.cost < b.cost;
-            if (a.track != b.track) return a.track < b.track;
-            return a.meas < b.meas;
-        });
-        for (const Pair& p : pairs_) {
-            if (track_meas[p.track] < 0 && meas_track[p.meas] < 0) {
-                track_meas[p.track] = static_cast<int32_t>(p.meas);
-                meas_track[p.meas] = static_cast<int32_t>(p.track);
-                recovered_ += p.recovery;
-            }
+        metrics_.search_ms = lap(start);
+        merge_candidates(threads);
+        metrics_.merge_ms = lap(start);
+        metrics_.candidates = pairs_.size();
+        if (mode == MatcherMode::Components) {
+            components_pass(false, threads, track_meas, meas_track);
+            if (recover_gate > gate) components_pass(true, threads, track_meas, meas_track);
+        } else {
+            std::sort(pairs_.begin(), pairs_.end(), precedes);
+            metrics_.sort_ms = lap(start);
+            recovered_ = assign(pairs_.begin(), pairs_.end(), track_meas, meas_track);
+            metrics_.assign_ms = lap(start);
         }
     }
 
     size_t last_candidate_count() const { return pairs_.size(); }
     size_t last_recovered() const { return recovered_; }  // matches made by the recovery pass
+    const MatchMetrics& last_metrics() const { return metrics_; }
 
 private:
+    using Clock = std::chrono::steady_clock;
+    static double lap(Clock::time_point& start) {
+        const auto now = Clock::now();
+        const double elapsed = std::chrono::duration<double, std::milli>(now - start).count();
+        start = now;
+        return elapsed;
+    }
+
     struct Pair {
         float cost;
         uint32_t track;
@@ -93,6 +114,126 @@ private:
         uint8_t tentative;
         uint8_t recovery;  // 1 = only passes the wider recovery gate
     };
+
+    static bool precedes(const Pair& a, const Pair& b) {
+        if (a.recovery != b.recovery) return a.recovery < b.recovery;
+        if (a.tentative != b.tentative) return a.tentative < b.tentative;
+        if (a.cost != b.cost) return a.cost < b.cost;
+        if (a.track != b.track) return a.track < b.track;
+        return a.meas < b.meas;
+    }
+
+    using PairIterator = std::vector<Pair>::const_iterator;
+    static size_t assign(PairIterator begin, PairIterator end, std::vector<int32_t>& track_meas,
+                         std::vector<int32_t>& meas_track) {
+        size_t recovered = 0;
+        for (auto it = begin; it != end; ++it) {
+            const Pair& p = *it;
+            if (track_meas[p.track] < 0 && meas_track[p.meas] < 0) {
+                track_meas[p.track] = static_cast<int32_t>(p.meas);
+                meas_track[p.meas] = static_cast<int32_t>(p.track);
+                recovered += p.recovery;
+            }
+        }
+        return recovered;
+    }
+
+    size_t root(size_t vertex) {
+        while (parents_[vertex] != vertex) {
+            parents_[vertex] = parents_[parents_[vertex]];
+            vertex = parents_[vertex];
+        }
+        return vertex;
+    }
+
+    void join(size_t a, size_t b) {
+        a = root(a);
+        b = root(b);
+        if (a == b) return;
+        if (ranks_[a] < ranks_[b]) std::swap(a, b);
+        parents_[b] = a;
+        if (ranks_[a] == ranks_[b]) ++ranks_[a];
+    }
+
+    void components_pass(bool recovery, int threads, std::vector<int32_t>& track_meas,
+                         std::vector<int32_t>& meas_track) {
+        auto start = Clock::now();
+        eligible_.clear();
+        for (size_t i = 0; i < pairs_.size(); ++i) {
+            const Pair& p = pairs_[i];
+            if (p.recovery == recovery && (!recovery || (track_meas[p.track] < 0 && meas_track[p.meas] < 0)))
+                eligible_.push_back(i);
+        }
+        if (eligible_.empty()) {
+            metrics_.partition_ms += lap(start);
+            return;
+        }
+
+        const size_t tracks = track_meas.size();
+        const size_t vertices = tracks + meas_track.size();
+        parents_.resize(vertices);
+        std::iota(parents_.begin(), parents_.end(), size_t{0});
+        ranks_.assign(vertices, 0);
+        for (const size_t i : eligible_) {
+            const Pair& p = pairs_[i];
+            join(p.track, tracks + p.meas);
+        }
+
+        const size_t unseen = vertices;  // component IDs are smaller than the vertex count
+        component_.assign(vertices, unseen);
+        ends_.clear();
+        for (const size_t index : eligible_) {
+            const size_t representative = root(pairs_[index].track);
+            size_t& group = component_[representative];
+            if (group == unseen) {
+                group = ends_.size();
+                ends_.push_back(0);
+            }
+            ++ends_[group];
+        }
+        const size_t largest = *std::max_element(ends_.begin(), ends_.end());
+        if (recovery) {
+            metrics_.recovery_components = ends_.size();
+            metrics_.largest_recovery_pairs = largest;
+            metrics_.eligible_recovery_pairs = eligible_.size();
+        } else {
+            metrics_.normal_components = ends_.size();
+            metrics_.largest_normal_pairs = largest;
+        }
+        std::partial_sum(ends_.begin(), ends_.end(), ends_.begin());
+        grouped_.resize(eligible_.size());
+        // Reuse ends_ as per-component write cursors. After scattering they
+        // are the starts, so append a final sentinel to delimit the last group.
+        for (const size_t index : eligible_) {
+            const Pair& p = pairs_[index];
+            grouped_[--ends_[component_[root(p.track)]]] = p;
+        }
+        ends_.push_back(grouped_.size());
+        metrics_.partition_ms += lap(start);
+
+        const auto groups = static_cast<int64_t>(ends_.size() - 1);
+#if defined(_OPENMP)
+        const int workers = threads > 0 ? threads : omp_get_max_threads();
+        const bool parallel = workers > 1 && groups > 16 && grouped_.size() >= 1024;
+#pragma omp parallel for schedule(dynamic, 16) num_threads(workers) if(parallel)
+#else
+        (void)threads;
+#endif
+        for (int64_t group = 0; group < groups; ++group)
+            std::sort(grouped_.begin() + ends_[group], grouped_.begin() + ends_[group + 1], precedes);
+        metrics_.sort_ms += lap(start);
+
+        size_t recovered = 0;
+        // Different components have disjoint track and measurement indices.
+#if defined(_OPENMP)
+#pragma omp parallel for schedule(dynamic, 16) num_threads(workers) if(parallel) reduction(+:recovered)
+#endif
+        for (int64_t group = 0; group < groups; ++group)
+            recovered += assign(grouped_.begin() + ends_[group], grouped_.begin() + ends_[group + 1],
+                                track_meas, meas_track);
+        recovered_ += recovered;
+        metrics_.assign_ms += lap(start);
+    }
 
     // Each push_back updates the vector header. Give each worker its own line.
     struct alignas(cache_line_bytes) CandidateBuffer {
@@ -186,7 +327,15 @@ private:
                 }
             }
         }
-        pairs_.clear();
+    }
+
+    void merge_candidates(int threads) {
+        int nth = 1;
+#if defined(_OPENMP)
+        nth = threads > 0 ? threads : omp_get_max_threads();
+#else
+        (void)threads;
+#endif
         size_t total = 0;
         for (int t = 0; t < nth; ++t) total += local_[t].pairs.size();
         pairs_.reserve(total);
@@ -202,7 +351,11 @@ private:
     std::vector<uint32_t> start_, fill_, cell_of_, items_;
     std::vector<CandidateBuffer> local_;
     std::vector<Pair> pairs_;
+    std::vector<Pair> grouped_;
+    std::vector<size_t> eligible_, parents_, component_, ends_;
+    std::vector<uint8_t> ranks_;
     size_t recovered_ = 0;
+    MatchMetrics metrics_;
 };
 
 }  // namespace enkf

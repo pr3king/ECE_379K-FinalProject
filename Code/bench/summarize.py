@@ -4,6 +4,7 @@
 import argparse
 import csv
 from collections import defaultdict
+from math import isclose
 from pathlib import Path
 from statistics import median
 
@@ -92,10 +93,119 @@ def summarize(sources, destination, workload_fields, backend_field, time_field, 
                 writer.writerow(out)
 
 
+TRACKER_METRICS = ("total_ms", "forecast_ms", "match_ms", "update_ms", "manage_ms", "transfer_ms",
+                   "filter_ms", "filter_finish_ms", "first_frame_ms", "detector_ms_per_frame",
+                   "frames_per_sec", "active_tracks_per_frame", "active_track_frames_per_sec")
+
+
+def summarize_matcher(source, destination, reference):
+    workload = ("host", "git_commit", "backend", "threads", "filter", "model", "dataset", "tracks",
+                "ensemble", "timed_frames", "warmup_frames", "filter_seed", "detector_seed", "sigma",
+                "filter_sigma", "dropout", "gate", "recover_gate", "tile")
+    metrics = (*TRACKER_METRICS, "grid_ms", "search_ms", "merge_ms", "partition_ms", "sort_ms", "assign_ms")
+    ranges = ("total_ms", "match_ms", "filter_ms", "filter_finish_ms")
+    speedups = {"tracker_speedup": "total_ms", "match_speedup": "match_ms",
+                "filter_stage_speedup": "filter_ms", "filter_finish_speedup": "filter_finish_ms"}
+    counts = ("candidates_per_frame", "normal_components_per_frame", "recovery_components_per_frame",
+              "eligible_recovery_pairs_per_frame")
+    maxima = ("largest_normal_pairs", "largest_recovery_pairs")
+    quality = ("rmse_px", "matched_rmse_px", "raw_rmse_px", "coverage", "id_switches", "new_tracks", "new_cells")
+    groups = defaultdict(lambda: defaultdict(list))
+    with source.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            groups[tuple(row[field] for field in workload)][row["matcher"]].append(row)
+
+    columns = [*workload, "repeats_per_matcher", *speedups, "quality_equal",
+               *(f"{mode}_{field}" for mode in ("global", "components") for field in metrics),
+               *(f"{mode}_{field}_{bound}" for mode in ("global", "components")
+                 for field in ranges for bound in ("min", "max")),
+               *counts, *maxima]
+    results = []
+    with destination.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for key, matched in sorted(groups.items()):
+            baseline, experiment = matched["global"], matched["components"]
+            if not baseline or len(baseline) != len(experiment):
+                raise ValueError(f"incomplete matcher comparison for {key}")
+            result = dict(zip(workload, key), repeats_per_matcher=len(baseline))
+            for mode, rows in matched.items():
+                for field in metrics:
+                    samples = [float(row[field]) for row in rows]
+                    result[f"{mode}_{field}"] = median(samples)
+                    if field in ranges:
+                        result[f"{mode}_{field}_min"] = min(samples)
+                        result[f"{mode}_{field}_max"] = max(samples)
+            for name, field in speedups.items():
+                elapsed = result[f"components_{field}"]
+                result[name] = result[f"global_{field}"] / elapsed if elapsed > 0 else None
+            result["quality_equal"] = len({tuple(row[field] for field in quality)
+                                           for row in baseline + experiment}) == 1
+            for field in counts:
+                result[field] = median(float(row[field]) for row in experiment)
+            for field in maxima:
+                result[field] = max(int(row[field]) for row in experiment)
+            writer.writerow(result)
+            results.append(result)
+
+    if reference is not None:
+        compare_with_3610233(results, reference, destination.with_name("historical_comparison.csv"))
+
+
+def compare_with_3610233(results, reference, destination):
+    workload = ("backend", "threads", "filter", "model", "dataset", "tracks", "ensemble",
+                "timed_frames", "warmup_frames", "filter_seed", "detector_seed", "sigma",
+                "filter_sigma", "dropout", "tile")
+    original_names = {"backend": "engine", "ensemble": "ensemble_size",
+                      "total_ms": "total_ms_per_frame", "forecast_ms": "predict_ms"}
+    historical = defaultdict(list)
+    for subdir in ("cpu-only", "hybrid"):
+        with (reference / subdir / "tracker.csv").open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row["engine"] not in ("cpu", "hybrid-warp") or row["oracle"] != "0":
+                    continue
+                key = tuple(row[original_names.get(field, field)] for field in workload)
+                baseline = {field: float(row[original_names.get(field, field)]) for field in TRACKER_METRICS
+                            if field not in ("filter_ms", "filter_finish_ms", "active_track_frames_per_sec")}
+                baseline["filter_ms"] = baseline["forecast_ms"] + baseline["update_ms"]
+                baseline["filter_finish_ms"] = baseline["filter_ms"] + baseline["match_ms"]
+                baseline["active_track_frames_per_sec"] = baseline["active_tracks_per_frame"] * baseline["frames_per_sec"]
+                historical[key].append(baseline)
+
+    prefixes = ("job_3610233_global", "current_global", "current_components")
+    columns = ["historical_job", "current_host", *workload, "historical_repeats", "current_repeats",
+               *(f"{prefix}_{field}" for prefix in prefixes for field in TRACKER_METRICS)]
+    matched_count = 0
+    with destination.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for result in results:
+            key = tuple(result[field] for field in workload)
+            previous = historical.get(key)
+            # Job 3610233 used the default gates, which its CSV did not record.
+            same_gates = isclose(float(result["gate"]), 9.21, abs_tol=1e-6) and float(result["recover_gate"]) == 30
+            if not previous or not same_gates:
+                continue
+            row = dict(zip(workload, key), historical_job=3610233, current_host=result["host"],
+                       historical_repeats=len(previous), current_repeats=result["repeats_per_matcher"])
+            for field in TRACKER_METRICS:
+                row[f"job_3610233_global_{field}"] = median(sample[field] for sample in previous)
+                row[f"current_global_{field}"] = result[f"global_{field}"]
+                row[f"current_components_{field}"] = result[f"components_{field}"]
+            writer.writerow(row)
+            matched_count += 1
+    print(f"Wrote {matched_count} workloads comparable to job 3610233 to {destination}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
-    directory = parser.parse_args().run_directory
+    parser.add_argument("--reference-3610233", type=Path, help="directory holding the archived job's raw tracker CSVs")
+    args = parser.parse_args()
+    directory = args.run_directory
+    matcher = directory / "matcher" / "measurements.csv"
+    if matcher.is_file():
+        summarize_matcher(matcher, matcher.with_name("summary.csv"), args.reference_3610233)
     if (directory / "cpu-only").is_dir():
         filter_sources = [directory / "cpu-only" / "filter.csv", directory / "gpu" / "filter.csv"]
         tracker_sources = [directory / "cpu-only" / "tracker.csv", directory / "hybrid" / "tracker.csv"]
@@ -107,7 +217,7 @@ def main():
         comparison = directory
     filter_sources = [source for source in filter_sources if source.is_file()]
     tracker_sources = [source for source in tracker_sources if source.is_file()]
-    if not filter_sources and not tracker_sources:
+    if not filter_sources and not tracker_sources and not matcher.is_file():
         parser.error("no timing CSVs found in {}".format(directory))
 
     if filter_sources:

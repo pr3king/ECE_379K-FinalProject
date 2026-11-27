@@ -194,7 +194,7 @@ int main() {
     {
         std::mt19937 rng(5);
         std::uniform_real_distribution<float> U(0.f, 300.f), Ur(2.f, 25.f), Uc(0.5f, 6.f);
-        bool all_same = true;
+        bool all_same = true, components_same = true;
         size_t total_matches = 0;
         enkf::GatedMatcher gm;
         const float rgate = 30.f;
@@ -236,8 +236,42 @@ int main() {
             for (const P& p : ps)
                 if (btm[p.t] < 0 && bmt[p.m] < 0) { btm[p.t] = p.m; bmt[p.m] = p.t; ++total_matches; }
             all_same = all_same && tm == btm && mt == bmt;
+            const size_t recovered = gm.last_recovered();
+            gm.run(tr, mx.data(), my.data(), mx.size(), 9.21f, 3, tm, mt, rgate, enkf::MatcherMode::Components);
+            components_same = components_same && tm == btm && mt == bmt && gm.last_recovered() == recovered;
         }
         check(all_same, fmt("identical assignments, including the recovery pass, on 20 random scenes (%.0f matches)", total_matches));
+        check(components_same, "component matching agrees with brute force on 20 random scenes");
+    }
+    {
+        constexpr size_t groups = 1100;  // enough independent groups for parallel assignment
+        std::vector<enkf::MatchTrack> tracks;
+        std::vector<float> x, y(groups * 3, 0.f);
+        for (size_t i = 0; i < groups; ++i) {
+            const float base = 100.f * i;
+            const auto slot = static_cast<uint32_t>(tracks.size());
+            tracks.push_back({slot, base, 0, 1, 0, 1, 3, false, 3});
+            tracks.push_back({slot + 1, base, 0, 1, 0, 1, 3, true, 0});
+            tracks.push_back({slot + 2, base + 12, 0, 0.04f, 0, 0.04f, 0.25f, false, 20});
+            x.insert(x.end(), {base + 1, base - 1, base + 15});
+        }
+        enkf::GatedMatcher gm;
+        std::vector<int32_t> baseline_tracks, baseline_meas, matched_tracks, matched_meas;
+        gm.run(tracks, x.data(), y.data(), x.size(), 9.21f, 4, baseline_tracks, baseline_meas, 30.f);
+        gm.run(tracks, x.data(), y.data(), x.size(), 9.21f, 4, matched_tracks, matched_meas,
+               30.f, enkf::MatcherMode::Components);
+        const auto metrics = gm.last_metrics();
+        bool exact = matched_tracks == baseline_tracks && matched_meas == baseline_meas;
+        for (size_t i = 0; i < matched_tracks.size(); ++i)
+            exact = exact && matched_tracks[i] == static_cast<int32_t>(i);
+        check(exact && gm.last_recovered() == groups && metrics.normal_components == groups &&
+              metrics.recovery_components == groups && metrics.largest_normal_pairs == 4 &&
+              metrics.largest_recovery_pairs == 1 && metrics.eligible_recovery_pairs == groups,
+              "parallel components preserve ties, priorities and recovery across independent groups");
+        gm.run(tracks, nullptr, nullptr, 0, 9.21f, 4, matched_tracks, matched_meas,
+               30.f, enkf::MatcherMode::Components);
+        check(gm.last_candidate_count() == 0 && gm.last_metrics().normal_components == 0 &&
+              gm.last_recovered() == 0 && matched_meas.empty(), "empty frames clear matcher metrics");
     }
 
     // -----------------------------------------------------------------------

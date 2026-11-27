@@ -75,6 +75,7 @@ struct TrackView {
 struct StageTimes {
     double predict_ms = 0, match_ms = 0, update_ms = 0, manage_ms = 0;
     double transfer_ms = 0;  // host/device copies, already included in the stages above
+    MatchMetrics matching;
     double total() const { return predict_ms + match_ms + update_ms + manage_ms; }
 };
 
@@ -316,7 +317,7 @@ private:
         // ---- 2. match ----
         if (labels) match_oracle(meas, *labels);
         else matcher_.run(pred_, meas.x.data(), meas.y.data(), n, cfg_.gate, nth_, track_meas_, meas_track_,
-                          cfg_.recover_gate);
+                          cfg_.recover_gate, cfg_.matcher);
         const auto t2 = clock::now();
 
         // ---- 3. update (parallel) ----
@@ -342,6 +343,7 @@ private:
 
         times_.predict_ms = ms(t0, t1);
         times_.match_ms = ms(t1, t2);
+        times_.matching = labels ? MatchMetrics{} : matcher_.last_metrics();
         times_.update_ms = ms(t2, t3);
         times_.manage_ms = ms(t3, t4);
         if constexpr (Policy::uses_cuda) times_.transfer_ms = filter_.transfer_ms();

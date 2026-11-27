@@ -208,3 +208,88 @@ ENKF_SANITIZE=1 ENKF_TRACK_COUNTS=10000 ENKF_TRACKER_SIZES=10000 \
   H2D/D2H copies, CUDA synchronization, and gaps between launches. The trace
   and job timing CSVs remain useful when hardware counters are unavailable.
   [Nsight Systems user guide](https://docs.nvidia.com/nsight-systems/UserGuide/)
+
+## Matcher experiment
+
+[Performance log and presentation plan](../docs/planning/performance-log.md)
+
+`bench/lonestar6/matcher.slurm` uses allocation `TRA25006` and the
+`gpu-a100-dev` queue on Lonestar6. The batch job loads GCC, CMake and CUDA on
+the compute node, finds Python 3, builds the headless binaries, and generates
+the synthetic inputs in memory. It compares
+`--matcher global` versus `--matcher components`. Each case holds the filter
+backend, input and host thread count fixed. The job verifies equal exported
+tracks first, then alternates matcher order across timed repeats.
+
+From the local directory containing `Code/` and `3610233/`, bundle the code
+and the two small historical tracker CSVs.
+
+```bash
+tar --exclude='Code/build' --exclude='Code/build-*' \
+    --exclude='Code/data' --exclude='Code/example_reports' \
+    --exclude='Code/.venv' --exclude='Code/figures' \
+    -czf enkf-matcher-source.tar.gz Code \
+    3610233/cpu-only/tracker.csv 3610233/hybrid/tracker.csv
+scp enkf-matcher-source.tar.gz prk565@ls6.tacc.utexas.edu:
+ssh prk565@ls6.tacc.utexas.edu
+```
+
+On Lonestar6, unpack into a separate directory so your previous checkout
+and job remain available.
+
+```bash
+mkdir -p "$WORK/enkf-matcher"
+tar -xzf ~/enkf-matcher-source.tar.gz -C "$WORK/enkf-matcher"
+cd "$WORK/enkf-matcher/Code"
+sbatch bench/lonestar6/matcher.slurm
+```
+
+The defaults are CPU and warp-hybrid, 1,000, 10,000 and 100,000 tracks, 64 CT
+members, 1/2/4/8/16/32/64/128 host threads within the allocation, 30 timed
+frames after six excluded frames, and five repeats. The sizes, seeds, timing
+window, and thread sweep match job 3610233. The reference CSVs are optional.
+For a short smoke run, set `ENKF_TRACKER_SIZES=1000`,
+`ENKF_TRACKER_THREADS="1 8"`, `ENKF_FRAMES=5` and `ENKF_REPEATS=1` before
+`sbatch`. Use the full sweep for report timings.
+
+Results go under `$SCRATCH/enkf/results/<jobid>/`.
+
+- `matcher/measurements.csv` has one row per repeat. Stage timings average
+  across timed frames and graph maxima cover all timed frames. The matcher
+  measures the grid, candidate search, candidate-buffer merge, graph
+  partitioning, sorting, and assignment. Component counts and eligible
+  recovery edges are recorded for the components variant.
+- `matcher/summary.csv` has paired medians, ranges, quality checks and
+  speedups. Compare `filter_finish_ms` (forecast + match + update) to see how
+  much sooner the update stage completes, and `filter_ms` (forecast + update)
+  to see how long the two filter stages actually took. `total_ms` also
+  includes track management. It excludes the synthetic detector, grading,
+  and output I/O. Hybrid transfers are already included in the stage times.
+  Throughput is reported in frames/s and active track-frames/s. The latter
+  counts tracks on each processed frame, including coasting tracks.
+- `matcher/historical_comparison.csv` lines up comparable tracker workloads
+  from job 3610233 with both new versions when the reference CSVs are
+  available. Use it to check the new global baseline against the older job.
+  Use the paired results from the same job for the matcher speedup. The
+  standalone filter benchmark from 3610233 remains the kernel-throughput
+  reference.
+- `matcher/correctness.log` and `setup/environment.txt` record the export
+  checks, compiler and module versions, hardware, and OpenMP core binding.
+
+To bring the results back, substitute the ID printed by `sbatch` and bundle
+the result files on Lonestar6.
+
+~~~bash
+job_id=1234567
+tar -czf "$HOME/enkf-matcher-$job_id.tar.gz" \
+    -C "$SCRATCH/enkf/results/$job_id" matcher setup/environment.txt
+~~~
+
+On your local machine, use the same job ID.
+
+~~~bash
+job_id=1234567
+scp "prk565@ls6.tacc.utexas.edu:enkf-matcher-$job_id.tar.gz" .
+mkdir -p "$job_id"
+tar -xzf "enkf-matcher-$job_id.tar.gz" -C "$job_id"
+~~~

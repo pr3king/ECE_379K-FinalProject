@@ -18,6 +18,7 @@ if [[ ! -f CMakePresets.json || ! -f bench/bench_filter.cpp ]]; then
 fi
 
 cuda=${ENKF_CUDA:-ON}
+matcher_sweep=${ENKF_MATCHER_SWEEP:-0}
 export ENKF_PROFILE="${ENKF_PROFILE:-1}"
 output="${ENKF_RUN_DIR:-${SCRATCH:?Set SCRATCH or ENKF_RUN_DIR}/enkf/results/${SLURM_JOB_ID}}"
 mkdir -p "$output"
@@ -93,6 +94,26 @@ if ! load_toolchain > "$setup/modules.log" 2>&1; then
     exit 1
 fi
 cat "$setup/modules.log"
+
+if [[ $matcher_sweep == 1 ]]; then
+    if ! command -v python3 >/dev/null; then
+        module load python3 >> "$setup/modules.log" 2>&1
+    fi
+    matcher_output="$output/matcher"
+    mkdir -p "$matcher_output"
+    if [[ -s $matcher_output/measurements.csv ]]; then
+        echo "Matcher measurements already exist in $matcher_output. Use a new results directory." >&2
+        exit 1
+    fi
+    reference=${ENKF_REFERENCE_3610233:-"$PWD/../3610233"}
+    summary_args=()
+    if [[ -f $reference/cpu-only/tracker.csv && -f $reference/hybrid/tracker.csv ]]; then
+        summary_args+=(--reference-3610233 "$reference")
+    elif [[ -n ${ENKF_REFERENCE_3610233:-} ]]; then
+        echo "The reference directory must contain cpu-only/tracker.csv and hybrid/tracker.csv." >&2
+        exit 1
+    fi
+fi
 
 preset=cpu-native
 cuda_flags=()
@@ -185,6 +206,10 @@ tracker_frames=$(( tracker_warmup + frames ))
     echo "warmup_frames=$warmup timed_frames=$frames repeats=$repeats"
     echo "filter_counts=${tracks[*]} filter_threads=${thread_counts[*]}"
     echo "tracker_counts=${tracker_sizes[*]} tracker_threads=${tracker_threads[*]} tracker_warmup=$tracker_warmup"
+    if [[ $matcher_sweep == 1 ]]; then
+        python3 --version
+        echo "matcher_reference=${summary_args[*]:-none}"
+    fi
     g++ --version
     cmake --version
     if [[ $cuda == ON ]]; then
@@ -220,6 +245,44 @@ if [[ $cuda == ON ]]; then
             "$bench" --backend cuda-warp --model "$test_model" --tracks 129 --ensemble "$test_members" --frames 5 --verify || exit $?
         done
     done 2>&1 | tee "$gpu/correctness.log"
+fi
+
+if [[ $matcher_sweep == 1 ]]; then
+    backends=(cpu)
+    if [[ $cuda == ON ]]; then backends+=(hybrid-warp); fi
+    for members in "${ensembles[@]}"; do
+        common=(--model "$model" --ensemble "$members" --seed "$seed" --data-seed "$data_seed"
+                --det-seed "$detector_seed" --quiet)
+        for backend in "${backends[@]}"; do
+            if [[ $backend == hybrid-warp && $members -gt 128 ]]; then
+                echo "Skipping hybrid-warp for $members members"
+                continue
+            fi
+            # Compare all exported tracks within the same filter backend.
+            for mode in global components; do
+                "$tracker" --synthetic 1000 --backend "$backend" --threads "$available" --frames 12 \
+                    --matcher "$mode" "${common[@]}" --tracks-out "$matcher_output/check-$backend-$members-$mode.csv"
+            done
+            cmp "$matcher_output/check-$backend-$members-global.csv" "$matcher_output/check-$backend-$members-components.csv"
+            printf '%s M=%s: tracker exports match byte-for-byte\n' "$backend" "$members" | tee -a "$matcher_output/correctness.log"
+            for count in "${tracker_sizes[@]}"; do
+                for threads in "${tracker_threads[@]}"; do
+                    for ((repeat=1; repeat<=repeats; ++repeat)); do
+                        modes=(global components)
+                        if (( repeat % 2 == 0 )); then modes=(components global); fi
+                        for mode in "${modes[@]}"; do
+                            "$tracker" --synthetic "$count" --backend "$backend" --threads "$threads" \
+                                --frames "$tracker_frames" --warmup "$tracker_warmup" --matcher "$mode" \
+                                "${common[@]}" --match-csv "$matcher_output/measurements.csv"
+                        done
+                    done
+                done
+            done
+        done
+    done
+    python3 bench/summarize.py "$output" "${summary_args[@]}"
+    echo "Wrote matcher timings and summaries to $matcher_output"
+    exit 0
 fi
 
 for count in "${tracks[@]}"; do

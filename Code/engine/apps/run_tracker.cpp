@@ -31,8 +31,10 @@
 //   --tile K             K x K copies of the sequence (load multiplier)
 //   --frames F           only the first F frames (default 36 for synthetic)
 //   --warmup N           initial frames excluded from timing (default 0)
+//   --matcher global|components  CPU association strategy (default global)
 // Output:
 //   --csv FILE           append one result row (bench/ format)
+//   --match-csv FILE     append one matcher comparison row with phase timings
 //   --tracks-out FILE    every track every frame: frame,uid,status,x,y,meas
 //   --meas-out FILE      the detector output: frame,x,y (for gui/preview_tracks.py)
 //   --quiet              only print the summary line
@@ -67,7 +69,7 @@ struct Args {
     uint32_t tile = 1;
     uint32_t frames = 0, warmup = 0, synthetic_tracks = 0;
     uint64_t data_seed = 1;
-    std::string csv, tracks_out, meas_out;
+    std::string csv, match_csv, tracks_out, meas_out;
 };
 
 [[noreturn]] void usage(const char* argv0) {
@@ -78,6 +80,7 @@ struct Args {
                  "       [--turn-noise W] [--init-vel-std V] [--gate G] [--recover-gate G]\n"
                  "       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid|hybrid-warp] [--threads T]\n"
                  "       [--oracle] [--tile K] [--frames F] [--warmup N] [--csv FILE] [--tracks-out FILE]\n"
+                 "       [--matcher global|components] [--match-csv FILE]\n"
                  "       [--meas-out FILE] [--quiet]\n",
                  argv0);
     std::exit(2);
@@ -141,6 +144,12 @@ Args parse(int argc, char** argv) {
             if (a.backend != "cpu" && a.backend != "hybrid" && a.backend != "hybrid-warp") usage(argv[0]);
         }
         else if (k == "--threads") a.trk.threads = std::atoi(val());
+        else if (k == "--matcher") {
+            const std::string mode = val();
+            if (mode == "global") a.trk.matcher = enkf::MatcherMode::Global;
+            else if (mode == "components") a.trk.matcher = enkf::MatcherMode::Components;
+            else usage(argv[0]);
+        }
         else if (k == "--oracle") a.oracle = true;
         else if (k == "--tile") a.tile = static_cast<uint32_t>(std::atoi(val()));
         else if (k == "--frames") {
@@ -153,6 +162,7 @@ Args parse(int argc, char** argv) {
             a.data_seed = unsigned_arg<uint64_t>(val(), "--data-seed");
         }
         else if (k == "--csv") a.csv = val();
+        else if (k == "--match-csv") a.match_csv = val();
         else if (k == "--tracks-out") a.tracks_out = val();
         else if (k == "--meas-out") a.meas_out = val();
         else if (k == "--quiet") a.quiet = true;
@@ -164,6 +174,9 @@ Args parse(int argc, char** argv) {
     // By default the filter assumes the true noise level (matched R).
     if (!a.filter_sigma_set) a.trk.filter_sigma = a.det.sigma > 0 ? a.det.sigma : 0.5f;
     a.trk.init_pos_std = a.trk.filter_sigma;
+    if (a.oracle && !a.match_csv.empty()) throw std::invalid_argument("--match-csv requires gated matching");
+    if (!a.match_csv.empty() && a.csv == a.match_csv)
+        throw std::invalid_argument("--csv and --match-csv require separate files");
     if (a.backend == "hybrid-warp") a.trk.cuda_kernel = enkf::CudaKernel::Warp;
     if (a.synthetic_tracks)
         a.seq_dir = "synthetic-" + std::to_string(a.synthetic_tracks) + "-seed" + std::to_string(a.data_seed);
@@ -228,6 +241,7 @@ int main(int argc, char** argv) {
         using Clock = std::chrono::steady_clock;
         double detector_ms = 0.0, first_frame_ms = 0.0;
         uint64_t measurements = 0, active_tracks = 0;
+        enkf::MatchMetrics matching;
         for (uint32_t t = 0; t < T; ++t) {
             const auto det_start = Clock::now();
             det.run(seq, t, a.det, meas, truth);
@@ -253,6 +267,19 @@ int main(int argc, char** argv) {
                 sum.manage_ms += st.manage_ms;
                 sum.transfer_ms += st.transfer_ms;
                 active_tracks += tracker->tracks().size();
+                const auto& m = st.matching;
+                matching.grid_ms += m.grid_ms;
+                matching.search_ms += m.search_ms;
+                matching.merge_ms += m.merge_ms;
+                matching.partition_ms += m.partition_ms;
+                matching.sort_ms += m.sort_ms;
+                matching.assign_ms += m.assign_ms;
+                matching.candidates += m.candidates;
+                matching.normal_components += m.normal_components;
+                matching.recovery_components += m.recovery_components;
+                matching.eligible_recovery_pairs += m.eligible_recovery_pairs;
+                matching.largest_normal_pairs = std::max(matching.largest_normal_pairs, m.largest_normal_pairs);
+                matching.largest_recovery_pairs = std::max(matching.largest_recovery_pairs, m.largest_recovery_pairs);
             }
 
             if (tracks_out.is_open())
@@ -340,6 +367,53 @@ int main(int argc, char** argv) {
             out << '\n';
             out.flush();
             if (!out) throw std::runtime_error("could not write CSV " + a.csv);
+        }
+        if (!a.match_csv.empty()) {
+            const std::string header =
+                "backend,matcher,threads,filter,model,dataset,tracks,ensemble,timed_frames,warmup_frames,"
+                "filter_seed,detector_seed,sigma,filter_sigma,dropout,gate,recover_gate,tile,"
+                "total_ms,forecast_ms,match_ms,update_ms,manage_ms,transfer_ms,filter_ms,filter_finish_ms,"
+                "first_frame_ms,detector_ms_per_frame,frames_per_sec,active_tracks_per_frame,active_track_frames_per_sec,"
+                "grid_ms,search_ms,merge_ms,partition_ms,sort_ms,assign_ms,"
+                "candidates_per_frame,normal_components_per_frame,recovery_components_per_frame,"
+                "eligible_recovery_pairs_per_frame,largest_normal_pairs,largest_recovery_pairs,"
+                "rmse_px,matched_rmse_px,raw_rmse_px,coverage,id_switches,new_tracks,new_cells,git_commit,host";
+            std::ifstream probe(a.match_csv);
+            std::string existing_header;
+            const bool fresh = !std::getline(probe, existing_header);
+            if (!existing_header.empty() && existing_header.back() == '\r') existing_header.pop_back();
+            probe.close();
+            if (!fresh && existing_header != header)
+                throw std::runtime_error("matcher CSV header differs from this run; use a new CSV file");
+            std::ofstream out(a.match_csv, std::ios::app);
+            if (!out) throw std::runtime_error("could not open matcher CSV " + a.match_csv);
+            if (fresh) out << header << '\n';
+            const double filter_ms = (sum.predict_ms + sum.update_ms) / f;
+            const double filter_finish_ms = (sum.predict_ms + sum.match_ms + sum.update_ms) / f;
+            out << std::setprecision(10) << a.backend << ',' << enkf::to_string(a.trk.matcher) << ','
+                << tracker->threads() << ',' << enkf::to_string(a.trk.filter) << ',' << enkf::to_string(a.trk.model) << ','
+                << std::quoted(a.seq_dir, '"', '"') << ',' << g.true_cells_per_frame << ',' << a.trk.ensemble_size << ','
+                << timed_frames << ',' << a.warmup << ',' << a.trk.seed << ',' << a.det.seed << ',' << a.det.sigma << ','
+                << a.trk.filter_sigma << ',' << a.det.dropout << ',' << a.trk.gate << ',' << a.trk.recover_gate << ','
+                << a.tile << ',' << total << ',' << sum.predict_ms / f << ',' << sum.match_ms / f << ','
+                << sum.update_ms / f << ',' << sum.manage_ms / f << ',' << sum.transfer_ms / f << ','
+                << filter_ms << ',' << filter_finish_ms << ',' << first_frame_ms << ',' << detector_ms / f << ','
+                << frames_per_sec << ',' << active_tracks / f << ',' << active_tracks / f * frames_per_sec << ','
+                << matching.grid_ms / f << ',' << matching.search_ms / f << ',' << matching.merge_ms / f << ','
+                << matching.partition_ms / f << ',' << matching.sort_ms / f << ',' << matching.assign_ms / f << ','
+                << matching.candidates / f << ',';
+            if (a.trk.matcher == enkf::MatcherMode::Components) {
+                out << matching.normal_components / f << ',' << matching.recovery_components / f << ','
+                    << matching.eligible_recovery_pairs / f << ',' << matching.largest_normal_pairs << ','
+                    << matching.largest_recovery_pairs << ',';
+            } else {
+                out << ",,,,,";
+            }
+            out << g.rmse << ',' << g.matched_rmse << ',' << g.raw_rmse << ',' << g.coverage << ','
+                << g.id_switches << ',' << g.new_tracks << ',' << g.new_cells << ','
+                << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", "") << '\n';
+            out.flush();
+            if (!out) throw std::runtime_error("could not write matcher CSV " + a.match_csv);
         }
         return 0;
     } catch (const std::exception& e) {
