@@ -1,0 +1,2377 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/sbin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+      - "/bin/"
+    searched_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/uname"
+      - "/scratch/tacc/apps/cmake/4.1.1/sbin/uname"
+      - "/scratch/tacc/apps/cmake/4.1.1/uname"
+      - "/opt/apps/xalt/xalt/bin/uname"
+      - "/opt/apps/cuda/12.8/bin/uname"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/uname"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/uname"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/uname"
+      - "/opt/apps/gcc/11.2.0/bin/uname"
+      - "/opt/apps/pmix/3.2.3/bin/uname"
+      - "/opt/apps/autotools/1.4/bin/uname"
+      - "/usr/local/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:10 (project)"
+    message: |
+      The system is: Linux - 4.18.0-553.150.1.el8_10.x86_64 - x86_64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/sbin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    searched_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gmake"
+      - "/scratch/tacc/apps/cmake/4.1.1/sbin/gmake"
+      - "/scratch/tacc/apps/cmake/4.1.1/gmake"
+      - "/opt/apps/xalt/xalt/bin/gmake"
+      - "/opt/apps/cuda/12.8/bin/gmake"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gmake"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gmake"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gmake"
+      - "/opt/apps/gcc/11.2.0/bin/gmake"
+      - "/opt/apps/pmix/3.2.3/bin/gmake"
+      - "/opt/apps/autotools/1.4/bin/gmake"
+      - "/usr/local/bin/gmake"
+    found: "/usr/bin/gmake"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/"
+    found: "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+      ENV{INCLUDE}:
+        - "/opt/apps/cuda/12.8/include"
+        - "/opt/apps/gcc/11.2.0/include"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:10 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /opt/apps/gcc/11.2.0/bin/g++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCXX/a.out
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/ar"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/ranlib"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/strip"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/ld"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/nm"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/objdump"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/objcopy"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/readelf"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/bin/dlltool"
+      - "/opt/apps/xalt/xalt/bin/dlltool"
+      - "/opt/apps/cuda/12.8/bin/dlltool"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/dlltool"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/dlltool"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/dlltool"
+      - "/opt/apps/pmix/3.2.3/bin/dlltool"
+      - "/opt/apps/autotools/1.4/bin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/usr/bin/dlltool"
+      - "/usr/local/sbin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/dlltool"
+    found: false
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    found: "/opt/apps/gcc/11.2.0/bin/addr2line"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeFindBinUtils.cmake:238 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/bin/tapi"
+      - "/opt/apps/xalt/xalt/bin/tapi"
+      - "/opt/apps/cuda/12.8/bin/tapi"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/tapi"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/tapi"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/tapi"
+      - "/opt/apps/pmix/3.2.3/bin/tapi"
+      - "/opt/apps/autotools/1.4/bin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/usr/bin/tapi"
+      - "/usr/local/sbin/tapi"
+      - "/usr/sbin/tapi"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/tapi"
+    found: false
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Compiler/GNU-FindBinUtils.cmake:18 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_AR"
+    description: "A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ar-11.2"
+      - "gcc-ar-11"
+      - "gcc-ar11"
+      - "gcc-ar"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ar-11.2"
+      - "/opt/apps/xalt/xalt/bin/gcc-ar-11.2"
+      - "/opt/apps/cuda/12.8/bin/gcc-ar-11.2"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ar-11.2"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ar-11.2"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ar-11.2"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ar-11.2"
+      - "/opt/apps/autotools/1.4/bin/gcc-ar-11.2"
+      - "/usr/local/bin/gcc-ar-11.2"
+      - "/usr/bin/gcc-ar-11.2"
+      - "/usr/local/sbin/gcc-ar-11.2"
+      - "/usr/sbin/gcc-ar-11.2"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ar-11.2"
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ar-11"
+      - "/opt/apps/xalt/xalt/bin/gcc-ar-11"
+      - "/opt/apps/cuda/12.8/bin/gcc-ar-11"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ar-11"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ar-11"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ar-11"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ar-11"
+      - "/opt/apps/autotools/1.4/bin/gcc-ar-11"
+      - "/usr/local/bin/gcc-ar-11"
+      - "/usr/bin/gcc-ar-11"
+      - "/usr/local/sbin/gcc-ar-11"
+      - "/usr/sbin/gcc-ar-11"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ar-11"
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ar11"
+      - "/opt/apps/xalt/xalt/bin/gcc-ar11"
+      - "/opt/apps/cuda/12.8/bin/gcc-ar11"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ar11"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ar11"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ar11"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ar11"
+      - "/opt/apps/autotools/1.4/bin/gcc-ar11"
+      - "/usr/local/bin/gcc-ar11"
+      - "/usr/bin/gcc-ar11"
+      - "/usr/local/sbin/gcc-ar11"
+      - "/usr/sbin/gcc-ar11"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ar11"
+    found: "/opt/apps/gcc/11.2.0/bin/gcc-ar"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Compiler/GNU-FindBinUtils.cmake:30 (find_program)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCXXCompiler.cmake:207 (include)"
+      - "CMakeLists.txt:10 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER_RANLIB"
+    description: "A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gcc-ranlib-11.2"
+      - "gcc-ranlib-11"
+      - "gcc-ranlib11"
+      - "gcc-ranlib"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ranlib-11.2"
+      - "/opt/apps/xalt/xalt/bin/gcc-ranlib-11.2"
+      - "/opt/apps/cuda/12.8/bin/gcc-ranlib-11.2"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ranlib-11.2"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ranlib-11.2"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ranlib-11.2"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ranlib-11.2"
+      - "/opt/apps/autotools/1.4/bin/gcc-ranlib-11.2"
+      - "/usr/local/bin/gcc-ranlib-11.2"
+      - "/usr/bin/gcc-ranlib-11.2"
+      - "/usr/local/sbin/gcc-ranlib-11.2"
+      - "/usr/sbin/gcc-ranlib-11.2"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ranlib-11.2"
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ranlib-11"
+      - "/opt/apps/xalt/xalt/bin/gcc-ranlib-11"
+      - "/opt/apps/cuda/12.8/bin/gcc-ranlib-11"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ranlib-11"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ranlib-11"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ranlib-11"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ranlib-11"
+      - "/opt/apps/autotools/1.4/bin/gcc-ranlib-11"
+      - "/usr/local/bin/gcc-ranlib-11"
+      - "/usr/bin/gcc-ranlib-11"
+      - "/usr/local/sbin/gcc-ranlib-11"
+      - "/usr/sbin/gcc-ranlib-11"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ranlib-11"
+      - "/opt/apps/gcc/11.2.0/bin/gcc-ranlib11"
+      - "/opt/apps/xalt/xalt/bin/gcc-ranlib11"
+      - "/opt/apps/cuda/12.8/bin/gcc-ranlib11"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/gcc-ranlib11"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/gcc-ranlib11"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/gcc-ranlib11"
+      - "/opt/apps/pmix/3.2.3/bin/gcc-ranlib11"
+      - "/opt/apps/autotools/1.4/bin/gcc-ranlib11"
+      - "/usr/local/bin/gcc-ranlib11"
+      - "/usr/bin/gcc-ranlib11"
+      - "/usr/local/sbin/gcc-ranlib11"
+      - "/usr/sbin/gcc-ranlib11"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/gcc-ranlib11"
+    found: "/opt/apps/gcc/11.2.0/bin/gcc-ranlib"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:10 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0c730/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0c730.dir/build.make CMakeFiles/cmTC_0c730.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf'
+        Building CXX object CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o
+        /opt/apps/gcc/11.2.0/bin/g++   -v -o CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -c /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -quiet -v -D_GNU_SOURCE /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_0c730.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccaahomr.s
+        GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.18-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include
+         /usr/local/include
+         /opt/apps/gcc/11.2.0/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed
+         /usr/include
+        End of search list.
+        GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.18-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: a5321edc4262547bc848009d141fb4c9
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/'
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/as -v --64 -o CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccaahomr.s
+        GNU assembler version 2.37 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.37
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_0c730
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0c730.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0c730' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0c730.'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8TMqFj.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_0c730 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        collect2 version 11.2.0
+        /opt/apps/xalt/xalt/bin/ld -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8TMqFj.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_0c730 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        GNU ld (GNU Binutils) 2.37
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0c730' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0c730.'
+        /opt/apps/gcc/11.2.0/bin/g++  -v -Wl,-v CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_0c730
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:10 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+          add: [/usr/local/include]
+          add: [/opt/apps/gcc/11.2.0/include]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0/x86_64-pc-linux-gnu]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0/backward]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/opt/apps/gcc/11.2.0/include] ==> [/opt/apps/gcc/11.2.0/include]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/opt/apps/gcc/11.2.0/include/c++/11.2.0;/opt/apps/gcc/11.2.0/include/c++/11.2.0/x86_64-pc-linux-gnu;/opt/apps/gcc/11.2.0/include/c++/11.2.0/backward;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include;/usr/local/include;/opt/apps/gcc/11.2.0/include;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:10 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf']
+        ignore line: []
+        ignore line: [Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0c730/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_0c730.dir/build.make CMakeFiles/cmTC_0c730.dir/build]
+        ignore line: [gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-veAclf']
+        ignore line: [Building CXX object CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/opt/apps/gcc/11.2.0/bin/g++   -v -o CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -c /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/']
+        ignore line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -quiet -v -D_GNU_SOURCE /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_0c730.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccaahomr.s]
+        ignore line: [GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version isl-0.18-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version isl-0.18-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: a5321edc4262547bc848009d141fb4c9]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/']
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/as -v --64 -o CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccaahomr.s]
+        ignore line: [GNU assembler version 2.37 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.37]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_0c730]
+        ignore line: [/scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0c730.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_0c730' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_0c730.']
+        link line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8TMqFj.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_0c730 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc8TMqFj.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_0c730] ==> ignore
+          arg [/lib/../lib64/crt1.o] ==> obj [/lib/../lib64/crt1.o]
+          arg [/lib/../lib64/crti.o] ==> obj [/lib/../lib64/crti.o]
+          arg [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o] ==> obj [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o] ==> obj [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o]
+          arg [/lib/../lib64/crtn.o] ==> obj [/lib/../lib64/crtn.o]
+        ignore line: [collect2 version 11.2.0]
+        ignore line: [/opt/apps/xalt/xalt/bin/ld -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8TMqFj.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_0c730 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_0c730.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+        linker tool for 'CXX': /opt/apps/xalt/xalt/bin/ld
+        collapse obj [/lib/../lib64/crt1.o] ==> [/lib64/crt1.o]
+        collapse obj [/lib/../lib64/crti.o] ==> [/lib64/crti.o]
+        collapse obj [/lib/../lib64/crtn.o] ==> [/lib64/crtn.o]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> [/opt/apps/gcc/11.2.0/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> [/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> [/opt/apps/gcc/11.2.0/lib]
+        implicit libs: [stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+        implicit objs: [/lib64/crt1.o;/lib64/crti.o;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o;/lib64/crtn.o]
+        implicit dirs: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0;/opt/apps/gcc/11.2.0/lib64;/lib64;/usr/lib64;/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib;/opt/apps/gcc/11.2.0/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:10 (project)"
+    message: |
+      Running the CXX compiler's linker: "/opt/apps/xalt/xalt/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.37
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:1290 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCUDACompiler.cmake:98 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Checking whether the CUDA compiler is NVIDIA using "" matched "nvcc: [^
+      ]+ Cuda compiler driver":
+      nvcc: NVIDIA (R) Cuda compiler driver
+      Copyright (c) 2005-2025 NVIDIA Corporation
+      Built on Wed_Jan_15_19:20:09_PST_2025
+      Cuda compilation tools, release 12.8, V12.8.61
+      Build cuda_12.8.r12.8/compiler.35404655_0
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:462 (find_file)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:500 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:53 (__determine_compiler_id_test)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCUDACompiler.cmake:162 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:19 (enable_language)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCUDACompilerId.cu.in"
+    candidate_directories:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/"
+    found: "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerId.cu.in"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/scratch/tacc/apps/cmake/4.1.1"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+      ENV{INCLUDE}:
+        - "/opt/apps/cuda/12.8/include"
+        - "/opt/apps/gcc/11.2.0/include"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerId.cmake:53 (__determine_compiler_id_test)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCUDACompiler.cmake:162 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Compiling the CUDA compiler identification source file "CMakeCUDACompilerId.cu" succeeded.
+      Compiler: /opt/apps/cuda/12.8/bin/nvcc 
+      Build flags: 
+      Id flags: --keep;--keep-dir;tmp;-ccbin=/opt/apps/gcc/11.2.0/bin/g++ -v
+      
+      The output was:
+      0
+      nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+      #$ _NVVM_BRANCH_=nvvm
+      #$ _SPACE_= 
+      #$ _CUDART_=cudart
+      #$ _HERE_=/opt/apps/cuda/12.8/bin
+      #$ _THERE_=/opt/apps/cuda/12.8/bin
+      #$ _TARGET_SIZE_=
+      #$ _TARGET_DIR_=
+      #$ _TARGET_DIR_=targets/x86_64-linux
+      #$ TOP=/opt/apps/cuda/12.8/bin/..
+      #$ CICC_PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin
+      #$ NVVMIR_LIBRARY_DIR=/opt/apps/cuda/12.8/bin/../nvvm/libdevice
+      #$ LD_LIBRARY_PATH=/opt/apps/cuda/12.8/bin/../lib:/opt/apps/cuda/12.8/lib64:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64:/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64:/opt/apps/gcc11_2/python3/3.9.7/lib:/opt/apps/gcc/11.2.0/lib64:/opt/apps/gcc/11.2.0/lib:/opt/apps/pmix/3.2.3/lib:/usr/lib64
+      #$ PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin:/opt/apps/cuda/12.8/bin:/opt/apps/xalt/xalt/bin:/opt/apps/cuda/12.8/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/apps/gcc11_2/python3/3.9.7/bin:/opt/apps/gcc/11.2.0/bin:/opt/apps/pmix/3.2.3/bin:/opt/apps/autotools/1.4/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.
+      #$ INCLUDES="-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"  
+      #$ LIBRARIES=  "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"
+      #$ CUDAFE_FLAGS=
+      #$ PTXAS_FLAGS=
+      #$ rm tmp/a_dlink.reg.c
+      #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++ -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp4.ii" 
+      #$ cudafe++ --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed  --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" "tmp/CMakeCUDACompilerId.cpp4.ii" 
+      #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp1.ii" 
+      #$ "$CICC_PATH/cicc" --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed   -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c" -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" -o "tmp/CMakeCUDACompilerId.ptx"
+      #$ ptxas -arch=sm_52 -m64  "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_52.cubin" 
+      #$ fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=52,file=tmp/CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" 
+      #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"   -m64 "tmp/CMakeCUDACompilerId.cudafe1.cpp" -o "tmp/CMakeCUDACompilerId.o" 
+      #$ nvlink -m64 --arch=sm_52 --register-link-binaries="tmp/a_dlink.reg.c"    "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.o"  -lcudadevrt  -o "tmp/a_dlink.sm_52.cubin" --host-ccbin "/opt/apps/gcc/11.2.0/bin/g++"
+      #$ fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=52,file=tmp/a_dlink.sm_52.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" 
+      #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++ -DFATBINFILE="\\"tmp/a_dlink.fatbin.c\\"" -DREGISTERLINKBINARYFILE="\\"tmp/a_dlink.reg.c\\"" -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -m64 "/opt/apps/cuda/12.8/bin/crt/link.stub" -o "tmp/a_dlink.o" 
+      #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" 
+      
+      
+      Compilation of the CUDA compiler identification source "CMakeCUDACompilerId.cu" produced "a.out"
+      
+      The CUDA compiler identification is NVIDIA, found in:
+        /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/a.out
+      The host compiler identification is GNU
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Internal/CMakeNVCCParseImplicitInfo.cmake:136 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCUDACompiler.cmake:294 (cmake_nvcc_parse_implicit_info)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Parsed CUDA nvcc implicit link information:
+        found 'PATH=' string: [/opt/apps/cuda/12.8/bin/../nvvm/bin:/opt/apps/cuda/12.8/bin:/opt/apps/xalt/xalt/bin:/opt/apps/cuda/12.8/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/apps/gcc11_2/python3/3.9.7/bin:/opt/apps/gcc/11.2.0/bin:/opt/apps/pmix/3.2.3/bin:/opt/apps/autotools/1.4/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.]
+        found 'LIBRARIES=' string: ["-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"]
+        found 'INCLUDES=' string: ["-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"  ]
+        no 'SYSTEM_INCLUDES=' string found in nvcc output:
+          nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+          #$ _NVVM_BRANCH_=nvvm
+          #$ _SPACE_= 
+          #$ _CUDART_=cudart
+          #$ _HERE_=/opt/apps/cuda/12.8/bin
+          #$ _THERE_=/opt/apps/cuda/12.8/bin
+          #$ _TARGET_SIZE_=
+          #$ _TARGET_DIR_=
+          #$ _TARGET_DIR_=targets/x86_64-linux
+          #$ TOP=/opt/apps/cuda/12.8/bin/..
+          #$ CICC_PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin
+          #$ NVVMIR_LIBRARY_DIR=/opt/apps/cuda/12.8/bin/../nvvm/libdevice
+          #$ LD_LIBRARY_PATH=/opt/apps/cuda/12.8/bin/../lib:/opt/apps/cuda/12.8/lib64:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64:/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64:/opt/apps/gcc11_2/python3/3.9.7/lib:/opt/apps/gcc/11.2.0/lib64:/opt/apps/gcc/11.2.0/lib:/opt/apps/pmix/3.2.3/lib:/usr/lib64
+          #$ PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin:/opt/apps/cuda/12.8/bin:/opt/apps/xalt/xalt/bin:/opt/apps/cuda/12.8/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/apps/gcc11_2/python3/3.9.7/bin:/opt/apps/gcc/11.2.0/bin:/opt/apps/pmix/3.2.3/bin:/opt/apps/autotools/1.4/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.
+          #$ INCLUDES="-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"  
+          #$ LIBRARIES=  "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"
+          #$ CUDAFE_FLAGS=
+          #$ PTXAS_FLAGS=
+          #$ rm tmp/a_dlink.reg.c
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++ -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp4.ii" 
+          #$ cudafe++ --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed  --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" "tmp/CMakeCUDACompilerId.cpp4.ii" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp1.ii" 
+          #$ "$CICC_PATH/cicc" --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed   -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c" -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" -o "tmp/CMakeCUDACompilerId.ptx"
+          #$ ptxas -arch=sm_52 -m64  "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_52.cubin" 
+          #$ fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=52,file=tmp/CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"   -m64 "tmp/CMakeCUDACompilerId.cudafe1.cpp" -o "tmp/CMakeCUDACompilerId.o" 
+          #$ nvlink -m64 --arch=sm_52 --register-link-binaries="tmp/a_dlink.reg.c"    "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.o"  -lcudadevrt  -o "tmp/a_dlink.sm_52.cubin" --host-ccbin "/opt/apps/gcc/11.2.0/bin/g++"
+          #$ fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=52,file=tmp/a_dlink.sm_52.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++ -DFATBINFILE="\\"tmp/a_dlink.fatbin.c\\"" -DREGISTERLINKBINARYFILE="\\"tmp/a_dlink.reg.c\\"" -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -m64 "/opt/apps/cuda/12.8/bin/crt/link.stub" -o "tmp/a_dlink.o" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" 
+          
+        considering line: [nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).]
+        considering line: [rm tmp/a_dlink.reg.c]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++ -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [cudafe++ --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed  --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp1.ii" ]
+        considering line: ["$CICC_PATH/cicc" --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed   -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c" -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" -o "tmp/CMakeCUDACompilerId.ptx"]
+        considering line: [ptxas -arch=sm_52 -m64  "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_52.cubin" ]
+        considering line: [fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=52,file=tmp/CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"   -m64 "tmp/CMakeCUDACompilerId.cudafe1.cpp" -o "tmp/CMakeCUDACompilerId.o" ]
+        considering line: [nvlink -m64 --arch=sm_52 --register-link-binaries="tmp/a_dlink.reg.c"    "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.o"  -lcudadevrt  -o "tmp/a_dlink.sm_52.cubin" --host-ccbin "/opt/apps/gcc/11.2.0/bin/g++"]
+          ignoring nvlink line
+        considering line: [fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=52,file=tmp/a_dlink.sm_52.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++ -DFATBINFILE="\\"tmp/a_dlink.fatbin.c\\"" -DREGISTERLINKBINARYFILE="\\"tmp/a_dlink.reg.c\\"" -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -m64 "/opt/apps/cuda/12.8/bin/crt/link.stub" -o "tmp/a_dlink.o" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+          extracted link line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+        considering line: []
+        extracted link launcher absolute path: [/opt/apps/gcc/11.2.0/bin/g++]
+      
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        link line: [cuda-fake-ld "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+          arg [cuda-fake-ld] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/bin/g++] ==> ignore
+          arg [-D__CUDA_ARCH_LIST__=520] ==> ignore
+          arg [-D__NV_LEGACY_LAUNCH] ==> ignore
+          arg [-m64] ==> ignore
+          arg [-Wl,--start-group] ==> ignore
+          arg [tmp/a_dlink.o] ==> ignore
+          arg [tmp/CMakeCUDACompilerId.o] ==> ignore
+          arg [-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs] ==> dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs]
+          arg [-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib] ==> dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib]
+          arg [-lcudadevrt] ==> lib [cudadevrt]
+          arg [-lcudart_static] ==> lib [cudart_static]
+          arg [-lrt] ==> lib [rt]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-ldl] ==> lib [dl]
+          arg [-Wl,--end-group] ==> ignore
+          arg [-o] ==> ignore
+          arg [a.out] ==> ignore
+        collapse library dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs]
+        collapse library dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+        implicit libs: [cudadevrt;cudart_static;rt;pthread;dl]
+        implicit objs: []
+        implicit dirs: [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs;/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Internal/CMakeNVCCParseImplicitInfo.cmake:165 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCUDACompiler.cmake:294 (cmake_nvcc_parse_implicit_info)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Parsed CUDA nvcc include information:
+        found 'PATH=' string: [/opt/apps/cuda/12.8/bin/../nvvm/bin:/opt/apps/cuda/12.8/bin:/opt/apps/xalt/xalt/bin:/opt/apps/cuda/12.8/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/apps/gcc11_2/python3/3.9.7/bin:/opt/apps/gcc/11.2.0/bin:/opt/apps/pmix/3.2.3/bin:/opt/apps/autotools/1.4/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.]
+        found 'LIBRARIES=' string: ["-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"]
+        found 'INCLUDES=' string: ["-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"  ]
+        no 'SYSTEM_INCLUDES=' string found in nvcc output:
+          nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+          #$ _NVVM_BRANCH_=nvvm
+          #$ _SPACE_= 
+          #$ _CUDART_=cudart
+          #$ _HERE_=/opt/apps/cuda/12.8/bin
+          #$ _THERE_=/opt/apps/cuda/12.8/bin
+          #$ _TARGET_SIZE_=
+          #$ _TARGET_DIR_=
+          #$ _TARGET_DIR_=targets/x86_64-linux
+          #$ TOP=/opt/apps/cuda/12.8/bin/..
+          #$ CICC_PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin
+          #$ NVVMIR_LIBRARY_DIR=/opt/apps/cuda/12.8/bin/../nvvm/libdevice
+          #$ LD_LIBRARY_PATH=/opt/apps/cuda/12.8/bin/../lib:/opt/apps/cuda/12.8/lib64:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/opt/intel/compilers_and_libraries_2020.1.217/linux/compiler/lib/intel64:/opt/intel/compilers_and_libraries_2020.1.217/linux/mkl/lib/intel64:/opt/apps/gcc11_2/python3/3.9.7/lib:/opt/apps/gcc/11.2.0/lib64:/opt/apps/gcc/11.2.0/lib:/opt/apps/pmix/3.2.3/lib:/usr/lib64
+          #$ PATH=/opt/apps/cuda/12.8/bin/../nvvm/bin:/opt/apps/cuda/12.8/bin:/opt/apps/xalt/xalt/bin:/opt/apps/cuda/12.8/bin:/scratch/tacc/apps/cmake/4.1.1/bin:/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/opt/apps/gcc11_2/python3/3.9.7/bin:/opt/apps/gcc/11.2.0/bin:/opt/apps/pmix/3.2.3/bin:/opt/apps/autotools/1.4/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:.
+          #$ INCLUDES="-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"  
+          #$ LIBRARIES=  "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"
+          #$ CUDAFE_FLAGS=
+          #$ PTXAS_FLAGS=
+          #$ rm tmp/a_dlink.reg.c
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++ -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp4.ii" 
+          #$ cudafe++ --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed  --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" "tmp/CMakeCUDACompilerId.cpp4.ii" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp1.ii" 
+          #$ "$CICC_PATH/cicc" --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed   -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c" -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" -o "tmp/CMakeCUDACompilerId.ptx"
+          #$ ptxas -arch=sm_52 -m64  "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_52.cubin" 
+          #$ fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=52,file=tmp/CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"   -m64 "tmp/CMakeCUDACompilerId.cudafe1.cpp" -o "tmp/CMakeCUDACompilerId.o" 
+          #$ nvlink -m64 --arch=sm_52 --register-link-binaries="tmp/a_dlink.reg.c"    "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.o"  -lcudadevrt  -o "tmp/a_dlink.sm_52.cubin" --host-ccbin "/opt/apps/gcc/11.2.0/bin/g++"
+          #$ fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=52,file=tmp/a_dlink.sm_52.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++ -DFATBINFILE="\\"tmp/a_dlink.fatbin.c\\"" -DREGISTERLINKBINARYFILE="\\"tmp/a_dlink.reg.c\\"" -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -m64 "/opt/apps/cuda/12.8/bin/crt/link.stub" -o "tmp/a_dlink.o" 
+          #$ "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" 
+          
+        considering line: [nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).]
+        considering line: [rm tmp/a_dlink.reg.c]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++ -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: [cudafe++ --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed  --m64 --parse_templates --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.cpp" --stub_file_name "CMakeCUDACompilerId.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" "tmp/CMakeCUDACompilerId.cpp4.ii" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -E -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -D__CUDACC__ -D__NVCC__  "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include "cuda_runtime.h" -m64 "CMakeCUDACompilerId.cu" -o "tmp/CMakeCUDACompilerId.cpp1.ii" ]
+        considering line: ["$CICC_PATH/cicc" --c++17 --gnu_version=110200 --display_error_number --orig_src_file_name "CMakeCUDACompilerId.cu" --orig_src_path_name "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/4.1.1/CompilerIdCUDA/CMakeCUDACompilerId.cu" --allow_managed   -arch compute_52 -m64 --no-version-ident -ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 --include_file_name "CMakeCUDACompilerId.fatbin.c" -tused --module_id_file_name "tmp/CMakeCUDACompilerId.module_id" --gen_c_file_name "tmp/CMakeCUDACompilerId.cudafe1.c" --stub_file_name "tmp/CMakeCUDACompilerId.cudafe1.stub.c" --gen_device_file_name "tmp/CMakeCUDACompilerId.cudafe1.gpu"  "tmp/CMakeCUDACompilerId.cpp1.ii" -o "tmp/CMakeCUDACompilerId.ptx"]
+        considering line: [ptxas -arch=sm_52 -m64  "tmp/CMakeCUDACompilerId.ptx"  -o "tmp/CMakeCUDACompilerId.sm_52.cubin" ]
+        considering line: [fatbinary --create="tmp/CMakeCUDACompilerId.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " "--image3=kind=elf,sm=52,file=tmp/CMakeCUDACompilerId.sm_52.cubin" "--image3=kind=ptx,sm=52,file=tmp/CMakeCUDACompilerId.ptx" --embedded-fatbin="tmp/CMakeCUDACompilerId.fatbin.c" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH__=520 -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++  -DCUDA_DOUBLE_MATH_FUNCTIONS -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"   -m64 "tmp/CMakeCUDACompilerId.cudafe1.cpp" -o "tmp/CMakeCUDACompilerId.o" ]
+        considering line: [nvlink -m64 --arch=sm_52 --register-link-binaries="tmp/a_dlink.reg.c"    "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib" -cpu-arch=X86_64 "tmp/CMakeCUDACompilerId.o"  -lcudadevrt  -o "tmp/a_dlink.sm_52.cubin" --host-ccbin "/opt/apps/gcc/11.2.0/bin/g++"]
+          ignoring nvlink line
+        considering line: [fatbinary --create="tmp/a_dlink.fatbin" -64 --cicc-cmdline="-ftz=0 -prec_div=1 -prec_sqrt=1 -fmad=1 " -link "--image3=kind=elf,sm=52,file=tmp/a_dlink.sm_52.cubin" --embedded-fatbin="tmp/a_dlink.fatbin.c" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -c -x c++ -DFATBINFILE="\\"tmp/a_dlink.fatbin.c\\"" -DREGISTERLINKBINARYFILE="\\"tmp/a_dlink.reg.c\\"" -I. -D__NV_EXTRA_INITIALIZATION= -D__NV_EXTRA_FINALIZATION= -D__CUDA_INCLUDE_COMPILER_INTERNAL_HEADERS__  -Wno-psabi "-I/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include"    -D__CUDACC_VER_MAJOR__=12 -D__CUDACC_VER_MINOR__=8 -D__CUDACC_VER_BUILD__=61 -D__CUDA_API_VER_MAJOR__=12 -D__CUDA_API_VER_MINOR__=8 -D__NVCC_DIAG_PRAGMA_SUPPORT__=1 -D__CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -m64 "/opt/apps/cuda/12.8/bin/crt/link.stub" -o "tmp/a_dlink.o" ]
+        considering line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+          extracted link line: ["/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+        considering line: []
+        extracted link launcher absolute path: [/opt/apps/gcc/11.2.0/bin/g++]
+      
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        link line: [cuda-fake-ld "/opt/apps/gcc/11.2.0/bin"/g++ -D__CUDA_ARCH_LIST__=520 -D__NV_LEGACY_LAUNCH -m64 -Wl,--start-group "tmp/a_dlink.o" "tmp/CMakeCUDACompilerId.o"   "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs" "-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib"  -lcudadevrt  -lcudart_static  -lrt -lpthread  -ldl  -Wl,--end-group -o "a.out" ]
+          arg [cuda-fake-ld] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/bin/g++] ==> ignore
+          arg [-D__CUDA_ARCH_LIST__=520] ==> ignore
+          arg [-D__NV_LEGACY_LAUNCH] ==> ignore
+          arg [-m64] ==> ignore
+          arg [-Wl,--start-group] ==> ignore
+          arg [tmp/a_dlink.o] ==> ignore
+          arg [tmp/CMakeCUDACompilerId.o] ==> ignore
+          arg [-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs] ==> dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs]
+          arg [-L/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib] ==> dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib]
+          arg [-lcudadevrt] ==> lib [cudadevrt]
+          arg [-lcudart_static] ==> lib [cudart_static]
+          arg [-lrt] ==> lib [rt]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-ldl] ==> lib [dl]
+          arg [-Wl,--end-group] ==> ignore
+          arg [-o] ==> ignore
+          arg [a.out] ==> ignore
+        collapse library dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib/stubs] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs]
+        collapse library dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/lib] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+        implicit libs: [cudadevrt;cudart_static;rt;pthread;dl]
+        implicit objs: []
+        implicit dirs: [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs;/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCUDACompiler.cmake:19 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:19 (enable_language)"
+    checks:
+      - "Detecting CUDA compiler ABI info"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CUDA_FLAGS: ""
+      CMAKE_CUDA_FLAGS_DEBUG: "-g"
+      CMAKE_CUDA_RUNTIME_LIBRARY: "Static"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_CUDA_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_62cba/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_62cba.dir/build.make CMakeFiles/cmTC_62cba.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC'
+        Building CUDA object CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o
+        /opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++   "--generate-code=arch=compute_80,code=[compute_80,sm_80]"   -Xcompiler=-v -MD -MT CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -MF CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o.d -x cu -c /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -E -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH__=800 -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D CUDA_DOUBLE_MATH_FUNCTIONS -D __CUDACC__ -D __NVCC__ -D __CUDACC_VER_MAJOR__=12 -D __CUDACC_VER_MINOR__=8 -D __CUDACC_VER_BUILD__=61 -D __CUDA_API_VER_MAJOR__=12 -D __CUDA_API_VER_MINOR__=8 -D __NVCC_DIAG_PRAGMA_SUPPORT__=1 -D __CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include cuda_runtime.h /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o /tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii -m64 -mtune=generic -march=x86-64 -dumpdir /tmp/ -dumpbase tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.cu -dumpbase-ext .cu
+        ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include
+         /usr/local/include
+         /opt/apps/gcc/11.2.0/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed
+         /usr/include
+        End of search list.
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.'
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -E -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D __CUDACC__ -D __NVCC__ -D __CUDACC_VER_MAJOR__=12 -D __CUDACC_VER_MINOR__=8 -D __CUDACC_VER_BUILD__=61 -D __CUDA_API_VER_MAJOR__=12 -D __CUDA_API_VER_MINOR__=8 -D __NVCC_DIAG_PRAGMA_SUPPORT__=1 -D __CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include cuda_runtime.h /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o /tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii -m64 -mtune=generic -march=x86-64 -dumpdir /tmp/ -dumpbase tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.cu -dumpbase-ext .cu
+        ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include
+         /usr/local/include
+         /opt/apps/gcc/11.2.0/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed
+         /usr/include
+        End of search list.
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.'
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH__=800 -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D CUDA_DOUBLE_MATH_FUNCTIONS /tmp/tmpxft_003288e6_00000000-6_CMakeCUDACompilerABI.cudafe1.cpp -quiet -dumpdir CMakeFiles/cmTC_62cba.dir/ -dumpbase CMakeCUDACompilerABI.cu.cpp -dumpbase-ext .cpp -m64 -mtune=generic -march=x86-64 -Wno-psabi -version -o /tmp/ccxvAz8U.s
+        GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.18-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include
+         /usr/local/include
+         /opt/apps/gcc/11.2.0/include
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed
+         /usr/include
+        End of search list.
+        GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)
+        	compiled by GNU C version 11.2.0, GMP version 6.2.1, MPFR version 4.1.0, MPC version 1.2.1, isl version isl-0.18-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        Compiler executable checksum: a5321edc4262547bc848009d141fb4c9
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/'
+         /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/as -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include --64 -o CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o /tmp/ccxvAz8U.s
+        GNU assembler version 2.37 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.37
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.'
+        Linking CUDA executable cmTC_62cba
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_62cba.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62cba' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_62cba.'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccihH1zd.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62cba /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -lcudadevrt -lcudart_static -lrt -lpthread -ldl -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        collect2 version 11.2.0
+        /opt/apps/xalt/xalt/bin/ld -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccihH1zd.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62cba /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -lcudadevrt -lcudart_static -lrt -lpthread -ldl -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        GNU ld (GNU Binutils) 2.37
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62cba' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_62cba.'
+        /opt/apps/gcc/11.2.0/bin/g++  -v -Wl,-v CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -o cmTC_62cba  -lcudadevrt -lcudart_static -lrt -lpthread -ldl  -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs" -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib"
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCUDACompiler.cmake:19 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Parsed CUDA implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+          add: [/usr/local/include]
+          add: [/opt/apps/gcc/11.2.0/include]
+          add: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/include]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0/x86_64-pc-linux-gnu]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward] ==> [/opt/apps/gcc/11.2.0/include/c++/11.2.0/backward]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/opt/apps/gcc/11.2.0/include] ==> [/opt/apps/gcc/11.2.0/include]
+        collapse include dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/opt/apps/cuda/12.8/targets/x86_64-linux/include;/opt/apps/gcc/11.2.0/include/c++/11.2.0;/opt/apps/gcc/11.2.0/include/c++/11.2.0/x86_64-pc-linux-gnu;/opt/apps/gcc/11.2.0/include/c++/11.2.0/backward;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include;/usr/local/include;/opt/apps/gcc/11.2.0/include;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCUDACompiler.cmake:19 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Parsed CUDA implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC']
+        ignore line: []
+        ignore line: [Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_62cba/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_62cba.dir/build.make CMakeFiles/cmTC_62cba.dir/build]
+        ignore line: [gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-j7P5gC']
+        ignore line: [Building CUDA object CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o]
+        ignore line: [/opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++   "--generate-code=arch=compute_80 code=[compute_80 sm_80]"   -Xcompiler=-v -MD -MT CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -MF CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o.d -x cu -c /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/']
+        ignore line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -E -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH__=800 -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D CUDA_DOUBLE_MATH_FUNCTIONS -D __CUDACC__ -D __NVCC__ -D __CUDACC_VER_MAJOR__=12 -D __CUDACC_VER_MINOR__=8 -D __CUDACC_VER_BUILD__=61 -D __CUDA_API_VER_MAJOR__=12 -D __CUDA_API_VER_MINOR__=8 -D __NVCC_DIAG_PRAGMA_SUPPORT__=1 -D __CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include cuda_runtime.h /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o /tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii -m64 -mtune=generic -march=x86-64 -dumpdir /tmp/ -dumpbase tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.cu -dumpbase-ext .cu]
+        ignore line: [ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/tmpxft_003288e6_00000000-7_CMakeCUDACompilerABI.cpp1.']
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/']
+        ignore line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -E -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D __CUDACC__ -D __NVCC__ -D __CUDACC_VER_MAJOR__=12 -D __CUDACC_VER_MINOR__=8 -D __CUDACC_VER_BUILD__=61 -D __CUDA_API_VER_MAJOR__=12 -D __CUDA_API_VER_MINOR__=8 -D __NVCC_DIAG_PRAGMA_SUPPORT__=1 -D __CUDACC_DEVICE_ATOMIC_BUILTINS__=1 -include cuda_runtime.h /scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeCUDACompilerABI.cu -o /tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii -m64 -mtune=generic -march=x86-64 -dumpdir /tmp/ -dumpbase tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.cu -dumpbase-ext .cu]
+        ignore line: [ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-E' '-D' '__CUDACC__' '-D' '__NVCC__' '-v' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-D' '__CUDACC_VER_MAJOR__=12' '-D' '__CUDACC_VER_MINOR__=8' '-D' '__CUDACC_VER_BUILD__=61' '-D' '__CUDA_API_VER_MAJOR__=12' '-D' '__CUDA_API_VER_MINOR__=8' '-D' '__NVCC_DIAG_PRAGMA_SUPPORT__=1' '-D' '__CUDACC_DEVICE_ATOMIC_BUILTINS__=1' '-include' 'cuda_runtime.h' '-m64' '-o' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.ii' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' '/tmp/tmpxft_003288e6_00000000-5_CMakeCUDACompilerABI.cpp4.']
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/']
+        ignore line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/cc1plus -quiet -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include -D_GNU_SOURCE -D __CUDA_ARCH__=800 -D __CUDA_ARCH_LIST__=800 -D __NV_LEGACY_LAUNCH -D CUDA_DOUBLE_MATH_FUNCTIONS /tmp/tmpxft_003288e6_00000000-6_CMakeCUDACompilerABI.cudafe1.cpp -quiet -dumpdir CMakeFiles/cmTC_62cba.dir/ -dumpbase CMakeCUDACompilerABI.cu.cpp -dumpbase-ext .cpp -m64 -mtune=generic -march=x86-64 -Wno-psabi -version -o /tmp/ccxvAz8U.s]
+        ignore line: [GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version isl-0.18-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/x86_64-pc-linux-gnu]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../include/c++/11.2.0/backward]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/include]
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/include-fixed]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [GNU C++17 (GCC) version 11.2.0 (x86_64-pc-linux-gnu)]
+        ignore line: [	compiled by GNU C version 11.2.0  GMP version 6.2.1  MPFR version 4.1.0  MPC version 1.2.1  isl version isl-0.18-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [Compiler executable checksum: a5321edc4262547bc848009d141fb4c9]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/']
+        ignore line: [ /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/as -v -I /opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include --64 -o CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o /tmp/ccxvAz8U.s]
+        ignore line: [GNU assembler version 2.37 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.37]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-D' '__CUDA_ARCH__=800' '-D' '__CUDA_ARCH_LIST__=800' '-D' '__NV_LEGACY_LAUNCH' '-c' '-D' 'CUDA_DOUBLE_MATH_FUNCTIONS' '-v' '-Wno-psabi' '-I' '/opt/apps/cuda/12.8/bin/../targets/x86_64-linux/include' '-m64' '-o' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.']
+        ignore line: [Linking CUDA executable cmTC_62cba]
+        ignore line: [/scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_62cba.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_62cba' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_62cba.']
+        link line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccihH1zd.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62cba /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -lcudadevrt -lcudart_static -lrt -lpthread -ldl -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccihH1zd.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_62cba] ==> ignore
+          arg [/lib/../lib64/crt1.o] ==> obj [/lib/../lib64/crt1.o]
+          arg [/lib/../lib64/crti.o] ==> obj [/lib/../lib64/crti.o]
+          arg [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o] ==> obj [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o]
+          arg [-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs] ==> dir [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs]
+          arg [-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib] ==> dir [/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o] ==> ignore
+          arg [-lcudadevrt] ==> lib [cudadevrt]
+          arg [-lcudart_static] ==> lib [cudart_static]
+          arg [-lrt] ==> lib [rt]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-ldl] ==> lib [dl]
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o] ==> obj [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o]
+          arg [/lib/../lib64/crtn.o] ==> obj [/lib/../lib64/crtn.o]
+        ignore line: [collect2 version 11.2.0]
+        ignore line: [/opt/apps/xalt/xalt/bin/ld -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccihH1zd.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_62cba /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. -v CMakeFiles/cmTC_62cba.dir/CMakeCUDACompilerABI.cu.o -lcudadevrt -lcudart_static -lrt -lpthread -ldl -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+        linker tool for 'CUDA': /opt/apps/xalt/xalt/bin/ld
+        collapse obj [/lib/../lib64/crt1.o] ==> [/lib64/crt1.o]
+        collapse obj [/lib/../lib64/crti.o] ==> [/lib64/crti.o]
+        collapse obj [/lib/../lib64/crtn.o] ==> [/lib64/crtn.o]
+        collapse library dir [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs]
+        collapse library dir [/opt/apps/cuda/12.8/targets/x86_64-linux/lib] ==> [/opt/apps/cuda/12.8/targets/x86_64-linux/lib]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> [/opt/apps/gcc/11.2.0/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> [/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> [/opt/apps/gcc/11.2.0/lib]
+        implicit libs: [cudadevrt;cudart_static;rt;pthread;dl;stdc++;m;gcc_s;gcc;c;gcc_s;gcc]
+        implicit objs: [/lib64/crt1.o;/lib64/crti.o;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o;/lib64/crtn.o]
+        implicit dirs: [/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs;/opt/apps/cuda/12.8/targets/x86_64-linux/lib;/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0;/opt/apps/gcc/11.2.0/lib64;/lib64;/usr/lib64;/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib;/opt/apps/gcc/11.2.0/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/Internal/CMakeDetermineLinkerId.cmake:36 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/CMakeTestCUDACompiler.cmake:19 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:19 (enable_language)"
+    message: |
+      Running the CUDA compiler's linker: "/opt/apps/xalt/xalt/bin/ld" "-v"
+      GNU ld (GNU Binutils) 2.37
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:251 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    description: "Detecting CXX OpenMP compiler info"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_CXX_fopenmp"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_772d2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_772d2.dir/build.make CMakeFiles/cmTC_772d2.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc'
+        Building CXX object CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o
+        /opt/apps/gcc/11.2.0/bin/g++   -fopenmp -o CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc/OpenMPTryFlag.cpp
+        Linking CXX executable cmTC_772d2
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_772d2.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        Reading specs from /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/libgomp.spec
+        COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_772d2' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_772d2.'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8bC5mZ.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_772d2 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o -lstdc++ -lm -lgomp -lgcc_s -lgcc -lpthread -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_772d2' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_772d2.'
+        /opt/apps/gcc/11.2.0/bin/g++  -fopenmp -v CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o -o cmTC_772d2
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:295 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    message: |
+      Parsed CXX OpenMP implicit link information from above output:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc']
+        ignore line: []
+        ignore line: [Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_772d2/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_772d2.dir/build.make CMakeFiles/cmTC_772d2.dir/build]
+        ignore line: [gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc']
+        ignore line: [Building CXX object CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o]
+        ignore line: [/opt/apps/gcc/11.2.0/bin/g++   -fopenmp -o CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-d6iDsc/OpenMPTryFlag.cpp]
+        ignore line: [Linking CXX executable cmTC_772d2]
+        ignore line: [/scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_772d2.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [Reading specs from /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/libgomp.spec]
+        ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_772d2' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_772d2.']
+        link line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8bC5mZ.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_772d2 /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o -lstdc++ -lm -lgomp -lgcc_s -lgcc -lpthread -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc8bC5mZ.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lpthread] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_772d2] ==> ignore
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..]
+          arg [CMakeFiles/cmTC_772d2.dir/OpenMPTryFlag.cpp.o] ==> ignore
+          arg [-lstdc++] ==> lib [stdc++]
+          arg [-lm] ==> lib [m]
+          arg [-lgomp] ==> lib [gomp]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> [/opt/apps/gcc/11.2.0/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> [/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> [/opt/apps/gcc/11.2.0/lib]
+        implicit libs: [stdc++;m;gomp;gcc_s;gcc;pthread;c;gcc_s;gcc]
+        implicit objs: []
+        implicit dirs: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0;/opt/apps/gcc/11.2.0/lib64;/lib64;/usr/lib64;/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib;/opt/apps/gcc/11.2.0/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:313 (find_library)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    mode: "library"
+    variable: "OpenMP_gomp_LIBRARY"
+    description: "Path to the gomp library for OpenMP"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gomp"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/"
+      - "/opt/apps/gcc/11.2.0/lib64/"
+      - "/lib64/"
+      - "/usr/lib64/"
+      - "/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib/"
+      - "/opt/apps/gcc/11.2.0/lib64/"
+      - "/opt/apps/gcc/11.2.0/lib/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib/"
+      - "/scratch/tacc/apps/cmake/4.1.1/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/"
+    found: "/opt/apps/gcc/11.2.0/lib64/libgomp.so"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/scratch/tacc/apps/cmake/4.1.1"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:313 (find_library)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    mode: "library"
+    variable: "OpenMP_pthread_LIBRARY"
+    description: "Path to the pthread library for OpenMP"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "pthread"
+    candidate_directories:
+      - "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/"
+      - "/opt/apps/gcc/11.2.0/lib64/"
+      - "/lib64/"
+      - "/usr/lib64/"
+      - "/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib/"
+      - "/opt/apps/gcc/11.2.0/lib64/"
+      - "/opt/apps/gcc/11.2.0/lib/"
+      - "/opt/apps/xalt/xalt/bin/"
+      - "/opt/apps/cuda/12.8/bin/"
+      - "/scratch/tacc/apps/cmake/4.1.1/bin/"
+      - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin/"
+      - "/opt/apps/gcc11_2/python3/3.9.7/bin/"
+      - "/opt/apps/gcc/11.2.0/bin/"
+      - "/opt/apps/pmix/3.2.3/bin/"
+      - "/opt/apps/autotools/1.4/bin/"
+      - "/usr/local/bin/"
+      - "/usr/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/sbin/"
+      - "/work/11852/prk565/ls6/enkf-matcher/Code/"
+      - "/usr/local/lib64/"
+      - "/usr/local/lib/"
+      - "/usr/local/"
+      - "/usr/lib64/"
+      - "/usr/lib/"
+      - "/usr/"
+      - "/lib64/"
+      - "/lib/"
+      - "/scratch/tacc/apps/cmake/4.1.1/"
+      - "/opt/"
+      - "/usr/lib64/X11/"
+    searched_directories:
+      - "/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/"
+      - "/opt/apps/gcc/11.2.0/lib64/"
+    found: "/lib64/libpthread.so"
+    search_context:
+      ENV{CMAKE_PREFIX_PATH}:
+        - "/scratch/tacc/apps/cmake/4.1.1"
+      ENV{PATH}:
+        - "/opt/apps/xalt/xalt/bin"
+        - "/opt/apps/cuda/12.8/bin"
+        - "/scratch/tacc/apps/cmake/4.1.1/bin"
+        - "/opt/intel/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin"
+        - "/opt/apps/gcc11_2/python3/3.9.7/bin"
+        - "/opt/apps/gcc/11.2.0/bin"
+        - "/opt/apps/pmix/3.2.3/bin"
+        - "/opt/apps/autotools/1.4/bin"
+        - "/usr/local/bin"
+        - "/usr/bin"
+        - "/usr/local/sbin"
+        - "/usr/sbin"
+        - "."
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/scratch/tacc/apps/cmake/4.1.1"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:251 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    description: "Detecting CUDA OpenMP compiler info"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CUDA_FLAGS: ""
+      CMAKE_CUDA_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "OpenMP_COMPILE_RESULT_CUDA_fopenmp"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7ac0d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7ac0d.dir/build.make CMakeFiles/cmTC_7ac0d.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8'
+        Building CUDA object CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o
+        /opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++   -fopenmp "--generate-code=arch=compute_80,code=[compute_80,sm_80]" -MD -MT CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o -MF CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o.d -x cu -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8/OpenMPTryFlag.cu -o CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o
+        Linking CUDA executable cmTC_7ac0d
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7ac0d.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++
+        COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper
+        Target: x86_64-pc-linux-gnu
+        Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 11.2.0 (GCC) 
+        COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/
+        LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/
+        Reading specs from /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/libgomp.spec
+        COLLECT_GCC_OPTIONS='-v' '-fopenmp' '-o' 'cmTC_7ac0d' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_7ac0d.'
+         /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccujxLSf.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_7ac0d /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o @/tmp/ccuXiwt3 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. @/tmp/ccaPVOeF -lgomp -lgcc_s -lgcc -lpthread -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-fopenmp' '-o' 'cmTC_7ac0d' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_7ac0d.'
+        /opt/apps/gcc/11.2.0/bin/g++ -v -fopenmp @CMakeFiles/cmTC_7ac0d.dir/objects1.rsp -o cmTC_7ac0d @CMakeFiles/cmTC_7ac0d.dir/linkLibs.rsp -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs" -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib"
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:295 (message)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:558 (_OPENMP_GET_FLAGS)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    message: |
+      Parsed CUDA OpenMP implicit link information from above output:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8']
+        ignore line: []
+        ignore line: [Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7ac0d/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_7ac0d.dir/build.make CMakeFiles/cmTC_7ac0d.dir/build]
+        ignore line: [gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8']
+        ignore line: [Building CUDA object CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o]
+        ignore line: [/opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++   -fopenmp "--generate-code=arch=compute_80 code=[compute_80 sm_80]" -MD -MT CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o -MF CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o.d -x cu -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-AVW8x8/OpenMPTryFlag.cu -o CMakeFiles/cmTC_7ac0d.dir/OpenMPTryFlag.cu.o]
+        ignore line: [Linking CUDA executable cmTC_7ac0d]
+        ignore line: [/scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7ac0d.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/opt/apps/gcc/11.2.0/bin/g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper]
+        ignore line: [Target: x86_64-pc-linux-gnu]
+        ignore line: [Configured with: /admin/build/admin/rpms/ls6/BUILD/gcc-11.2.0/configure --enable-libssp --enable-gold=yes --enable-ld=default --enable-plugins --enable-lto --with-tune=generic --enable-languages=c,c++,fortran --disable-multilib --prefix=/opt/apps/gcc/11.2.0 --with-gmp=/opt/apps/gcc/11.2.0 --with-mlgmp=/opt/apps/gcc/11.2.0 --with-mpfr=/opt/apps/gcc/11.2.0 --with-mpc=/opt/apps/gcc/11.2.0 --with-isl=/opt/apps/gcc/11.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 11.2.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/opt/apps/xalt/xalt/bin/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/bin/]
+        ignore line: [LIBRARY_PATH=/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib/:/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../:/lib/:/usr/lib/]
+        ignore line: [Reading specs from /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64/libgomp.spec]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-fopenmp' '-o' 'cmTC_7ac0d' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs' '-L/opt/apps/cuda/12.8/targets/x86_64-linux/lib' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_7ac0d.']
+        link line: [ /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2 -plugin /opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so -plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccujxLSf.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_7ac0d /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtbegin.o @/tmp/ccuXiwt3 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib -L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../.. @/tmp/ccaPVOeF -lgomp -lgcc_s -lgcc -lpthread -lc -lgcc_s -lgcc /opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/crtend.o /lib/../lib64/crtn.o]
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/opt/apps/gcc/11.2.0/libexec/gcc/x86_64-pc-linux-gnu/11.2.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccujxLSf.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lpthread] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [-m] ==> ignore
+          arg [elf_x86_64] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_7ac0d] ==> ignore
+          arg [@/tmp/ccuXiwt3] ==> ignore
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64]
+          arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+          arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib]
+          arg [-L/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..]
+          arg [@/tmp/ccaPVOeF] ==> ignore
+          arg [-lgomp] ==> lib [gomp]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+          arg [-lpthread] ==> lib [pthread]
+          arg [-lc] ==> lib [c]
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [-lgcc] ==> lib [gcc]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0] ==> [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../lib64] ==> [/opt/apps/gcc/11.2.0/lib64]
+        collapse library dir [/lib/../lib64] ==> [/lib64]
+        collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../../../x86_64-pc-linux-gnu/lib] ==> [/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib]
+        collapse library dir [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0/../../..] ==> [/opt/apps/gcc/11.2.0/lib]
+        implicit libs: [gomp;gcc_s;gcc;pthread;c;gcc_s;gcc]
+        implicit objs: []
+        implicit dirs: [/opt/apps/gcc/11.2.0/lib/gcc/x86_64-pc-linux-gnu/11.2.0;/opt/apps/gcc/11.2.0/lib64;/lib64;/usr/lib64;/opt/apps/gcc/11.2.0/x86_64-pc-linux-gnu/lib;/opt/apps/gcc/11.2.0/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:492 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:632 (_OPENMP_GET_SPEC_DATE)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    description: "Detecting CXX OpenMP version"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "OpenMP_SPECTEST_CXX_"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_37071/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_37071.dir/build.make CMakeFiles/cmTC_37071.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv'
+        Building CXX object CMakeFiles/cmTC_37071.dir/OpenMPCheckVersion.cpp.o
+        /opt/apps/gcc/11.2.0/bin/g++   -fopenmp -o CMakeFiles/cmTC_37071.dir/OpenMPCheckVersion.cpp.o -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv/OpenMPCheckVersion.cpp
+        Linking CXX executable cmTC_37071
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_37071.dir/link.txt --verbose=1
+        /opt/apps/gcc/11.2.0/bin/g++  -fopenmp CMakeFiles/cmTC_37071.dir/OpenMPCheckVersion.cpp.o -o cmTC_37071
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-zBuDFv'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:492 (try_compile)"
+      - "/scratch/tacc/apps/cmake/4.1.1/share/cmake-4.1/Modules/FindOpenMP.cmake:632 (_OPENMP_GET_SPEC_DATE)"
+      - "engine/CMakeLists.txt:14 (find_package)"
+    description: "Detecting CUDA OpenMP version"
+    directories:
+      source: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7"
+      binary: "/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7"
+    cmakeVariables:
+      CMAKE_CUDA_ARCHITECTURES: "80"
+      CMAKE_CUDA_FLAGS: ""
+      CMAKE_CUDA_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "OpenMP_SPECTEST_CUDA_"
+      cached: true
+      stdout: |
+        Change Dir: '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7'
+        
+        Run Build Command(s): /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_41cb4/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_41cb4.dir/build.make CMakeFiles/cmTC_41cb4.dir/build
+        gmake[1]: Entering directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7'
+        Building CUDA object CMakeFiles/cmTC_41cb4.dir/OpenMPCheckVersion.cu.o
+        /opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++   -fopenmp "--generate-code=arch=compute_80,code=[compute_80,sm_80]" -MD -MT CMakeFiles/cmTC_41cb4.dir/OpenMPCheckVersion.cu.o -MF CMakeFiles/cmTC_41cb4.dir/OpenMPCheckVersion.cu.o.d -x cu -c /scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7/OpenMPCheckVersion.cu -o CMakeFiles/cmTC_41cb4.dir/OpenMPCheckVersion.cu.o
+        Linking CUDA executable cmTC_41cb4
+        /scratch/tacc/apps/cmake/4.1.1/bin/cmake -E cmake_link_script CMakeFiles/cmTC_41cb4.dir/link.txt --verbose=1
+        /opt/apps/gcc/11.2.0/bin/g++ @CMakeFiles/cmTC_41cb4.dir/objects1.rsp -o cmTC_41cb4 @CMakeFiles/cmTC_41cb4.dir/linkLibs.rsp -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs" -L"/opt/apps/cuda/12.8/targets/x86_64-linux/lib"
+        gmake[1]: Leaving directory '/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/CMakeScratch/TryCompile-vCLPT7'
+        
+      exitCode: 0
+...

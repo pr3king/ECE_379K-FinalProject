@@ -1,0 +1,10 @@
+cuda model=ct tracks=129 ensemble=17 repeat=1 predict=0.0350 ms update=0.0369 ms wall=0.0744 ms/frame filtered_rmse=2.0247 px max_cpu_diff=0.0000 px
+cuda-warp model=ct tracks=129 ensemble=17 repeat=1 predict=0.0092 ms update=0.0106 ms wall=0.0225 ms/frame filtered_rmse=2.0247 px max_cpu_diff=0.0000 px
+cuda-warp model=ct tracks=129 ensemble=64 repeat=1 predict=0.0121 ms update=0.0133 ms wall=0.0277 ms/frame filtered_rmse=1.8567 px max_cpu_diff=0.0001 px
+cuda-warp model=ct tracks=129 ensemble=65 repeat=1 predict=0.0168 ms update=0.0168 ms wall=0.0363 ms/frame filtered_rmse=1.8519 px max_cpu_diff=0.0001 px
+cuda-warp model=ct tracks=129 ensemble=128 repeat=1 predict=0.0156 ms update=0.0150 ms wall=0.0330 ms/frame filtered_rmse=1.8163 px max_cpu_diff=0.0001 px
+cuda model=cv tracks=129 ensemble=17 repeat=1 predict=0.0184 ms update=0.0272 ms wall=0.0482 ms/frame filtered_rmse=1.8448 px max_cpu_diff=0.0000 px
+cuda-warp model=cv tracks=129 ensemble=17 repeat=1 predict=0.0106 ms update=0.0121 ms wall=0.0255 ms/frame filtered_rmse=1.8448 px max_cpu_diff=0.0000 px
+cuda-warp model=cv tracks=129 ensemble=64 repeat=1 predict=0.0096 ms update=0.0123 ms wall=0.0244 ms/frame filtered_rmse=1.7576 px max_cpu_diff=0.0001 px
+cuda-warp model=cv tracks=129 ensemble=65 repeat=1 predict=0.0113 ms update=0.0129 ms wall=0.0268 ms/frame filtered_rmse=1.7575 px max_cpu_diff=0.0001 px
+cuda-warp model=cv tracks=129 ensemble=128 repeat=1 predict=0.0147 ms update=0.0180 ms wall=0.0353 ms/frame filtered_rmse=1.7468 px max_cpu_diff=0.0001 px

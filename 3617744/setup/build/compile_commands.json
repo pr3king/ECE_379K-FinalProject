@@ -1,0 +1,44 @@
+[
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/engine",
+  "command": "/opt/apps/cuda/12.8/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/opt/apps/gcc/11.2.0/bin/g++  --options-file CMakeFiles/enkf_cuda.dir/includes_CUDA.rsp -O3 -DNDEBUG -std=c++17 \"--generate-code=arch=compute_80,code=[compute_80,sm_80]\" -lineinfo -x cu -c /work/11852/prk565/ls6/enkf-matcher/Code/engine/src/cuda_filter.cu -o CMakeFiles/enkf_cuda.dir/src/cuda_filter.cu.o",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/engine/src/cuda_filter.cu",
+  "output": "engine/CMakeFiles/enkf_cuda.dir/src/cuda_filter.cu.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/engine",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++  -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/enkf_cuda.dir/src/hybrid_tracker.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/engine/src/hybrid_tracker.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/engine/src/hybrid_tracker.cpp",
+  "output": "engine/CMakeFiles/enkf_cuda.dir/src/hybrid_tracker.cpp.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/engine",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++ -DENKF_ENABLE_CUDA=1 -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/run_tracker.dir/apps/run_tracker.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/engine/apps/run_tracker.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/engine/apps/run_tracker.cpp",
+  "output": "engine/CMakeFiles/run_tracker.dir/apps/run_tracker.cpp.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/engine",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++ -DENKF_ENABLE_CUDA=1 -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/test_hybrid_tracker.dir/tests/test_hybrid_tracker.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/engine/tests/test_hybrid_tracker.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/engine/tests/test_hybrid_tracker.cpp",
+  "output": "engine/CMakeFiles/test_hybrid_tracker.dir/tests/test_hybrid_tracker.cpp.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/engine",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++  -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/test_tracker.dir/tests/test_tracker.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/engine/tests/test_tracker.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/engine/tests/test_tracker.cpp",
+  "output": "engine/CMakeFiles/test_tracker.dir/tests/test_tracker.cpp.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/gui",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++  -I/work/11852/prk565/ls6/enkf-matcher/Code/gui/include -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/test_demo.dir/tests/test_demo.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/gui/tests/test_demo.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/gui/tests/test_demo.cpp",
+  "output": "gui/CMakeFiles/test_demo.dir/tests/test_demo.cpp.o"
+},
+{
+  "directory": "/scratch/11852/prk565/enkf/results/3617744/setup/build/bench",
+  "command": "/opt/apps/gcc/11.2.0/bin/g++ -DENKF_ENABLE_CUDA=1 -I/work/11852/prk565/ls6/enkf-matcher/Code/engine/include -I/work/11852/prk565/ls6/enkf-matcher/Code/enkf_data/cpp/include -O3 -DNDEBUG -march=native -fopenmp -o CMakeFiles/bench_filter.dir/bench_filter.cpp.o -c /work/11852/prk565/ls6/enkf-matcher/Code/bench/bench_filter.cpp",
+  "file": "/work/11852/prk565/ls6/enkf-matcher/Code/bench/bench_filter.cpp",
+  "output": "bench/CMakeFiles/bench_filter.dir/bench_filter.cpp.o"
+}
+]

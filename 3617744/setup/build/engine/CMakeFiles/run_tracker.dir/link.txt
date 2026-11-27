@@ -1,0 +1,1 @@
+/opt/apps/gcc/11.2.0/bin/g++ -O3 -DNDEBUG CMakeFiles/run_tracker.dir/apps/run_tracker.cpp.o -o ../bin/run_tracker   -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib/stubs  -L/opt/apps/cuda/12.8/targets/x86_64-linux/lib  libenkf_cuda.a /opt/apps/gcc/11.2.0/lib64/libgomp.so /lib64/libpthread.so -lcudadevrt -lcudart_static -lrt -lpthread -ldl

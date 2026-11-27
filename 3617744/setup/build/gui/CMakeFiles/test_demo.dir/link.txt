@@ -1,0 +1,1 @@
+/opt/apps/gcc/11.2.0/bin/g++ -O3 -DNDEBUG CMakeFiles/test_demo.dir/tests/test_demo.cpp.o -o ../bin/test_demo  /opt/apps/gcc/11.2.0/lib64/libgomp.so /lib64/libpthread.so

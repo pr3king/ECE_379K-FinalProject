@@ -1,0 +1,16 @@
+/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/edit_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/CMakeFiles/rebuild_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/enkf_data/CMakeFiles/edit_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/enkf_data/CMakeFiles/rebuild_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/run_tracker.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/enkf_cuda.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/test_hybrid_tracker.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/test_tracker.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/edit_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/engine/CMakeFiles/rebuild_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/gui/CMakeFiles/test_demo.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/gui/CMakeFiles/edit_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/gui/CMakeFiles/rebuild_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/bench/CMakeFiles/bench_filter.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/bench/CMakeFiles/edit_cache.dir
+/scratch/11852/prk565/enkf/results/3617744/setup/build/bench/CMakeFiles/rebuild_cache.dir
