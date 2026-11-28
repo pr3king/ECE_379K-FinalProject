@@ -194,7 +194,7 @@ int main() {
     {
         std::mt19937 rng(5);
         std::uniform_real_distribution<float> U(0.f, 300.f), Ur(2.f, 25.f), Uc(0.5f, 6.f);
-        bool all_same = true, components_same = true;
+        bool all_same = true, components_same = true, tuned_same = true;
         size_t total_matches = 0;
         enkf::GatedMatcher gm;
         const float rgate = 30.f;
@@ -239,9 +239,20 @@ int main() {
             const size_t recovered = gm.last_recovered();
             gm.run(tr, mx.data(), my.data(), mx.size(), 9.21f, 3, tm, mt, rgate, enkf::MatcherMode::Components);
             components_same = components_same && tm == btm && mt == bmt && gm.last_recovered() == recovered;
+            const auto work = gm.last_metrics();
+            for (const enkf::MatcherTuning tuning : {enkf::MatcherTuning{true, false},
+                                                    enkf::MatcherTuning{false, true},
+                                                    enkf::MatcherTuning{true, true}}) {
+                gm.run(tr, mx.data(), my.data(), mx.size(), 9.21f, 2, tm, mt, rgate,
+                       enkf::MatcherMode::Components, tuning);
+                tuned_same = tuned_same && tm == btm && mt == bmt && gm.last_recovered() == recovered &&
+                             gm.last_metrics().candidates == work.candidates &&
+                             gm.last_metrics().eligible_recovery_pairs == work.eligible_recovery_pairs;
+            }
         }
         check(all_same, fmt("identical assignments, including the recovery pass, on 20 random scenes (%.0f matches)", total_matches));
         check(components_same, "component matching agrees with brute force on 20 random scenes");
+        check(tuned_same, "matcher tuning preserves assignments and candidate counts on 20 random scenes");
     }
     {
         constexpr size_t groups = 1100;  // enough independent groups for parallel assignment
@@ -268,6 +279,11 @@ int main() {
               metrics.recovery_components == groups && metrics.largest_normal_pairs == 4 &&
               metrics.largest_recovery_pairs == 1 && metrics.eligible_recovery_pairs == groups,
               "parallel components preserve ties, priorities and recovery across independent groups");
+        gm.run(tracks, x.data(), y.data(), x.size(), 9.21f, 4, matched_tracks, matched_meas,
+               30.f, enkf::MatcherMode::Components, {true, true});
+        check(matched_tracks == baseline_tracks && matched_meas == baseline_meas &&
+              gm.last_recovered() == groups && gm.last_metrics().eligible_recovery_pairs == groups,
+              "direct recovery and early radius preserve the parallel tie and recovery fixture");
         gm.run(tracks, nullptr, nullptr, 0, 9.21f, 4, matched_tracks, matched_meas,
                30.f, enkf::MatcherMode::Components);
         check(gm.last_candidate_count() == 0 && gm.last_metrics().normal_components == 0 &&

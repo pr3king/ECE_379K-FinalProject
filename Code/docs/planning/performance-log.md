@@ -12,7 +12,8 @@ A possible slide sequence:
 2. Explain the fair baseline. Hold the scene, noise, model, and ensemble size fixed. Sweep CPU threads and compare the two GPU kernel mappings on the same A100 node. Show correctness checks before comparing timings.
 3. Show one kernel design change and the evidence behind it. Moving from one CUDA thread per track to one warp per track changed how member state and observation noise were reused. Pair the timing result with the measured update memory traffic.
 4. Reveal the gap. The GPU-resident filter had a 10.09× speedup over the best CPU filter at 100,000 tracks. The complete hybrid improved by about 7% in the same job. Use the stage breakdown to explain why, and show the CPU repeat range.
-5. Close with job 3617744. At 100,000 tracks, the 64-thread warp hybrid spent 23.14 → 13.21 ms/frame matching and 32.89 → 22.80 ms/frame in the tracker. Show the sort savings, the cost of partitioning, and the 1,000-track cases where the added work outweighed the savings.
+5. Show job 3617744. At 100,000 tracks, the 64-thread warp hybrid spent 23.14 → 13.21 ms/frame matching and 32.89 → 22.80 ms/frame in the tracker. Show the sort savings, the cost of partitioning, and the 1,000-track cases where the added work outweighed the savings.
+6. If time allows, follow with job 3618970. At 100,000 tracks, giving the matcher 64 workers while using one worker for the rest of the hybrid tracker produced most of the gain. The same split regressed at 1,000 tracks. [TACC tuning results](#lonestar6-job-3618970)
 
 Preserve the lab-report distinction between unprofiled timings and instrumented kernel measurements. Record each teammate's actual contributions to architecture, coordination, performance work, and software/QA as the course brief requests.
 
@@ -231,3 +232,117 @@ recovered_ += recovered;
 ```
 
 Each worker writes assignments only for its component. OpenMP combines the recovery counts at the end of the loop. On the 100,000-track, 64-thread warp hybrid, sorting fell from **17.08 to 0.50 ms/frame** and the full tracker improved **1.44×**. A small diagram of two groups with no shared endpoints can sit next to the loops to explain why they can run independently. [Global baseline](../../engine/include/enkf/engine/matcher.hpp#L90) · [Component construction](../../engine/include/enkf/engine/matcher.hpp#L158) · [Parallel sort and assignment](../../engine/include/enkf/engine/matcher.hpp#L214)
+
+## Iteration 4 · Test the remaining matcher costs
+
+The reference for these experiments is the `components` path from job 3617744. At 100,000 tracks and 64 host threads, the warp hybrid used **22.80 ms/frame**, including **13.21 ms** of matching. Graph partitioning accounted for **6.22 ms** and sorting for **0.50 ms**. The recorded partition time combines the normal and recovery passes. [Job 3617744 summary](../../../3617744/matcher/summary.csv)
+
+| Opportunity | Current code and evidence | Experiment and deciding metric |
+| --- | --- | --- |
+| Cheaper recovery | After normal assignment, `components_pass(true, ...)` filters free endpoints, initializes graph arrays sized for all tracks and detections, and groups the surviving edges. In the 100,000-track hybrid case, only about **2,126 recovery pairs/frame** survived. | `--recovery-sort` filters eligible edges and applies the same comparator and greedy assignment directly. The normal pass stays on components. Compare recovery preparation and full-frame time. Include the sort time when judging whether the smaller recovery path pays off. [Both recovery paths](../../engine/include/enkf/engine/matcher.hpp) |
+| Match with a separate thread count | `step_impl` used `nth_` for matcher work and other tracker stages. At 100,000 tracks, moving the hybrid from one to 64 threads cut candidate search **10.43 → 1.56 ms/frame**, while management rose **0.70 → 3.56 ms/frame** and forecast rose **2.64 → 4.36 ms/frame**. | `--match-threads N` overrides the CPU matcher only. Compare search, forecast, management, and total at fixed tracker threads. The earlier sweep changed all those worker counts together. [Tracker dispatch](../../engine/include/enkf/engine/tracker.hpp#L285) |
+| Apply the radius check first | `collect_candidates` computed the Mahalanobis distance for every detection in the scanned cells before checking the applicable circle radii. Candidate search was **10.43 ms/frame** on the one-thread 100,000-track hybrid. | `--early-radius` skips the distance calculation when the detection falls outside both applicable radii. The original eligibility and strict distance thresholds still govern acceptance. The extra branch can cost time if few detections are rejected. Compare search and total time. [Candidate search](../../engine/include/enkf/engine/matcher.hpp) |
+
+The combined case enables all three switches. Test it alongside each single change because the effects may interact. Use the same-job component baseline, check exact fixture assignments and track exports, then compare medians and repeat ranges across 1,000, 10,000 and 100,000 tracks. New timing rows record normal partitioning and recovery preparation separately. The recovery-sort row includes the recovery sort in `sort_ms`; its recovery component counts are blank because it performs no component construction. [Tuning job instructions](../../bench/README.md#matcher-tuning-experiment)
+
+The reference code sends the same worker count to matching as to the tracker, then builds components for both passes.
+
+```cpp
+// TrackPipeline::step_impl
+matcher_.run(pred_, meas.x.data(), meas.y.data(), n, cfg_.gate, nth_, track_meas_, meas_track_,
+             cfg_.recover_gate, cfg_.matcher);
+
+// GatedMatcher::run, components path
+components_pass(false, threads, track_meas, meas_track);
+if (recover_gate > gate) components_pass(true, threads, track_meas, meas_track);
+```
+
+The candidate search used this order. The early-radius variant adds a rejection between the two distance calculations.
+
+```cpp
+const float e2 = dx * dx + dy * dy;
+const float d2 = dx * (tr.ia * dx + tr.ib * dy) + dy * (tr.ib * dx + tr.ic * dy);
+```
+
+### Experimental code paths
+
+**Separate worker counts.** `--match-threads` supplies `cfg_.matcher_threads` at dispatch. The OpenMP loops for forecast preparation and track-view construction still use `nth_`. On the warp hybrid, the A100 still runs the EnKF kernels.
+
+```cpp
+else matcher_.run(pred_, meas.x.data(), meas.y.data(), n, cfg_.gate,
+                  cfg_.matcher_threads > 0 ? cfg_.matcher_threads : nth_, track_meas_, meas_track_,
+                  cfg_.recover_gate, cfg_.matcher, cfg_.matcher_tuning);
+```
+
+[Tracker dispatch](../../engine/include/enkf/engine/tracker.hpp#L317)
+
+**Direct recovery sort.** The normal pass runs first. The experiment packs only recovery edges with two free endpoints, then uses the same comparator and greedy assignment.
+
+```cpp
+for (const Pair& p : pairs_) {
+    if (p.recovery && track_meas[p.track] < 0 && meas_track[p.meas] < 0)
+        grouped_.push_back(p);
+}
+// Timing and empty-list check omitted.
+std::sort(grouped_.begin(), grouped_.end(), precedes);
+recovered_ += assign(grouped_.begin(), grouped_.end(), track_meas, meas_track);
+```
+
+[Recovery implementation](../../engine/include/enkf/engine/matcher.hpp#L245)
+
+**Early radius rejection.** The templated candidate loop inserts this check after computing Euclidean distance and before computing Mahalanobis distance. The later acceptance checks still apply the original thresholds.
+
+```cpp
+if constexpr (EarlyRadius) {
+    if (!(e2 <= r2 || (recover && e2 <= rr2))) continue;
+}
+```
+
+[Candidate search](../../engine/include/enkf/engine/matcher.hpp#L340)
+
+### Local trial · November 27, 2026
+
+Release CPU-native build, 100,000 synthetic tracks, 64 CT members, eight tracker threads with core binding and spread placement, four excluded frames and nine timed frames. The split case deliberately used four matcher threads to test independent control on the laptop. The TACC job defaults to up to 64 matcher threads for the split case. These are medians of three runs, with full-frame ranges in brackets. All recorded quality fields matched.
+
+| Variant | Candidate search (ms/frame) | Recovery preparation (ms/frame) | Matching (ms/frame) | Complete tracker (ms/frame) |
+| --- | ---: | ---: | ---: | ---: |
+| Component baseline | 2.46 | 0.88 | 14.24 | 134.77 [134.60–215.23] |
+| Direct recovery sort | 2.33 | 0.62 | 15.12 | 143.00 [141.68–173.91] |
+| Early radius | 2.21 | 1.03 | 15.52 | 139.64 [130.61–194.33] |
+| Split threads, eight tracker and four matcher | 4.03 | 0.87 | 17.22 | 138.76 [133.15–151.70] |
+| All three | 4.02 | 0.55 | 17.04 | 141.03 [136.56–143.26] |
+
+Direct recovery lowered recovery preparation by **0.26 ms/frame** while total sort time rose from **0.35 to 0.57 ms/frame**. Early radius lowered the candidate search median by **0.25 ms/frame**. The component baseline retained the fastest complete tracker median, with overlapping ranges across all variants. Use the full TACC sweep to determine whether either phase savings carries through to the hybrid tracker.
+
+The local CPU batch smoke test ran 28 timings across 14 variant configurations with matching tracker exports. The A100 targets compiled and linked locally before the TACC sweep.
+
+### Lonestar6 job 3618970
+
+The November 27, 2026 job recorded **420 runs** across **84 variant configurations and 18 workload groups** on `c301-004`. It used an A100 PCIe GPU, GCC 11.2.0, CUDA 12.8, 64 CT ensemble members, 30 timed frames after six excluded frames, and five repeats with alternating run order. The CPU and warp-hybrid backends each ran 1,000, 10,000, and 100,000 tracks with 1, 8, and 64 tracker threads. The split used 64 matcher workers. The job skipped the standalone split when the tracker already used 64. OpenMP reported core places and spread binding.
+
+All 25 CPU checks, the hybrid suite, and all 10 GPU verification cases passed. The 1,000-track exports matched byte-for-byte across variants within each backend, and all seven recorded quality fields agreed within every timed workload group. The summary reproduced byte-for-byte from the raw measurements.
+
+#### Main result · Warp hybrid, 100,000 tracks, one tracker thread
+
+Times are medians in ms/frame. Brackets show the min–max of five full-frame repeats. The speedups use the same-job component baseline.
+
+| Variant | Matcher workers | Candidate search | Matching | Through update | Full tracker | Speedup |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Components | 1 | 10.41 | 17.49 | 21.68 | 22.38 [22.32–22.45] | 1.00× |
+| Direct recovery sort | 1 | 10.41 | 17.42 | 21.56 | 22.27 [22.16–22.28] | 1.005× |
+| Early radius | 1 | 10.19 | 17.23 | 21.39 | 22.10 [21.99–22.14] | 1.013× |
+| Split workers | 64 | 1.67 | 12.10 | 16.96 | 17.70 [17.65–17.79] | 1.26× |
+| All three | 64 | 1.65 | 11.86 | 16.73 | 17.50 [17.45–17.60] | 1.28× |
+
+- **Worker separation accounted for most of the gain.** The split cut candidate search by 8.74 ms/frame. Normal partitioning rose from **3.02 to 5.04 ms/frame**, and forecast plus update rose from **4.15 to 4.87 ms/frame**. The net full-frame savings was **4.68 ms/frame**. The combined variant saved another **0.20 ms/frame** and raised throughput from **44.68 to 57.15 frames/s** relative to the original component baseline.
+- **Both code tweaks helped the targeted phase.** Early radius saved **0.22 ms/frame** in the one-worker candidate search. Direct recovery cut preparation from **0.54 to 0.37 ms/frame**, with total sort time rising from **0.81 to 0.94 ms/frame**. The gains from either switch alone were modest and specific to this configuration.
+- **The split hurt small workloads.** At 1,000 tracks in the one-thread hybrid, the split took **0.371 ms/frame** versus **0.279** for the baseline. With eight tracker threads, it took **3.924 versus 0.440 ms/frame**. Candidate search itself rose from **0.062 to 3.463 ms/frame** in that eight-thread case. The experiment shows where the 64-worker configuration lost time. It did not isolate OpenMP scheduling, core placement, or memory effects.
+- **The clear wins were concentrated in one configuration.** All four tuning variants beat the full-frame baseline range at 100,000 tracks with one tracker thread on the hybrid. Every other lower full-frame median overlapped its baseline repeat range. The split also cut matching on the one-thread CPU at 100,000 tracks (**17.74 → 13.10 ms/frame**), while full-frame time rose (**582.39 → 589.75 ms/frame**). Keep CPU and hybrid conclusions separate when explaining the phase results.
+
+#### Presentation notes
+
+Use the one-thread hybrid at 100,000 tracks to show the three full-frame medians **22.38 → 17.70 → 17.50 ms/frame**. Put the matcher-dispatch code beside the first step and show the five-repeat ranges. Put the 1,000-track result next to it to show why 64 matcher workers should depend on workload size. The recovery and radius code are good backup material because their isolated phase effects were much smaller.
+
+Job 3617744 measured **33.29 → 22.36 ms/frame** for global → components at the same 100,000-track, one-thread hybrid setting. Job 3618970 reproduced the component baseline at **22.38 ms/frame** on a different node and measured **17.50 ms/frame** with all three changes. Label both job IDs on the slide and use each job's own baseline for its speedup. This sweep tested one split worker count, one synthetic seed, and one node. It establishes the benefit for the tested large hybrid scene.
+
+[Raw timing runs](../../../3618970/tuning/measurements.csv) · [Paired summary](../../../3618970/tuning/summary.csv) · [Correctness log](../../../3618970/tuning/correctness.log) · [Environment](../../../3618970/setup/environment.txt)

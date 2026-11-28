@@ -56,6 +56,7 @@ struct MatchTrack {
 
 struct MatchMetrics {
     double grid_ms = 0, search_ms = 0, merge_ms = 0, partition_ms = 0, sort_ms = 0, assign_ms = 0;
+    double normal_partition_ms = 0, recovery_partition_ms = 0;
     size_t candidates = 0, normal_components = 0, recovery_components = 0, eligible_recovery_pairs = 0;
     size_t largest_normal_pairs = 0, largest_recovery_pairs = 0;
 };
@@ -68,7 +69,7 @@ public:
     void run(const std::vector<MatchTrack>& tracks, const float* mx, const float* my, size_t n,
              float gate, int threads, std::vector<int32_t>& track_meas,
              std::vector<int32_t>& meas_track, float recover_gate = 0.f,
-             MatcherMode mode = MatcherMode::Global) {
+             MatcherMode mode = MatcherMode::Global, MatcherTuning tuning = {}) {
         track_meas.assign(tracks.size(), -1);
         meas_track.assign(n, -1);
         recovered_ = 0;
@@ -78,14 +79,19 @@ public:
         auto start = Clock::now();
         build_grid(tracks, mx, my, n);
         metrics_.grid_ms = lap(start);
-        collect_candidates(tracks, mx, my, gate, recover_gate, threads);
+        if (tuning.early_radius) collect_candidates<true>(tracks, mx, my, gate, recover_gate, threads);
+        else collect_candidates<false>(tracks, mx, my, gate, recover_gate, threads);
         metrics_.search_ms = lap(start);
         merge_candidates(threads);
         metrics_.merge_ms = lap(start);
         metrics_.candidates = pairs_.size();
         if (mode == MatcherMode::Components) {
             components_pass(false, threads, track_meas, meas_track);
-            if (recover_gate > gate) components_pass(true, threads, track_meas, meas_track);
+            if (recover_gate > gate) {
+                if (tuning.recovery_sort) sort_recovery(track_meas, meas_track);
+                else components_pass(true, threads, track_meas, meas_track);
+            }
+            metrics_.partition_ms = metrics_.normal_partition_ms + metrics_.recovery_partition_ms;
         } else {
             std::sort(pairs_.begin(), pairs_.end(), precedes);
             metrics_.sort_ms = lap(start);
@@ -158,6 +164,7 @@ private:
     void components_pass(bool recovery, int threads, std::vector<int32_t>& track_meas,
                          std::vector<int32_t>& meas_track) {
         auto start = Clock::now();
+        double& partition_ms = recovery ? metrics_.recovery_partition_ms : metrics_.normal_partition_ms;
         eligible_.clear();
         for (size_t i = 0; i < pairs_.size(); ++i) {
             const Pair& p = pairs_[i];
@@ -165,7 +172,7 @@ private:
                 eligible_.push_back(i);
         }
         if (eligible_.empty()) {
-            metrics_.partition_ms += lap(start);
+            partition_ms = lap(start);
             return;
         }
 
@@ -209,7 +216,7 @@ private:
             grouped_[--ends_[component_[root(p.track)]]] = p;
         }
         ends_.push_back(grouped_.size());
-        metrics_.partition_ms += lap(start);
+        partition_ms = lap(start);
 
         const auto groups = static_cast<int64_t>(ends_.size() - 1);
 #if defined(_OPENMP)
@@ -232,6 +239,22 @@ private:
             recovered += assign(grouped_.begin() + ends_[group], grouped_.begin() + ends_[group + 1],
                                 track_meas, meas_track);
         recovered_ += recovered;
+        metrics_.assign_ms += lap(start);
+    }
+
+    void sort_recovery(std::vector<int32_t>& track_meas, std::vector<int32_t>& meas_track) {
+        auto start = Clock::now();
+        grouped_.clear();
+        for (const Pair& p : pairs_) {
+            if (p.recovery && track_meas[p.track] < 0 && meas_track[p.meas] < 0)
+                grouped_.push_back(p);
+        }
+        metrics_.eligible_recovery_pairs = grouped_.size();
+        metrics_.recovery_partition_ms = lap(start);
+        if (grouped_.empty()) return;
+        std::sort(grouped_.begin(), grouped_.end(), precedes);
+        metrics_.sort_ms += lap(start);
+        recovered_ += assign(grouped_.begin(), grouped_.end(), track_meas, meas_track);
         metrics_.assign_ms += lap(start);
     }
 
@@ -275,6 +298,7 @@ private:
         for (size_t j = 0; j < n; ++j) items_[fill_[cell_of_[j]]++] = static_cast<uint32_t>(j);
     }
 
+    template <bool EarlyRadius>
     void collect_candidates(const std::vector<MatchTrack>& tracks, const float* mx, const float* my,
                             float gate, float recover_gate, int threads) {
         int nth = 1;
@@ -316,6 +340,9 @@ private:
                             const uint32_t j = items_[k];
                             const float dx = mx[j] - tr.px, dy = my[j] - tr.py;
                             const float e2 = dx * dx + dy * dy;
+                            if constexpr (EarlyRadius) {
+                                if (!(e2 <= r2 || (recover && e2 <= rr2))) continue;
+                            }
                             const float d2 = dx * (tr.ia * dx + tr.ib * dy) + dy * (tr.ib * dx + tr.ic * dy);
                             if (e2 <= r2 && d2 < gate)
                                 out.push_back(Pair{d2, static_cast<uint32_t>(i), j,

@@ -316,8 +316,9 @@ private:
 
         // ---- 2. match ----
         if (labels) match_oracle(meas, *labels);
-        else matcher_.run(pred_, meas.x.data(), meas.y.data(), n, cfg_.gate, nth_, track_meas_, meas_track_,
-                          cfg_.recover_gate, cfg_.matcher);
+        else matcher_.run(pred_, meas.x.data(), meas.y.data(), n, cfg_.gate,
+                          cfg_.matcher_threads > 0 ? cfg_.matcher_threads : nth_, track_meas_, meas_track_,
+                          cfg_.recover_gate, cfg_.matcher, cfg_.matcher_tuning);
         const auto t2 = clock::now();
 
         // ---- 3. update (parallel) ----

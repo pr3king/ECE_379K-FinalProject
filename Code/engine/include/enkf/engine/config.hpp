@@ -18,6 +18,11 @@ enum class FilterKind { EnKF, KF }; // ensemble KF, or exact KF (CV only, the re
 enum class CudaKernel { Thread, Warp };  // one thread or one warp per track
 enum class MatcherMode { Global, Components };
 
+struct MatcherTuning {
+    bool recovery_sort = false;
+    bool early_radius = false;
+};
+
 inline const char* to_string(MotionModel m) { return m == MotionModel::CV ? "cv" : "ct"; }
 inline const char* to_string(FilterKind f) { return f == FilterKind::EnKF ? "enkf" : "kf"; }
 inline const char* to_string(MatcherMode m) { return m == MatcherMode::Components ? "components" : "global"; }
@@ -45,6 +50,7 @@ struct TrackerConfig {
 
     // ---- matching ----
     MatcherMode matcher = MatcherMode::Global;
+    MatcherTuning matcher_tuning;
     // Mahalanobis gate: a measurement can match a track only if
     // (z - z_pred)^T S^-1 (z - z_pred) < gate. 9.21 = chi-square 2 dof, 99%.
     float gate = 9.21f;
@@ -68,6 +74,7 @@ struct TrackerConfig {
 
     // ---- execution ----
     int threads = 0;      // OpenMP threads; 0 = OpenMP default (usually all cores)
+    int matcher_threads = 0;  // 0 = inherit the tracker thread count
     uint64_t seed = 0;    // EnKF random numbers (independent of the detector's seed)
     CudaKernel cuda_kernel = CudaKernel::Thread;
 };

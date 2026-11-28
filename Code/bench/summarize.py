@@ -96,12 +96,14 @@ def summarize(sources, destination, workload_fields, backend_field, time_field, 
 TRACKER_METRICS = ("total_ms", "forecast_ms", "match_ms", "update_ms", "manage_ms", "transfer_ms",
                    "filter_ms", "filter_finish_ms", "first_frame_ms", "detector_ms_per_frame",
                    "frames_per_sec", "active_tracks_per_frame", "active_track_frames_per_sec")
+MATCHER_WORKLOAD = ("host", "git_commit", "backend", "threads", "filter", "model", "dataset", "tracks",
+                    "ensemble", "timed_frames", "warmup_frames", "filter_seed", "detector_seed", "sigma",
+                    "filter_sigma", "dropout", "gate", "recover_gate", "tile")
+TRACKER_QUALITY = ("rmse_px", "matched_rmse_px", "raw_rmse_px", "coverage", "id_switches", "new_tracks", "new_cells")
 
 
 def summarize_matcher(source, destination, reference):
-    workload = ("host", "git_commit", "backend", "threads", "filter", "model", "dataset", "tracks",
-                "ensemble", "timed_frames", "warmup_frames", "filter_seed", "detector_seed", "sigma",
-                "filter_sigma", "dropout", "gate", "recover_gate", "tile")
+    workload = MATCHER_WORKLOAD
     metrics = (*TRACKER_METRICS, "grid_ms", "search_ms", "merge_ms", "partition_ms", "sort_ms", "assign_ms")
     ranges = ("total_ms", "match_ms", "filter_ms", "filter_finish_ms")
     speedups = {"tracker_speedup": "total_ms", "match_speedup": "match_ms",
@@ -109,7 +111,6 @@ def summarize_matcher(source, destination, reference):
     counts = ("candidates_per_frame", "normal_components_per_frame", "recovery_components_per_frame",
               "eligible_recovery_pairs_per_frame")
     maxima = ("largest_normal_pairs", "largest_recovery_pairs")
-    quality = ("rmse_px", "matched_rmse_px", "raw_rmse_px", "coverage", "id_switches", "new_tracks", "new_cells")
     groups = defaultdict(lambda: defaultdict(list))
     with source.open(newline="") as stream:
         for row in csv.DictReader(stream):
@@ -139,7 +140,7 @@ def summarize_matcher(source, destination, reference):
             for name, field in speedups.items():
                 elapsed = result[f"components_{field}"]
                 result[name] = result[f"global_{field}"] / elapsed if elapsed > 0 else None
-            result["quality_equal"] = len({tuple(row[field] for field in quality)
+            result["quality_equal"] = len({tuple(row[field] for field in TRACKER_QUALITY)
                                            for row in baseline + experiment}) == 1
             for field in counts:
                 result[field] = median(float(row[field]) for row in experiment)
@@ -150,6 +151,61 @@ def summarize_matcher(source, destination, reference):
 
     if reference is not None:
         compare_with_3610233(results, reference, destination.with_name("historical_comparison.csv"))
+
+
+def summarize_tuning(source, destination):
+    metrics = (*TRACKER_METRICS, "grid_ms", "search_ms", "merge_ms", "partition_ms",
+               "normal_partition_ms", "recovery_partition_ms", "sort_ms", "assign_ms",
+               "eligible_recovery_pairs_per_frame")
+    groups = defaultdict(lambda: defaultdict(list))
+    with source.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["matcher"] != "components":
+                raise ValueError("tuning comparisons require the components matcher")
+            workload = tuple(row[field] for field in MATCHER_WORKLOAD)
+            variant = (row["recovery_sort"], row["early_radius"], row["matcher_threads"])
+            groups[workload][variant].append(row)
+
+    columns = [*MATCHER_WORKLOAD, "variant", "matcher_threads", "recovery_sort", "early_radius",
+               "repeats", "quality_equal", "tracker_speedup", "match_speedup", "filter_finish_speedup",
+               "total_ms_min", "total_ms_max", "baseline_total_ms", *metrics]
+    quality_mismatch = False
+    with destination.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer.writeheader()
+        for key, variants in sorted(groups.items()):
+            workload = dict(zip(MATCHER_WORKLOAD, key))
+            baseline = variants.get(("0", "0", workload["threads"]))
+            if not baseline:
+                raise ValueError(f"missing tuning baseline for {key}")
+            baseline_quality = {tuple(row[field] for field in TRACKER_QUALITY) for row in baseline}
+            times = {field: median(float(row[field]) for row in baseline)
+                     for field in ("total_ms", "match_ms", "filter_finish_ms")}
+            for (recovery, radius, threads), rows in sorted(variants.items()):
+                if len(rows) != len(baseline):
+                    raise ValueError(f"incomplete tuning comparison for {key}")
+                if recovery == radius == "1":
+                    name = "combined"
+                elif recovery == "1":
+                    name = "recovery"
+                elif radius == "1":
+                    name = "radius"
+                else:
+                    name = "components" if threads == workload["threads"] else "split"
+                values = {field: median(float(row[field]) for row in rows) for field in metrics}
+                quality = {tuple(row[field] for field in TRACKER_QUALITY) for row in rows}
+                quality_equal = len(baseline_quality) == 1 and quality == baseline_quality
+                quality_mismatch |= not quality_equal
+                totals = [float(row["total_ms"]) for row in rows]
+                writer.writerow(dict(workload, **values, variant=name, matcher_threads=threads,
+                                     recovery_sort=recovery, early_radius=radius, repeats=len(rows),
+                                     quality_equal=quality_equal, baseline_total_ms=times["total_ms"],
+                                     total_ms_min=min(totals), total_ms_max=max(totals),
+                                     tracker_speedup=times["total_ms"] / values["total_ms"],
+                                     match_speedup=times["match_ms"] / values["match_ms"] if values["match_ms"] else None,
+                                     filter_finish_speedup=times["filter_finish_ms"] / values["filter_finish_ms"]))
+    if quality_mismatch:
+        raise ValueError(f"tuning changed tracker quality metrics; see {destination}")
 
 
 def compare_with_3610233(results, reference, destination):
@@ -206,6 +262,9 @@ def main():
     matcher = directory / "matcher" / "measurements.csv"
     if matcher.is_file():
         summarize_matcher(matcher, matcher.with_name("summary.csv"), args.reference_3610233)
+    tuning = directory / "tuning" / "measurements.csv"
+    if tuning.is_file():
+        summarize_tuning(tuning, tuning.with_name("summary.csv"))
     if (directory / "cpu-only").is_dir():
         filter_sources = [directory / "cpu-only" / "filter.csv", directory / "gpu" / "filter.csv"]
         tracker_sources = [directory / "cpu-only" / "tracker.csv", directory / "hybrid" / "tracker.csv"]
@@ -217,7 +276,7 @@ def main():
         comparison = directory
     filter_sources = [source for source in filter_sources if source.is_file()]
     tracker_sources = [source for source in tracker_sources if source.is_file()]
-    if not filter_sources and not tracker_sources and not matcher.is_file():
+    if not filter_sources and not tracker_sources and not matcher.is_file() and not tuning.is_file():
         parser.error("no timing CSVs found in {}".format(directory))
 
     if filter_sources:

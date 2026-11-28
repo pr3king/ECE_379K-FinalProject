@@ -293,3 +293,37 @@ scp "prk565@ls6.tacc.utexas.edu:enkf-matcher-$job_id.tar.gz" .
 mkdir -p "$job_id"
 tar -xzf "enkf-matcher-$job_id.tar.gz" -C "$job_id"
 ~~~
+
+## Matcher tuning experiment
+
+Transfer a fresh source archive using the [matcher experiment commands](#matcher-experiment).
+The two historical CSVs are optional for this job. On Lonestar6, unpack the
+archive, enter `Code/`, and submit:
+
+```bash
+sbatch bench/lonestar6/matcher_tuning.slurm
+```
+
+The job builds on the A100 node using the same module setup. It checks
+byte-identical exports within each backend, then compares the original
+component matcher with direct recovery sorting, early radius rejection,
+a separate matcher thread count, and all three switches together. It
+reverses the order on alternating repeats. Defaults are CPU and warp
+hybrid, 1,000/10,000/100,000 tracks, 1/8/64 tracker threads, up to 64
+matcher workers in the split case, 64 CT members, and five repeats of
+30 timed frames. Set `ENKF_MATCHER_WORKERS` to try a different split. A
+standalone split case is redundant when both worker counts are equal.
+
+Find raw repeats, correctness logs, and the paired summary in
+`$SCRATCH/enkf/results/<jobid>/tuning/`. Each speedup uses the same-job
+component matcher at the same backend, track count, and base tracker
+thread count. The summary gives the full-frame min–max range, matcher
+phases and time through update. To retrieve these results using the
+archive commands above, substitute `tuning` for `matcher`.
+
+The same controls are available locally in the headless binary:
+
+```bash
+./build-cpu/bin/run_tracker --synthetic 10000 --backend cpu --threads 8 --matcher components
+./build-cpu/bin/run_tracker --synthetic 10000 --backend cpu --threads 8 --matcher components --recovery-sort
+```

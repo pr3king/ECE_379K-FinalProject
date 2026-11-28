@@ -95,11 +95,12 @@ if ! load_toolchain > "$setup/modules.log" 2>&1; then
 fi
 cat "$setup/modules.log"
 
-if [[ $matcher_sweep == 1 ]]; then
+if [[ $matcher_sweep != 0 ]]; then
     if ! command -v python3 >/dev/null; then
         module load python3 >> "$setup/modules.log" 2>&1
     fi
     matcher_output="$output/matcher"
+    if [[ $matcher_sweep == 2 ]]; then matcher_output="$output/tuning"; fi
     mkdir -p "$matcher_output"
     if [[ -s $matcher_output/measurements.csv ]]; then
         echo "Matcher measurements already exist in $matcher_output. Use a new results directory." >&2
@@ -107,9 +108,9 @@ if [[ $matcher_sweep == 1 ]]; then
     fi
     reference=${ENKF_REFERENCE_3610233:-"$PWD/../3610233"}
     summary_args=()
-    if [[ -f $reference/cpu-only/tracker.csv && -f $reference/hybrid/tracker.csv ]]; then
+    if [[ $matcher_sweep == 1 && -f $reference/cpu-only/tracker.csv && -f $reference/hybrid/tracker.csv ]]; then
         summary_args+=(--reference-3610233 "$reference")
-    elif [[ -n ${ENKF_REFERENCE_3610233:-} ]]; then
+    elif [[ $matcher_sweep == 1 && -n ${ENKF_REFERENCE_3610233:-} ]]; then
         echo "The reference directory must contain cpu-only/tracker.csv and hybrid/tracker.csv." >&2
         exit 1
     fi
@@ -146,6 +147,14 @@ export OMP_PLACES="${OMP_PLACES:-cores}" OMP_PROC_BIND="${OMP_PROC_BIND:-spread}
 available=$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc)
 if [[ ${OMP_THREAD_LIMIT:-} =~ ^[1-9][0-9]*$ ]] && (( OMP_THREAD_LIMIT < available )); then
     available=$OMP_THREAD_LIMIT
+fi
+match_workers=${ENKF_MATCHER_WORKERS:-64}
+if [[ $matcher_sweep == 2 ]]; then
+    if [[ ! $match_workers =~ ^[1-9][0-9]*$ ]]; then
+        echo "ENKF_MATCHER_WORKERS must be a positive integer." >&2
+        exit 1
+    fi
+    if (( match_workers > available )); then match_workers=$available; fi
 fi
 
 select_threads() {
@@ -206,10 +215,11 @@ tracker_frames=$(( tracker_warmup + frames ))
     echo "warmup_frames=$warmup timed_frames=$frames repeats=$repeats"
     echo "filter_counts=${tracks[*]} filter_threads=${thread_counts[*]}"
     echo "tracker_counts=${tracker_sizes[*]} tracker_threads=${tracker_threads[*]} tracker_warmup=$tracker_warmup"
-    if [[ $matcher_sweep == 1 ]]; then
+    if [[ $matcher_sweep != 0 ]]; then
         python3 --version
         echo "matcher_reference=${summary_args[*]:-none}"
     fi
+    if [[ $matcher_sweep == 2 ]]; then echo "separate_matcher_workers=$match_workers"; fi
     g++ --version
     cmake --version
     if [[ $cuda == ON ]]; then
@@ -247,7 +257,26 @@ if [[ $cuda == ON ]]; then
     done 2>&1 | tee "$gpu/correctness.log"
 fi
 
-if [[ $matcher_sweep == 1 ]]; then
+if [[ $matcher_sweep != 0 ]]; then
+    set_matcher_flags() {
+        case $1 in
+            global|components) matcher_flags=(--matcher "$1") ;;
+            recovery) matcher_flags=(--matcher components --recovery-sort) ;;
+            radius) matcher_flags=(--matcher components --early-radius) ;;
+            split) matcher_flags=(--matcher components --match-threads "$match_workers") ;;
+            combined)
+                matcher_flags=(--matcher components --recovery-sort --early-radius --match-threads "$match_workers")
+                ;;
+        esac
+    }
+    select_variants() {
+        variants=(global components)
+        if [[ $matcher_sweep == 2 ]]; then
+            variants=(components recovery radius)
+            if (( $1 != match_workers )); then variants+=(split); fi
+            variants+=(combined)
+        fi
+    }
     backends=(cpu)
     if [[ $cuda == ON ]]; then backends+=(hybrid-warp); fi
     for members in "${ensembles[@]}"; do
@@ -259,20 +288,27 @@ if [[ $matcher_sweep == 1 ]]; then
                 continue
             fi
             # Compare all exported tracks within the same filter backend.
-            for mode in global components; do
-                "$tracker" --synthetic 1000 --backend "$backend" --threads "$available" --frames 12 \
-                    --matcher "$mode" "${common[@]}" --tracks-out "$matcher_output/check-$backend-$members-$mode.csv"
+            check_threads=$available
+            if [[ $matcher_sweep == 2 ]]; then check_threads=1; fi
+            select_variants "$check_threads"
+            for mode in "${variants[@]}"; do
+                set_matcher_flags "$mode"
+                check="$matcher_output/check-$backend-$members-$mode.csv"
+                "$tracker" --synthetic 1000 --backend "$backend" --threads "$check_threads" --frames 12 \
+                    "${matcher_flags[@]}" "${common[@]}" --tracks-out "$check"
+                cmp "$matcher_output/check-$backend-$members-${variants[0]}.csv" "$check"
             done
-            cmp "$matcher_output/check-$backend-$members-global.csv" "$matcher_output/check-$backend-$members-components.csv"
             printf '%s M=%s: tracker exports match byte-for-byte\n' "$backend" "$members" | tee -a "$matcher_output/correctness.log"
             for count in "${tracker_sizes[@]}"; do
                 for threads in "${tracker_threads[@]}"; do
+                    select_variants "$threads"
                     for ((repeat=1; repeat<=repeats; ++repeat)); do
-                        modes=(global components)
-                        if (( repeat % 2 == 0 )); then modes=(components global); fi
-                        for mode in "${modes[@]}"; do
+                        for ((i=0; i<${#variants[@]}; ++i)); do
+                            index=$i
+                            if (( repeat % 2 == 0 )); then index=$(( ${#variants[@]} - 1 - i )); fi
+                            set_matcher_flags "${variants[index]}"
                             "$tracker" --synthetic "$count" --backend "$backend" --threads "$threads" \
-                                --frames "$tracker_frames" --warmup "$tracker_warmup" --matcher "$mode" \
+                                --frames "$tracker_frames" --warmup "$tracker_warmup" "${matcher_flags[@]}" \
                                 "${common[@]}" --match-csv "$matcher_output/measurements.csv"
                         done
                     done

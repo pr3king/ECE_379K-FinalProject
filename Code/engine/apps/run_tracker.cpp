@@ -27,6 +27,9 @@
 // Execution:
 //   --backend cpu|hybrid|hybrid-warp choose the filter backend (default cpu)
 //   --threads T          OpenMP threads, 0 = all                (default 0)
+//   --match-threads T    OpenMP threads for matching, 0 = inherit
+//   --recovery-sort      sort eligible recovery pairs directly (components mode)
+//   --early-radius       reject candidates outside both applicable radii first
 //   --oracle             match by true identity (test mode)
 //   --tile K             K x K copies of the sequence (load multiplier)
 //   --frames F           only the first F frames (default 36 for synthetic)
@@ -81,6 +84,7 @@ struct Args {
                  "       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid|hybrid-warp] [--threads T]\n"
                  "       [--oracle] [--tile K] [--frames F] [--warmup N] [--csv FILE] [--tracks-out FILE]\n"
                  "       [--matcher global|components] [--match-csv FILE]\n"
+                 "       [--match-threads T] [--recovery-sort] [--early-radius]\n"
                  "       [--meas-out FILE] [--quiet]\n",
                  argv0);
     std::exit(2);
@@ -144,6 +148,15 @@ Args parse(int argc, char** argv) {
             if (a.backend != "cpu" && a.backend != "hybrid" && a.backend != "hybrid-warp") usage(argv[0]);
         }
         else if (k == "--threads") a.trk.threads = std::atoi(val());
+        else if (k == "--match-threads") {
+            const std::string count = val();
+            size_t parsed = 0;
+            a.trk.matcher_threads = std::stoi(count, &parsed);
+            if (parsed != count.size() || a.trk.matcher_threads < 0)
+                throw std::invalid_argument("--match-threads requires a nonnegative integer");
+        }
+        else if (k == "--recovery-sort") a.trk.matcher_tuning.recovery_sort = true;
+        else if (k == "--early-radius") a.trk.matcher_tuning.early_radius = true;
         else if (k == "--matcher") {
             const std::string mode = val();
             if (mode == "global") a.trk.matcher = enkf::MatcherMode::Global;
@@ -175,6 +188,8 @@ Args parse(int argc, char** argv) {
     if (!a.filter_sigma_set) a.trk.filter_sigma = a.det.sigma > 0 ? a.det.sigma : 0.5f;
     a.trk.init_pos_std = a.trk.filter_sigma;
     if (a.oracle && !a.match_csv.empty()) throw std::invalid_argument("--match-csv requires gated matching");
+    if (a.trk.matcher_tuning.recovery_sort && a.trk.matcher != enkf::MatcherMode::Components)
+        throw std::invalid_argument("--recovery-sort requires --matcher components");
     if (!a.match_csv.empty() && a.csv == a.match_csv)
         throw std::invalid_argument("--csv and --match-csv require separate files");
     if (a.backend == "hybrid-warp") a.trk.cuda_kernel = enkf::CudaKernel::Warp;
@@ -272,6 +287,8 @@ int main(int argc, char** argv) {
                 matching.search_ms += m.search_ms;
                 matching.merge_ms += m.merge_ms;
                 matching.partition_ms += m.partition_ms;
+                matching.normal_partition_ms += m.normal_partition_ms;
+                matching.recovery_partition_ms += m.recovery_partition_ms;
                 matching.sort_ms += m.sort_ms;
                 matching.assign_ms += m.assign_ms;
                 matching.candidates += m.candidates;
@@ -377,7 +394,8 @@ int main(int argc, char** argv) {
                 "grid_ms,search_ms,merge_ms,partition_ms,sort_ms,assign_ms,"
                 "candidates_per_frame,normal_components_per_frame,recovery_components_per_frame,"
                 "eligible_recovery_pairs_per_frame,largest_normal_pairs,largest_recovery_pairs,"
-                "rmse_px,matched_rmse_px,raw_rmse_px,coverage,id_switches,new_tracks,new_cells,git_commit,host";
+                "rmse_px,matched_rmse_px,raw_rmse_px,coverage,id_switches,new_tracks,new_cells,git_commit,host,"
+                "matcher_threads,recovery_sort,early_radius,normal_partition_ms,recovery_partition_ms";
             std::ifstream probe(a.match_csv);
             std::string existing_header;
             const bool fresh = !std::getline(probe, existing_header);
@@ -403,15 +421,20 @@ int main(int argc, char** argv) {
                 << matching.partition_ms / f << ',' << matching.sort_ms / f << ',' << matching.assign_ms / f << ','
                 << matching.candidates / f << ',';
             if (a.trk.matcher == enkf::MatcherMode::Components) {
-                out << matching.normal_components / f << ',' << matching.recovery_components / f << ','
-                    << matching.eligible_recovery_pairs / f << ',' << matching.largest_normal_pairs << ','
-                    << matching.largest_recovery_pairs << ',';
+                out << matching.normal_components / f << ',';
+                if (!a.trk.matcher_tuning.recovery_sort) out << matching.recovery_components / f;
+                out << ',' << matching.eligible_recovery_pairs / f << ',' << matching.largest_normal_pairs << ',';
+                if (!a.trk.matcher_tuning.recovery_sort) out << matching.largest_recovery_pairs;
+                out << ',';
             } else {
                 out << ",,,,,";
             }
             out << g.rmse << ',' << g.matched_rmse << ',' << g.raw_rmse << ',' << g.coverage << ','
                 << g.id_switches << ',' << g.new_tracks << ',' << g.new_cells << ','
-                << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", "") << '\n';
+                << env_or("ENKF_GIT_COMMIT", "") << ',' << env_or("HOSTNAME", "") << ','
+                << (a.trk.matcher_threads > 0 ? a.trk.matcher_threads : tracker->threads()) << ','
+                << a.trk.matcher_tuning.recovery_sort << ',' << a.trk.matcher_tuning.early_radius << ','
+                << matching.normal_partition_ms / f << ',' << matching.recovery_partition_ms / f << '\n';
             out.flush();
             if (!out) throw std::runtime_error("could not write matcher CSV " + a.match_csv);
         }
