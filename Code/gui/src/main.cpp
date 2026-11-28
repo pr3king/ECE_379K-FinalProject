@@ -29,6 +29,7 @@
 #include <vector>
 
 namespace fs = std::filesystem;
+using enkf::gui::Backend;
 using enkf::gui::Demo;
 using enkf::gui::DemoSettings;
 
@@ -218,15 +219,17 @@ void draw_panel(Demo& demo, DemoSettings& ui, ViewOptions& vo, Playback& pb, Vie
     if (ImGui::CollapsingHeader("Filter", ImGuiTreeNodeFlags_DefaultOpen)) {
         int filter = ui.trk.filter == enkf::FilterKind::EnKF ? 0 : 1;
         const char* filters[] = {"EnKF", "exact KF (CV only)"};
-        if (ImGui::Combo("filter", &filter, filters, 2))
+        if (ImGui::Combo("filter", &filter, filters, 2)) {
             ui.trk.filter = filter == 0 ? enkf::FilterKind::EnKF : enkf::FilterKind::KF;
+            if (ui.trk.filter == enkf::FilterKind::KF) ui.backend = Backend::CPU;
+        }
         const bool kf = ui.trk.filter == enkf::FilterKind::KF;
         ImGui::BeginDisabled(kf);
         int model = ui.trk.model == enkf::MotionModel::CT ? 0 : 1;
         const char* models[] = {"coordinated turn (CT)", "constant velocity (CV)"};
         if (ImGui::Combo("motion model", &model, models, 2))
             ui.trk.model = model == 0 ? enkf::MotionModel::CT : enkf::MotionModel::CV;
-        ImGui::SliderInt("ensemble size", &ps.ensemble_edit, 4, 512);
+        ImGui::SliderInt("ensemble size", &ps.ensemble_edit, 4, ui.backend == Backend::HybridWarp ? 128 : 512);
         if (ImGui::IsItemDeactivatedAfterEdit()) ui.trk.ensemble_size = ps.ensemble_edit;
         ImGui::EndDisabled();
 
@@ -263,9 +266,27 @@ void draw_panel(Demo& demo, DemoSettings& ui, ViewOptions& vo, Playback& pb, Vie
 
     // ---- Performance ----
     if (ImGui::CollapsingHeader("Performance", ImGuiTreeNodeFlags_DefaultOpen)) {
-        int backend = 0;
-        const char* backends[] = {"CPU (OpenMP)", "GPU (not built yet)"};
-        ImGui::Combo("backend", &backend, backends, 1);  // only CPU selectable for now
+        if (ImGui::BeginCombo("backend", enkf::gui::to_string(ui.backend))) {
+            if (ImGui::Selectable(enkf::gui::to_string(Backend::CPU), ui.backend == Backend::CPU) &&
+                ui.backend != Backend::CPU) {
+                ui.backend = Backend::CPU;
+                pb.playing = false;
+            }
+            const bool cuda_available = Demo::cuda_available();
+            const bool warp_settings = ui.trk.filter == enkf::FilterKind::EnKF && ui.trk.ensemble_size <= 128;
+            ImGui::BeginDisabled(!cuda_available || !warp_settings);
+            if (ImGui::Selectable(enkf::gui::to_string(Backend::HybridWarp), ui.backend == Backend::HybridWarp) &&
+                ui.backend != Backend::HybridWarp) {
+                ui.backend = Backend::HybridWarp;
+                pb.playing = false;
+            }
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+                if (!cuda_available) ImGui::SetTooltip("Requires a CUDA build and a usable NVIDIA GPU.");
+                else if (!warp_settings) ImGui::SetTooltip("Select EnKF with at most 128 members.");
+            }
+            ImGui::EndDisabled();
+            ImGui::EndCombo();
+        }
         ImGui::SliderInt("CPU threads", &ui.trk.threads, 1, Demo::max_threads());
         ImGui::SliderInt("load multiplier (N x N)", &ps.tile_edit, 1, 10);
         if (ImGui::IsItemDeactivatedAfterEdit()) ui.tile = ps.tile_edit;
@@ -668,10 +689,26 @@ int main(int argc, char** argv) {
 
         // Send changed settings to the demo (live update or rebuild).
         if (demo.is_open()) {
-            const enkf::gui::ApplyResult res = demo.apply(ui);
-            if (res == enkf::gui::ApplyResult::Rebuilt) {
-                ps.message = "Rebuilt the tracker and replayed to the current frame.";
-                uploaded_frame = -2;
+            const bool switched = ui.backend != demo.settings().backend;
+            try {
+                const enkf::gui::ApplyResult res = demo.apply(ui);
+                if (res == enkf::gui::ApplyResult::Rebuilt) {
+                    if (switched) {
+                        selected = 0;
+                        pb.playing = false;
+                        ps.message = std::string(enkf::gui::to_string(demo.settings().backend)) +
+                                     " replayed to the current frame. Press Play to resume.";
+                    } else {
+                        ps.message = "Rebuilt the tracker and replayed to the current frame.";
+                    }
+                    uploaded_frame = -2;
+                }
+            } catch (const std::exception& e) {
+                ui = demo.settings();
+                ps.ensemble_edit = ui.trk.ensemble_size;
+                ps.tile_edit = ui.tile;
+                pb.playing = false;
+                ps.message = std::string("Couldn't apply settings: ") + e.what();
             }
         }
 

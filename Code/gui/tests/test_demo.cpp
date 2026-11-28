@@ -146,6 +146,44 @@ int main() {
         check(pa == pb, "and the same trails");
     }
 
+    std::printf("Backend selection\n");
+    {
+        using enkf::gui::ApplyResult;
+        using enkf::gui::Backend;
+        enkf::gui::Demo d;
+        d.open_sequence(make_sequence(28, 30), {}, s);
+        d.seek(11);
+        const auto before = snapshot(d);
+        check(d.settings().backend == Backend::CPU && d.tracker().name().find("cpu-") == 0,
+              "the demo starts with the CPU tracker");
+
+        auto gpu = d.settings();
+        gpu.backend = Backend::HybridWarp;
+        auto invalid = gpu;
+        invalid.trk.ensemble_size = 129;
+        bool rejected = false;
+        try {
+            d.apply(invalid);
+        } catch (const std::exception&) {
+            rejected = true;
+        }
+        check(rejected && d.settings().backend == Backend::CPU && d.frame() == 11 && snapshot(d) == before,
+              "a rejected backend switch preserves the CPU tracker and displayed frame");
+
+        if (enkf::gui::Demo::cuda_available()) {
+            check(d.apply(gpu) == ApplyResult::Rebuilt && d.frame() == 11 &&
+                  d.tracker().name().find("hybrid-") == 0 && d.stats().grade.frames == 12,
+                  "the hybrid tracker replays to the displayed frame");
+            d.step();
+            check(d.frame() == 12 && d.stats().confirmed > 20, "hybrid playback continues after the switch");
+            d.seek(11);
+            check(d.apply(s) == ApplyResult::Rebuilt && d.frame() == 11 && snapshot(d) == before,
+                  "switching back restores the deterministic CPU replay");
+        } else {
+            std::printf("  [SKIP] CUDA backend replay requires a usable CUDA device\n");
+        }
+    }
+
     std::printf("Settings\n");
     {
         enkf::gui::Demo d;

@@ -14,7 +14,7 @@
 // Settings changes come in two kinds (see apply()):
 //   live     detector sigma/dropout, the filter's assumed R and Q, gate,
 //            thread count: take effect on the next frame, tracks are kept
-//   rebuild  filter type, motion model, ensemble size, load multiplier:
+//   rebuild  backend, filter type, motion model, ensemble size, load multiplier:
 //            need a new tracker; the demo restarts and fast-forwards back to
 //            the current frame, so the picture stays where it was
 
@@ -30,6 +30,7 @@
 #include <fstream>
 #include <iterator>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -125,11 +126,12 @@ inline RGB8 uid_color(uint32_t uid) {
 // ---------------------------------------------------------------------------
 // Settings
 // ---------------------------------------------------------------------------
-enum class Backend { CPU };  // Hybrid and GPU get added here when they exist
+enum class Backend { CPU, HybridWarp };
 
 inline const char* to_string(Backend b) {
     switch (b) {
-        case Backend::CPU: return "CPU";
+        case Backend::CPU: return "CPU (OpenMP)";
+        case Backend::HybridWarp: return "CUDA warp filter (hybrid)";
     }
     return "?";
 }
@@ -237,6 +239,10 @@ public:
         const DemoSettings s = normalized(requested);
         if (settings_equal(s, s_)) return ApplyResult::None;
         const bool rebuild = !tracker_ || settings_need_rebuild(s_, s);
+        if (tracker_ && rebuild && (s.backend != s_.backend || s.backend == Backend::HybridWarp)) {
+            rebuild_with_replay(s);
+            return ApplyResult::Rebuilt;
+        }
         const bool retile_needed = s.tile != s_.tile;
         s_ = s;
         if (!rebuild) {
@@ -370,6 +376,25 @@ public:
 #endif
     }
 
+    static bool cuda_available() {
+#if defined(ENKF_ENABLE_CUDA)
+        static const bool available = [] {
+            try {
+                TrackerConfig cfg;
+                cfg.cuda_kernel = CudaKernel::Warp;
+                // Construction allocates the first device slots through the tracker.
+                make_hybrid_tracker(cfg);
+                return true;
+            } catch (const std::exception&) {
+                return false;
+            }
+        }();
+        return available;
+#else
+        return false;
+#endif
+    }
+
     // Sequence directories (containing detections.bin) under data_dir, sorted.
     static std::vector<std::string> list_sequences(const std::string& data_dir) {
         std::vector<std::string> out;
@@ -405,10 +430,38 @@ private:
     }
 
     std::unique_ptr<Tracker> make_tracker() const {
-        switch (s_.backend) {
-            case Backend::CPU: return make_cpu_tracker(s_.trk);
-        }
-        return make_cpu_tracker(s_.trk);
+        if (s_.backend == Backend::CPU) return make_cpu_tracker(s_.trk);
+#if defined(ENKF_ENABLE_CUDA)
+        TrackerConfig cfg = s_.trk;
+        cfg.cuda_kernel = CudaKernel::Warp;
+        return make_hybrid_tracker(cfg);
+#else
+        throw std::runtime_error("The demo was built without CUDA");
+#endif
+    }
+
+    void rebuild_with_replay(const DemoSettings& settings) {
+        // Keep the displayed tracker intact until the new backend has replayed
+        // successfully. Video and dataset metadata stay with this demo.
+        Demo replay;
+        replay.base_ = base_;
+        replay.s_ = settings;
+        replay.retile();
+        replay.trail_len_ = trail_len_;
+        replay.persist_trails_ = persist_trails_;
+        if (frame_ < 0 || replay.seq_.num_frames == 0) replay.restart();
+        else replay.seek(static_cast<uint32_t>(frame_));
+
+        if (s_.tile != settings.tile) seq_ = std::move(replay.seq_);
+        s_ = settings;
+        tracker_ = std::move(replay.tracker_);
+        meas_ = std::move(replay.meas_);
+        truth_ = std::move(replay.truth_);
+        grader_ = std::move(replay.grader_);
+        trails_ = std::move(replay.trails_);
+        times_ = std::move(replay.times_);
+        stats_ = std::move(replay.stats_);
+        frame_ = replay.frame_;
     }
 
     void retile() {

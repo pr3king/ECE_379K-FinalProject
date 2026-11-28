@@ -2,9 +2,8 @@
 
 `enkf_gui` plays a sequence and runs the tracker live, frame by frame,
 drawing each cell's trail as the filter produces it, over the real
-microscope video for CTC data. It uses the same loader, detector and
-`Tracker` as `run_tracker`, so the demo shows exactly the code you
-benchmark.
+microscope video for CTC data. It uses the same tracker backends as
+`run_tracker`. Use the headless benchmark for report timings.
 
 ```
 gui/
@@ -18,20 +17,40 @@ gui/
 
 ## Build and run
 
-```bash
-# From the repo root. The first configure downloads Dear ImGui and GLFW (internet needed once).
-cmake -S . -B build
-cmake --build build --config Release
+From `Code/`, build and test the CPU-only demo in a separate directory.
+The first configure downloads Dear ImGui and GLFW.
 
-build/bin/enkf_gui                  # opens data/hela01 if present, else the first sequence
-build/bin/enkf_gui data/syn_small   # a specific sequence
+```bash
+cmake --preset cpu-native -B build-demo-cpu -DENKF_BUILD_GUI=ON
+cmake --build build-demo-cpu --config Release --target test_demo enkf_gui -j
+./build-demo-cpu/bin/test_demo
+./build-demo-cpu/bin/enkf_gui data/syn_small
 ```
 
-On Windows with Visual Studio, the executable lands in `build/bin/Release/`.
+On Windows with Visual Studio, the executable lands in `build-demo-cpu/bin/Release/`.
 The GUI builds by default on Windows and macOS. On Linux, add
 `-DENKF_BUILD_GUI=ON` and install the X11/OpenGL development packages first
 (Ubuntu: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev
 libxcursor-dev libxi-dev libgl-dev`). Lonestar6 doesn't need the GUI.
+
+On a machine with a supported NVIDIA GPU, CUDA toolkit, and CMake 3.24 or
+later, you can build a second demo with the CUDA warp filter available.
+
+```bash
+cmake --preset cpu-native -B build-demo-cuda -DENKF_BUILD_GUI=ON \
+    -DENKF_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=native
+cmake --build build-demo-cuda --config Release --target test_demo enkf_gui -j
+./build-demo-cuda/bin/test_demo
+./build-demo-cuda/bin/enkf_gui data/syn_small
+```
+
+The demo starts on CPU. In **Performance → backend**, choose **CUDA warp
+filter (hybrid)** while using EnKF with up to 128 members. CUDA runs the
+filter and the CPU matches and manages tracks. A backend change pauses
+playback and replays from frame 0 to the displayed frame using the current
+settings, so it may take a moment on a large scene. Press **Play** to resume.
+The menu disables the CUDA choice when CUDA is unavailable or the current
+filter settings are incompatible. The exact KF uses the CPU.
 
 **Video for CTC data:** the GUI draws the microscope frames from
 `frames.bin` inside the sequence folder. `make_datasets.py` creates it
@@ -59,6 +78,7 @@ The window is the cell view on the left and controls on the right.
 | recovery gate, max misses | second chance for tracks that lost their cell (0 = off), and how long tracks coast without a measurement | next frame, tracks kept |
 | Use real-cell settings | CV model with Q fitted to the open sequence's annotated tracks; applied automatically when a CTC sequence opens | rebuilds if the model changes |
 | CPU threads | OpenMP thread count; watch the timing change live | next frame, tracks kept |
+| backend | CPU tracker or CUDA warp filter with CPU matching | pauses and replays to the current frame |
 | filter, motion model, ensemble size | which filter runs | rebuilds the tracker and replays to the current frame |
 | load multiplier N | runs N×N copies of the sequence; the view shows one copy | rebuilds and replays |
 | Display | video, trails (length, fade, or "keep trails" so they never disappear), measurements, truth, tentative tracks | immediately |
@@ -101,8 +121,9 @@ switches, coverage).
 4. **Raise the load multiplier** and slide CPU threads from 1 to max. The
    timing plot shows the multithreaded speedup, and where it flattens out
    (matching is partly serial).
-5. **Later: switch the backend** to the GPU at a high load multiplier and
-   compare.
+5. **On a CUDA-capable demo machine, switch the backend** at the same scene,
+   load multiplier and ensemble size. Resume playback and use the stage
+   timings to point out which work moved to CUDA.
 
 ## Real cells vs. synthetic settings
 
@@ -169,7 +190,7 @@ Only the inputs are precomputed:
 | Precomputed once (files in `data/`) | Computed live every frame (in the GUI process) |
 |---|---|
 | true cell positions (`detections.bin`) | noisy, shuffled points from the detector (`CpuDetector`) |
-| microscope video (`frames.bin`) | the tracker: predict, match, update every track's EnKF (`CpuTracker`, on the CPU threads you choose) |
+| microscope video (`frames.bin`) | the tracker: predict, match, and update on the selected CPU or hybrid backend |
 | | the accuracy numbers (`Grader`) and trails |
 
 Each time a frame advances, `Demo::step()` runs the detector on that frame's
@@ -190,10 +211,9 @@ multiplier, trails, picking, frames.bin loading. `main.cpp` only reads that
 state and draws it, so most bugs can be found and fixed without opening the
 GUI.
 
-Adding the GPU backend later: add `GPU` to the `Backend` enum in `demo.hpp`,
-create the tracker in `Demo::make_tracker()`, and enable the entry in the
-backend combo in `main.cpp`. Nothing else changes, because the GUI only
-talks to the `Tracker` interface.
+The optional CUDA build links the GUI to the existing hybrid tracker.
+Backend selection is a demo setting and uses the existing replay model
+for recursive tracker state.
 
 ## preview_tracks.py
 
