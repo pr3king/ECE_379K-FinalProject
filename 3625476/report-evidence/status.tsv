@@ -1,0 +1,7 @@
+check	status	exit_code
+trace	FAIL	2
+memcheck_fixtures	PASS	0
+memcheck_final	FAIL	255
+synccheck_fixtures	PASS	0
+synccheck_final	FAIL	255
+openmp_tsan	UNAVAILABLE_OR_UNVALIDATED	77

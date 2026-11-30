@@ -1,0 +1,14 @@
+usage: /scratch/11852/prk565/enkf/results/3625476/setup/report-build/bin/run_tracker <seq_dir|--synthetic TRACKS> [--data-seed N]
+       [--sigma S] [--dropout P] [--det-seed N] [--filter enkf|kf]
+       [--model ct|cv] [--ensemble M] [--filter-sigma S] [--accel-std A]
+       [--turn-noise W] [--init-vel-std V] [--gate G] [--recover-gate G]
+       [--max-misses N] [--fit-motion] [--seed N] [--backend cpu|hybrid|hybrid-warp] [--threads T]
+       [--oracle] [--tile K] [--frames F] [--warmup N] [--csv FILE] [--tracks-out FILE]
+       [--matcher global|components] [--match-csv FILE]
+       [--match-threads T] [--recovery-sort] [--early-radius]
+       [--meas-out FILE] [--quiet]
+Collecting data...
+Generating '/tmp/nsys-report-3bc0.qdstrm'
+[1/1] [0%                          ] final-warp.nsys-rep[1/1] [0%                          ] final-warp.nsys-rep[1/1] [9%                          ] final-warp.nsys-rep[1/1] [============54%             ] final-warp.nsys-rep[1/1] [========================98% ] final-warp.nsys-rep[1/1] [========================99% ] final-warp.nsys-rep[1/1] [========================100%] final-warp.nsys-rep[1/1] [========================100%] final-warp.nsys-rep
+Generated:
+    /scratch/11852/prk565/enkf/results/3625476/report-evidence/trace/final-warp.nsys-rep

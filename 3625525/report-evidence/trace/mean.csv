@@ -1,0 +1,2 @@
+frame,wall_ms,host_other_ms,host_wait_only_ms,gpu_h2d_ms,gpu_d2h_ms,gpu_d2d_ms,gpu_other_copy_ms,gpu_kernel_ms,gpu_overlap_ms,gpu_active_ms,gpu_kernel_active_ms,gpu_active_with_blocking_api_ms,gpu_active_without_blocking_api_ms,gpu_copy_kernel_overlap_ms,gpu_kernel_pct
+30,18.43906846666667,17.026919433333333,0.3835489,0.15334216666666667,0.1840943,0.0,0.0,0.6911636666666666,0.0,1.0286001333333334,0.6911636666666666,1.0115380333333333,0.0170621,0.0,3.7931131718209334

@@ -327,3 +327,58 @@ The same controls are available locally in the headless binary:
 ./build-cpu/bin/run_tracker --synthetic 10000 --backend cpu --threads 8 --matcher components
 ./build-cpu/bin/run_tracker --synthetic 10000 --backend cpu --threads 8 --matcher components --recovery-sort
 ```
+
+## Final report evidence
+
+Transfer a fresh source archive using the [matcher experiment commands](#matcher-experiment).
+Generate the archive with `Code/` alone. Historical CSVs are optional.
+Submit from its `Code/` directory on Lonestar6.
+
+```bash
+sbatch bench/lonestar6/report_evidence.slurm
+```
+
+The focused job uses `TRA25006` on `gpu-a100-dev` and builds with the same
+module setup. It traces the job 3618970 final configuration at 100,000
+synthetic tracks, one host worker outside matching and 64 matcher workers.
+It marks only the 30 tracker frames after the six excluded frames. The detector
+and grader sit outside those ranges. A separate build enables NVTX for this
+job. The original benchmark presets default to instrumentation off.
+
+The job also runs Compute Sanitizer `memcheck` and `synccheck` on both the
+hybrid fixtures and a 10,000-track run with the final tuning flags. A passing
+log requires a zero-error summary. Pull these results from
+`$SCRATCH/enkf/results/<jobid>/`:
+
+- `report-evidence/status.tsv` and `configuration.txt` record which checks ran
+  and the exact workload.
+- `report-evidence/trace/mean.csv` and `frames.csv` contain the warmed-phase
+  measurements. The exclusive columns add up to frame time. GPU kernel and
+  H2D/D2H/D2D spans are disjoint in that breakdown, with simultaneous GPU work
+  in `gpu_overlap_ms`. `host_wait_only_ms` counts synchronous CUDA API time
+  outside GPU activity. `host_other_ms` is the remaining wall time, including
+  host work, launch overhead and any waits outside the identified APIs.
+- `report-evidence/trace/final-warp.nsys-rep` and `final-warp.sqlite` support
+  inspection and reanalysis. The `gpu_active_with_blocking_api_ms` and
+  `gpu_active_without_blocking_api_ms` fields describe the timeline. The
+  latter can contain host launch overhead and does not directly measure
+  useful concurrent CPU work. `gpu_kernel_pct` in the mean CSV is the mean of
+  the per-frame kernel shares. Keep original unprofiled medians for speedups.
+- `report-evidence/sanitizers/` contains the sanitizer logs.
+  `setup/environment.txt` records compilers, modules and placement.
+
+The batch job attempts the CPU race check when a compatible Clang, LLVM
+`libomp` and Archer are available. If needed, submit with
+`ENKF_TSAN_MODULE` or `ENKF_ARCHER_LIB` set for the installed toolchain.
+This also runs on a CPU-only system with that toolchain:
+
+```bash
+bash bench/check_openmp_tsan.sh /tmp/enkf-openmp-tsan
+```
+
+It requires a known-safe control to complete and a deliberately racy
+control to trigger TSan before it tests the tracker. An unavailable or
+unvalidated setup is reported separately from a passed tracker check.
+[LLVM Archer](https://github.com/llvm/llvm-project/tree/main/openmp/tools/archer)
+· [Nsight Systems export and analysis](https://docs.nvidia.com/nsight-systems/AnalysisGuide/index.html)
+· [Compute Sanitizer](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html)

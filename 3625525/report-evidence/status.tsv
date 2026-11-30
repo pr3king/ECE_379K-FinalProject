@@ -1,0 +1,9 @@
+check	status	exit_code
+trace	PASS	0
+trace_export	PASS	0
+warm_frames	PASS	0
+memcheck_fixtures	PASS	0
+memcheck_final	PASS	0
+synccheck_fixtures	PASS	0
+synccheck_final	PASS	0
+openmp_tsan	UNAVAILABLE_OR_UNVALIDATED	77

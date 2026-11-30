@@ -1,0 +1,2 @@
+/opt/apps/gcc/11.2.0/bin/ar qc libenkf_cuda.a CMakeFiles/enkf_cuda.dir/src/cuda_filter.cu.o CMakeFiles/enkf_cuda.dir/src/hybrid_tracker.cpp.o
+/opt/apps/gcc/11.2.0/bin/ranlib libenkf_cuda.a

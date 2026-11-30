@@ -19,6 +19,7 @@ fi
 
 cuda=${ENKF_CUDA:-ON}
 matcher_sweep=${ENKF_MATCHER_SWEEP:-0}
+report_evidence=${ENKF_REPORT_EVIDENCE:-0}
 export ENKF_PROFILE="${ENKF_PROFILE:-1}"
 output="${ENKF_RUN_DIR:-${SCRATCH:?Set SCRATCH or ENKF_RUN_DIR}/enkf/results/${SLURM_JOB_ID}}"
 mkdir -p "$output"
@@ -94,6 +95,16 @@ if ! load_toolchain > "$setup/modules.log" 2>&1; then
     exit 1
 fi
 cat "$setup/modules.log"
+
+if [[ $report_evidence == 1 ]]; then
+    if [[ $cuda != ON ]]; then
+        echo "Report evidence requires the A100 build." >&2
+        exit 1
+    fi
+    if ! command -v python3 >/dev/null; then
+        module load python3 >> "$setup/modules.log" 2>&1
+    fi
+fi
 
 if [[ $matcher_sweep != 0 ]]; then
     if ! command -v python3 >/dev/null; then
@@ -237,6 +248,15 @@ tracker_frames=$(( tracker_warmup + frames ))
 } | tee "$setup/environment.txt"
 
 build="$setup/build"
+if [[ $report_evidence == 1 ]]; then
+    build="$setup/report-build"
+    cmake --preset "$preset" -B "$build" -DCMAKE_CXX_COMPILER="$cxx" \
+        -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DENKF_REPORT_TRACE=ON "${cuda_flags[@]}"
+    cmake --build "$build" --target run_tracker test_hybrid_tracker -j "${ENKF_BUILD_JOBS:-8}"
+    ( source bench/lonestar6/report_evidence.sh "$output" "$build" "$available" )
+    exit $?
+fi
+
 cmake --preset "$preset" -B "$build" -DCMAKE_CXX_COMPILER="$cxx" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON "${cuda_flags[@]}"
 targets=(bench_filter run_tracker test_tracker)

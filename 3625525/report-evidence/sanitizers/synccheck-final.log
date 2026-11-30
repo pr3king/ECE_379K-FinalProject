@@ -1,0 +1,3 @@
+========= COMPUTE-SANITIZER
+synthetic-10000-seed1 hybrid-enkf-ct-M64-warp threads=1 rmse=2.212 raw=2.827 switches=120 coverage=0.665 new_tracks=51 new_cells=0 ms/frame=2.242
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,6 @@
+synthetic-100000-seed1 hybrid-enkf-ct-M64-warp threads=1 rmse=1.884 raw=2.826 switches=139661 coverage=0.944 new_tracks=1653 new_cells=0 ms/frame=18.424
+Collecting data...
+Generating '/tmp/nsys-report-3586.qdstrm'
+[1/1] [0%                          ] final-warp.nsys-rep[1/1] [0%                          ] final-warp.nsys-rep[1/1] [5%                          ] final-warp.nsys-rep[1/1] [=====29%                    ] final-warp.nsys-rep[1/1] [===========53%              ] final-warp.nsys-rep[1/1] [============54%             ] final-warp.nsys-rep[1/1] [============55%             ] final-warp.nsys-rep[1/1] [===================82%      ] final-warp.nsys-rep[1/1] [====================83%     ] final-warp.nsys-rep[1/1] [========================100%] final-warp.nsys-rep[1/1] [========================100%] final-warp.nsys-rep
+Generated:
+    /scratch/11852/prk565/enkf/results/3625525/report-evidence/trace/final-warp.nsys-rep

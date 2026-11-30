@@ -60,7 +60,26 @@
 #include <iomanip>
 #include <string>
 
+#if defined(ENKF_REPORT_TRACE)
+#include <nvtx3/nvToolsExt.h>
+#endif
+
 namespace {
+
+#if defined(ENKF_REPORT_TRACE)
+class TraceFrame {
+public:
+    explicit TraceFrame(bool enabled) : enabled_(enabled) {
+        if (enabled_) nvtxRangePushA("ENKF timed tracker frame");
+    }
+    ~TraceFrame() { if (enabled_) nvtxRangePop(); }
+    TraceFrame(const TraceFrame&) = delete;
+    TraceFrame& operator=(const TraceFrame&) = delete;
+
+private:
+    const bool enabled_;
+};
+#endif
 
 struct Args {
     std::string seq_dir;
@@ -267,9 +286,15 @@ int main(int argc, char** argv) {
             if (a.oracle) {
                 labels.resize(meas.size());
                 for (size_t j = 0; j < meas.size(); ++j) labels[j] = enkf::truth_of(seq, truth, j).true_id;
-                tracker->step_oracle(meas, labels);
-            } else {
-                tracker->step(meas);
+            }
+            {
+#if defined(ENKF_REPORT_TRACE)
+                const TraceFrame trace(t >= a.warmup);
+#endif
+                if (a.oracle)
+                    tracker->step_oracle(meas, labels);
+                else
+                    tracker->step(meas);
             }
             grader.score(seq, meas, truth, *tracker);
 

@@ -1,0 +1,2 @@
+trace_tracks=100000 warmup=6 traced_frames=30 matcher_threads=64 sanitizer_tracks=10000
+tracker_flags: --backend hybrid-warp --model ct --ensemble 64 --seed 0 --data-seed 1 --det-seed 0 --threads 1 --matcher components --match-threads 64 --recovery-sort --early-radius --quiet
