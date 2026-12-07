@@ -5,8 +5,8 @@
 **Team name:** Cell Tracking Acceleration  
 **Course:** ECE 379K, Fall 2026  
 **Repository:** [ECE_379K-FinalProject](https://github.com/pr3king/ECE_379K-FinalProject)  
-**Submitted tag or commit:** **[Confirm before submission.]** Draft checkout `477cceb`.  
-**Date:** November 30, 2026
+**Submitted revision:** [final-submission](https://github.com/pr3king/ECE_379K-FinalProject/tree/final-submission), commit `a37f730dc1a514ac2188ddfc3464355eccbcf2b2`\
+**Date:** December 7, 2026
 
 ## 1. Summary
 
@@ -158,7 +158,7 @@ The forecast launch in the same job improved by **7.8% (344.13 → 317.41 µs)**
 | A team member falls ill or experiences severe course scheduling conflicts near milestones. | Partly | Scheduling conflicts made it harder to find shared work sessions. We used Thanksgiving break to finish the implementation and had limited time for further tuning. |
 | *(Unanticipated)* CPU association dominates after GPU acceleration. | Yes | The 10.09× filter-only and 1.07× full-tracker results in job 3610233 prompted the component matcher and worker-count experiments. |
 
-**Scope.** During design, we made the EnKF, parallel CPU and CUDA implementations, and tracker integration shared learning goals. We used Codex to build the GUI for the demo and focused our development time on those goals. We benchmarked prepared detections and synthetic trajectories. After the first TACC profiles, we added component matching and separate matcher-worker sweeps. [Demo source](../../gui/src/main.cpp) · [Performance log](../planning/performance-log.md)
+**Scope.** During design, we made the EnKF, parallel CPU and CUDA implementations, and tracker integration shared learning goals. We used Codex to build the GUI for the demo and focused our development time on those goals. We used prepared microscopy detections for the demo and generated synthetic trajectories for the benchmarks. After the first TACC profiles, we added component matching and separate matcher-worker sweeps. [Demo source](../../gui/src/main.cpp) · [Performance log](../planning/performance-log.md)
 
 ## 6. Team and process
 
@@ -168,15 +168,15 @@ Our proposal assigned separate leads for the filter, data and association, and G
 
 | Team member | Contribution | Evidence |
 |---|---|---|
-| Mircea Tatulescu (mnt884) | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on the CPU and CUDA implementations, verification, and tuning. | Shared [filter source](../../engine/include/enkf/engine/filters.hpp), [CUDA kernels](../../engine/src/cuda_filter.cu), and [correctness fixtures](../../engine/tests/test_hybrid_tracker.cpp). |
-| Preston King (prk565) | Proposed comparing CPU and GPU filter backends, took part in the shared research, implementation, verification, and tuning, and committed the team's changes. | [Backend integration](../../engine/src/hybrid_tracker.cpp), CUDA integration `b4ebb9a`, matcher changes `8504895` and `0b1fd39`. |
-| Grant Reeder (ghr388) | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on implementation, verification, and performance experiments. | Shared [tracker pipeline](../../engine/include/enkf/engine/tracker.hpp), [CPU tests](../../engine/tests/test_tracker.cpp), and [matcher measurements](../../../3618970/tuning/summary.csv). |
+| Mircea | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on the CPU and CUDA implementations, verification, and tuning. | Shared [filter source](../../engine/include/enkf/engine/filters.hpp), [CUDA kernels](../../engine/src/cuda_filter.cu), and [correctness fixtures](../../engine/tests/test_hybrid_tracker.cpp). |
+| Preston | Proposed comparing CPU and GPU filter backends, took part in the shared research, implementation, verification, and tuning, and committed the team's changes. | [Backend integration](../../engine/src/hybrid_tracker.cpp), CUDA integration `b4ebb9a`, matcher changes `8504895` and `0b1fd39`. |
+| Grant | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on implementation, verification, and performance experiments. | Shared [tracker pipeline](../../engine/include/enkf/engine/tracker.hpp), [CPU tests](../../engine/tests/test_tracker.cpp), and [matcher measurements](../../../3618970/tuning/summary.csv). |
 
 ### 6.2 How we worked
 
-We used ChatGPT to sketch how detections, filter state, and matches would flow through the pipeline. Mircea Tatulescu, Preston King, and Grant Reeder reviewed the proposed design and agreed on the CPU and CUDA filter backends. Each of us researched the EnKF independently. We then used VS Code Live Share to work through the implementation together, using AI coding tools to draft code that we reviewed, revised, and tested as a team.
+We used ChatGPT to sketch how detections, filter state, and matches would flow through the pipeline. Mircea, Preston, and Grant reviewed the proposed design and agreed on the CPU and CUDA filter backends. Each of us researched the EnKF independently. We then used VS Code Live Share to work through the implementation together, using AI coding tools to draft code that we reviewed, revised, and tested as a team.
 
-We verified the CPU baseline first, then implemented and tested the CUDA kernels. We applied what we learned in Labs 2 and 3 to profile the kernels and iterate on the mapping of CUDA threads to tracks. The Lonestar6 runs showed how much of the filter speedup carried through to the full tracker. Once CPU matching emerged as the bottleneck, we tested component grouping and separate matcher worker counts. [CPU fixtures](../../engine/tests/test_tracker.cpp) · [CUDA fixtures](../../engine/tests/test_hybrid_tracker.cpp) · [Design and performance log](../planning/performance-log.md)
+We verified the CPU baseline first, then implemented and tested the CUDA kernels. We applied what we learned in Lab 2/3 to profile the kernels and iterate on the mapping of CUDA threads to tracks. The Lonestar6 runs showed how much of the filter speedup carried through to the full tracker. Once CPU matching emerged as the bottleneck, we tested component grouping and separate matcher worker counts. [CPU fixtures](../../engine/tests/test_tracker.cpp) · [CUDA fixtures](../../engine/tests/test_hybrid_tracker.cpp) · [Design and performance log](../planning/performance-log.md)
 
 We used CPU validation, CUDA integration, and profiling as successive checkpoints. We reviewed revisions and Lonestar6 results together in VS Code Live Share, then Preston committed the team's changes directly to `main`. The history through `72c898d` contains 12 commits under his account and zero merge commits. The repository has no tracked GitHub Actions workflow. We ran correctness checks locally and in Lonestar6 batch jobs (§3).
 
@@ -190,20 +190,23 @@ We would also define a temporal accuracy metric and dataset at proposal time, re
 
 ## 7. Reproducing our results
 
-- **Repository and tag/commit.** Clone the repository listed above. **[Insert the submitted tag and full commit and record which teammate rebuilt it from a fresh clone.]** The archived TACC runs used source archives and record `commit: unknown`. Section 4 names their job IDs. The following commands reproduce the configurations on the submitted revision.
+- **Fresh-clone verification.** Preston cloned `final-submission` on Lonestar6 and submitted `matcher_tuning.slurm`. Job 3650711 on `c301-004` recorded commit `a37f730`, completed with exit code `0:0`, and passed the CPU and CUDA hybrid tracker checks. A separate fresh local checkout of the same tag reproduced Figures 1–3, the §4.2 baselines, and the trace CSVs from the archived data. The original measurement jobs used source archives and record `commit: unknown`. Section 4 and Appendix A identify those jobs.
 - **Build.** On Lonestar6 the jobs load `gcc/11.2.0`, `cuda/12.8`, CMake and Python, then build the `tacc-a100` preset. On a CPU machine, use `cd Code && cmake --preset cpu-native && cmake --build --preset cpu-native`. Run `OMP_NUM_THREADS=4 ./build-cpu/bin/test_tracker` and `OMP_NUM_THREADS=4 ./build-cpu/bin/test_demo`.
 - **Jobs.** Submit from `Code/`. Each uses allocation `TRA25006` and queue `gpu-a100-dev`. Results go in `$SCRATCH/enkf/results/<jobid>/`.
-- **Inputs.** The executables synthesize the benchmark scenes with the seeds in §4.1. For the separate HeLa demo, use the Fluo-N2DL-HeLa training data, sequence 01, and follow the project’s data preparation instructions [4]. [Benchmark instructions](../../bench/README.md) · [Demo dataset instructions](../../gui/README.md)
+- **Synthetic inputs.** The Lonestar6 jobs generate their benchmark inputs in memory using the seeds in §4.1. For a synthetic GUI demo, install the Python dependencies and run `python scripts/make_datasets.py --only syn_small` from `Code/`. [Benchmark instructions](../../bench/README.md) · [Demo setup](../../README.md#prepare-a-demo-sequence)
+- **Microscopy inputs.** We excluded the official Fluo-N2DL-HeLa microscopy frames and annotations from the repository to comply with the Cell Tracking Challenge's redistribution restrictions [4]. Download the training archive from the Challenge and extract it under `Code/data/raw/`. From `Code/`, run `python scripts/make_datasets.py --only hela01` to prepare sequence 01 for the GUI. [HeLa demo setup](../../README.md#hela-video-demo)
 
 ~~~bash
-cd Code
+GIT_LFS_SKIP_SMUDGE=1 git clone --branch final-submission \
+    https://github.com/pr3king/ECE_379K-FinalProject.git
+cd ECE_379K-FinalProject/Code
 sbatch bench/lonestar6/benchmark.slurm       # 3610233 workloads and profiles
 sbatch bench/lonestar6/matcher.slurm         # 3617744 global/components sweep
 sbatch bench/lonestar6/matcher_tuning.slurm  # 3618970 matcher tuning sweep
 sbatch bench/lonestar6/report_evidence.slurm # 3625525 trace and sanitizer checks
 ~~~
 
-From the repository root, run the following with Python 3 and Ghostscript. Keep jobs 3610233, 3617744, 3618970 and 3625525 alongside `Code/`. Figure 3B reads `3625525/report-evidence/trace/mean.csv`. Appendix A shows how to regenerate that file from the archived SQLite trace. The figure script builds Figures 1–3. Section 4.1 uses the archived environments and compile commands. The `awk` command extracts the backend, variant, worker counts and timing fields for the Section 4.2 table.
+Run the following locally from the repository root with Python 3 and Ghostscript. The tagged checkout includes the archived jobs alongside `Code/`. Figure 3B reads `3625525/report-evidence/trace/mean.csv`. Appendix A shows how to regenerate that file from the archived SQLite trace. The figure script builds Figures 1–3. Section 4.1 uses the archived environments and compile commands. The `awk` command extracts the backend, variant, worker counts and timing fields for the Section 4.2 table.
 
 ~~~bash
 python3 Code/bench/summarize.py 3618970
@@ -218,7 +221,7 @@ python3 Code/docs/report/build_final_report_figures.py
 1. Geir Evensen (2003). *The Ensemble Kalman Filter: Theoretical Formulation and Practical Implementation*. Ocean Dynamics 53, 343–367. [Paper](https://doi.org/10.1007/s10236-003-0036-9)
 2. Gene M. Amdahl (1967). *Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities*. AFIPS Spring Joint Computer Conference. [Paper](https://doi.org/10.1145/1465482.1465560)
 3. John K. Salmon et al. (2011). *Parallel Random Numbers: As Easy as 1, 2, 3*. SC11. Algorithm source for Philox. [Paper](https://doi.org/10.1145/2063384.2063405) · [Implementation in this project](../../enkf_data/cpp/include/enkf/detector.hpp#L106)
-4. Cell Tracking Challenge. *2D+Time Datasets*, Fluo-N2DL-HeLa training data. [Dataset](https://celltrackingchallenge.net/2d-datasets/)
+4. Cell Tracking Challenge. *2D+Time Datasets*, Fluo-N2DL-HeLa training data. [Dataset](https://celltrackingchallenge.net/2d-datasets/) · [Conditions of use](https://celltrackingchallenge.net/datasets/) · [Challenge paper](https://doi.org/10.1038/s41592-023-01879-y)
 5. OpenMP Architecture Review Board (2021). *OpenMP API Specification 5.2*. [Specification](https://www.openmp.org/spec-html/5.2/openmp.html)
 6. NVIDIA. *Nsight Compute Profiling Guide*, *Nsight Systems User Guide*, and *Compute Sanitizer*. [Compute](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html) · [Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html) · [Sanitizer](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html)
 7. Texas Advanced Computing Center. *Lonestar6 User Guide*. [Guide](https://docs.tacc.utexas.edu/hpc/lonestar6/)
