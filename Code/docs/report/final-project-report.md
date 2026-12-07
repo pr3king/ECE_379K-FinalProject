@@ -73,7 +73,7 @@ Prepared microscopy coordinates or synthetic trajectories
 
 **Reference and tolerance.** We check exact CPU assignments against brute-force enumeration with the same gates, priorities and greedy rule. The linear constant-velocity EnKF is compared with the exact Kalman filter using known identities. Hybrid fixtures compare CPU and CUDA with a **0.05 px** tolerance because warp reductions change the order of floating-point sums. The 10 GPU cases in job 3618970 show a largest rounded CPU difference of about **0.0001 px**. Each matcher job also checks byte-identical 1,000-track exports within each backend. [CPU tests](../../engine/tests/test_tracker.cpp) · [Hybrid tests](../../engine/tests/test_hybrid_tracker.cpp) · [GPU checks](../../../3618970/gpu/correctness.log) · [Export checks](../../../3618970/tuning/correctness.log)
 
-**Tests and CI.** Automated cases cover convergence, recovery, dropout, track lifetime, thread-count determinism, ties and disjoint components. The headless GUI suite covers playback, settings and replay. Section 7 gives the commands. The checkout has no tracked pull-request workflow. **[Confirm whether Classroom or external CI ran.]**
+**Tests and CI.** Automated cases cover convergence, recovery, dropout, track lifetime, thread-count determinism, ties and disjoint components. The headless GUI suite covers playback, settings and replay. Preston checked the CPU demo on his laptop (`fac8a57`). Lonestar6 batch jobs ran CPU and CUDA correctness fixtures. Section 7 gives the test commands. [Demo tests](../../gui/tests/test_demo.cpp) · [Lonestar6 CPU tests](../../../3618970/cpu-only/correctness.log) · [Lonestar6 CUDA tests](../../../3618970/hybrid/correctness.log)
 
 **Concurrency checks**
 
@@ -99,7 +99,7 @@ Prepared microscopy coordinates or synthetic trajectories
 | Timer scope | Tracker forecast, association, update and lifecycle, including recurring copies and waits. The timer excludes detector, grading, I/O, GUI and warmup. Resident filter timings exclude initial upload and final download. |
 | Thread placement | `OMP_PLACES=cores`, `OMP_PROC_BIND=spread`, `OMP_DYNAMIC=FALSE`. CPUs 0–127 available. The split variants in job 3618970 use 64 matcher workers. |
 
-Appendix A links the raw measurements. Direct speedups use unprofiled runs from the same job. Job 3625525 uses Nsight Systems 2024.6.2 and one 30-frame trace after six warmup frames, with NVTX ranges around each tracker step.
+All performance results in this section come from the archived Lonestar6 runs in Appendix A. We used preliminary laptop timings during development. Direct speedups use unprofiled runs from the same job. Job 3625525 uses Nsight Systems 2024.6.2 and one 30-frame trace after six warmup frames, with NVTX ranges around each tracker step. [Development timing notes](../planning/performance-log.md)
 
 ### 4.2 Baselines
 
@@ -141,7 +141,7 @@ The forecast launch in the same job improved by **7.8% (344.13 → 317.41 µs)**
 
 **Symptom and diagnosis.** On job 3617744’s A100 node at 100,000 tracks with 64 host threads, global association took **23.14 ms** of the warp hybrid’s **32.89 ms/frame**. Sorting accounted for **17.08 ms**. We grouped candidate edges into connected components, then sorted and assigned each independently with the existing comparator and endpoint rules. [Component matcher](../../engine/include/enkf/engine/matcher.hpp#L164)
 
-**Result and new bottleneck.** Full frame fell to **22.80 ms** and matching to **13.21 ms**. Sorting fell to **0.50 ms** with **6.22 ms** of new partition work. With a 70.4% baseline matching share and **1.75×** matcher speedup, Amdahl predicts **1.43×** full-frame speedup, close to **1.44×** measured. Partitioning became the larger matcher subphase. In job 3618970, splitting one host worker and 64 matcher workers reduced the large hybrid from **22.38 to 17.70 ms/frame** by cutting candidate search **10.41 → 1.67 ms**. Direct recovery sorting and early radius rejection saved another **0.20 ms/frame** together. Each comparison uses five-repeat medians within its job. [3617744, row 46](../../../3617744/matcher/summary.csv#L46) · [3618970, rows 54–58](../../../3618970/tuning/summary.csv#L54)
+**Result and new bottleneck.** Full frame fell to **22.80 ms** and matching to **13.21 ms**. Sorting fell to **0.50 ms** with **6.22 ms** of new partition work. With a 70.4% baseline matching share and **1.75×** matcher speedup, Amdahl predicts **1.43×** full-frame speedup, close to **1.44×** measured. Partitioning became the larger matcher subphase. In job 3618970 at 100,000 tracks, using one host worker outside the matcher and 64 inside it cut candidate search from **10.41 to 1.67 ms/frame**. Normal partitioning grew from **3.02 to 5.04 ms/frame**. The net frame time fell from **22.38 to 17.70 ms**, and direct recovery sorting and early radius rejection together saved another **0.20 ms/frame**. Each comparison uses five-repeat medians within its job. [3617744, row 46](../../../3617744/matcher/summary.csv#L46) · [3618970, rows 54–58](../../../3618970/tuning/summary.csv#L54)
 
 ## 5. Against the proposal
 
@@ -155,63 +155,38 @@ The forecast launch in the same job improved by **7.8% (344.13 → 317.41 µs)**
 | Dense cell clusters cause the nearest-neighbor matching logic to swap cell identities. | Yes | The grader records identity switches even when the coordinate exports agree across matcher variants. We used labelled truth to score coverage and switches separately, and retained the recovery pass. |
 | Race conditions and deadlocks stall our C++ thread pool, or undetected memory leaks and out-of-bounds array accesses corrupt the video ingestion buffers. | No errors in the checked workloads | CPU fixtures passed OpenMP-aware TSan. CUDA fixtures and the six-frame 10,000-track workload passed memcheck and synccheck (§3). |
 | Transferring massive TIFF video datasets to and from TACC for processing introduces severe I/O bottlenecks and file transfer delays. | No | The demo loads prepared coordinates locally. TACC jobs create coordinates in memory, so the timing jobs require no image transfers. |
-| A team member falls ill or experiences severe course scheduling conflicts near milestones. | **[Confirm with teammates.]** | The GUI and headless tracker were delivered. **[Confirm whether any tasks or milestones moved.]** |
+| A team member falls ill or experiences severe course scheduling conflicts near milestones. | Partly | Scheduling conflicts made it harder to find shared work sessions. We used Thanksgiving break to finish the implementation and had limited time for further tuning. |
 | *(Unanticipated)* CPU association dominates after GPU acceleration. | Yes | The 10.09× filter-only and 1.07× full-tracker results in job 3610233 prompted the component matcher and worker-count experiments. |
 
-**Scope.** We kept the GUI, CPU tracker and CUDA filtering. We bounded the benchmark around prepared detections and synthetic trajectories rather than live TIFF processing, and added component matching and separate matcher-worker sweeps after the first TACC profiles. The project retained the cell-tracking application instead of switching to the GEMM fallback.
+**Scope.** During design, we made the EnKF, parallel CPU and CUDA implementations, and tracker integration shared learning goals. We used Codex to build the GUI for the demo and focused our development time on those goals. We benchmarked prepared detections and synthetic trajectories. After the first TACC profiles, we added component matching and separate matcher-worker sweeps. [Demo source](../../gui/src/main.cpp) · [Performance log](../planning/performance-log.md)
 
 ## 6. Team and process
 
 ### 6.1 Who owned what
 
-The proposal is evidence of planned ownership. Commit author metadata identifies the recorded repository author, which does not establish individual contributions to shared work. Confirm the actual assignments and add evidence before submission. [Proposal roles](<../proposal/ECE 379K - Final Project Proposal.pdf>)
+Our proposal assigned separate leads for the filter, data and association, and GUI and benchmarking. During design, we shifted to shared ownership of the tracking pipeline so each teammate could work on the EnKF, the CPU baseline, the CUDA kernels, and their integration. [Proposal roles](<../proposal/ECE 379K - Final Project Proposal.pdf>)
 
-| Team member | Owned | Evidence |
+| Team member | Contribution | Evidence |
 |---|---|---|
-| Mircea Tatulescu (mnt884) | Proposed EnKF, multithreaded CPU baseline and GPU kernels. **[Confirm delivered ownership.]** | [Filter](../../engine/include/enkf/engine/filters.hpp), [CUDA kernels](../../engine/src/cuda_filter.cu). **[Add commits, PRs or signed-off files.]** |
-| Preston King (prk565) | Proposed data ingestion and association. Local commits record matcher, benchmarking and demo integration under the repository account. **[Confirm ownership of shared changes.]** | `8504895` component-matcher integration, `0b1fd39` tuning, `fac8a57` demo backend selector. |
-| Grant Reeder (ghr388) | Proposed GUI, timing telemetry and cluster scaling experiments. **[Confirm delivered ownership.]** | [GUI](../../gui/), [benchmark jobs](../../bench/lonestar6/). **[Add commits, PRs or run records.]** |
+| Mircea Tatulescu (mnt884) | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on the CPU and CUDA implementations, verification, and tuning. | Shared [filter source](../../engine/include/enkf/engine/filters.hpp), [CUDA kernels](../../engine/src/cuda_filter.cu), and [correctness fixtures](../../engine/tests/test_hybrid_tracker.cpp). |
+| Preston King (prk565) | Proposed comparing CPU and GPU filter backends, took part in the shared research, implementation, verification, and tuning, and committed the team's changes. | [Backend integration](../../engine/src/hybrid_tracker.cpp), CUDA integration `b4ebb9a`, matcher changes `8504895` and `0b1fd39`. |
+| Grant Reeder (ghr388) | Independently researched the EnKF, reviewed the pipeline design, and worked with the team on implementation, verification, and performance experiments. | Shared [tracker pipeline](../../engine/include/enkf/engine/tracker.hpp), [CPU tests](../../engine/tests/test_tracker.cpp), and [matcher measurements](../../../3618970/tuning/summary.csv). |
 
-### 6.2 Roles
+### 6.2 How we worked
 
-**Mircea Tatulescu (mnt884)**
+We used ChatGPT to sketch how detections, filter state, and matches would flow through the pipeline. Mircea Tatulescu, Preston King, and Grant Reeder reviewed the proposed design and agreed on the CPU and CUDA filter backends. Each of us researched the EnKF independently. We then used VS Code Live Share to work through the implementation together, using AI coding tools to draft code that we reviewed, revised, and tested as a team.
 
-| Role | What this member did | Evidence |
-|---|---|---|
-| Technical Lead / Architect | **[Confirm the design decision this member led.]** | **[Add design note or change.]** |
-| Project Manager | **[Add a milestone or coordination decision this member owned.]** | **[Add dated record.]** |
-| Concurrency Specialist / Performance Engineer | **[Confirm CPU/GPU implementation or profiler ownership.]** | **[Add commit, PR or run.]** |
-| Software Engineer / QA Lead | **[Confirm the code, fixture or defect this member worked on.]** | **[Add file lines or commit.]** |
+We verified the CPU baseline first, then implemented and tested the CUDA kernels. We applied what we learned in Labs 2 and 3 to profile the kernels and iterate on the mapping of CUDA threads to tracks. The Lonestar6 runs showed how much of the filter speedup carried through to the full tracker. Once CPU matching emerged as the bottleneck, we tested component grouping and separate matcher worker counts. [CPU fixtures](../../engine/tests/test_tracker.cpp) · [CUDA fixtures](../../engine/tests/test_hybrid_tracker.cpp) · [Design and performance log](../planning/performance-log.md)
 
-**Preston King (prk565)**
-
-| Role | What this member did | Evidence |
-|---|---|---|
-| Technical Lead / Architect | Component-based association integration is recorded under the repository account. **[Confirm individual role.]** | `8504895`, [matcher](../../engine/include/enkf/engine/matcher.hpp#L164). |
-| Project Manager | **[Add a milestone or coordination decision this member owned.]** | **[Add dated record.]** |
-| Concurrency Specialist / Performance Engineer | Ran Lonestar6 performance and correctness jobs and brought the results back for analysis. Worker-count and matcher A/B integration is recorded under the repository account. | `0b1fd39`, jobs 3618970 and 3625525. |
-| Software Engineer / QA Lead | Demo backend selector and its tests are recorded under the repository account. **[Confirm individual role.]** | `fac8a57`, [demo tests](../../gui/tests/test_demo.cpp). |
-
-**Grant Reeder (ghr388)**
-
-| Role | What this member did | Evidence |
-|---|---|---|
-| Technical Lead / Architect | **[Confirm the GUI, telemetry or other design this member led.]** | **[Add design note or change.]** |
-| Project Manager | **[Add a milestone or coordination decision this member owned.]** | **[Add dated record.]** |
-| Concurrency Specialist / Performance Engineer | **[Confirm which TACC jobs, profiles or analyses this member owned.]** | **[Add run or analysis references.]** |
-| Software Engineer / QA Lead | **[Confirm the UI code, tests, or fixes this member owned.]** | **[Add file lines or commit.]** |
-
-### 6.3 How we worked
-
-The visible history through `477cceb` contains 10 commits recorded under one account and no merge commits or local tags. It has no tracked GitHub Actions workflow. **[Confirm PR and review counts, CI, and how the team tracked issues and milestones.]**
+We used CPU validation, CUDA integration, and profiling as successive checkpoints. We reviewed revisions and Lonestar6 results together in VS Code Live Share, then Preston committed the team's changes directly to `main`. The history through `72c898d` contains 12 commits under his account and zero merge commits. The repository has no tracked GitHub Actions workflow. We ran correctness checks locally and in Lonestar6 batch jobs (§3).
 
 The first report-evidence job put `--synthetic` after the options, so the tracker rejected the input before profiling or final-workload sanitization began. We corrected the launch, verified argument parsing locally and collected the missing evidence in job 3625525. A small command-line smoke test before submission would have caught the error. [First job status](../../../3625476/report-evidence/status.tsv) · [Rerun status](../../../3625525/report-evidence/status.tsv)
 
-### 6.4 Retrospective
+### 6.3 Retrospective
 
-The strongest decision was running filter-only and end-to-end benchmarks side by side. The first could show a fast CUDA kernel, while the second revealed CPU association as the limit the user would experience. That changed the work we prioritized. Pairing matcher variants in the same job reduced comparisons across nodes, and the byte-identical output check gave us a way to test the algorithm change independently of speed.
+On Lonestar6 job 3610233 at 100,000 tracks, the three-repeat medians showed a 10.09× speedup for the resident GPU filter and a 1.07× speedup for the complete tracker. This illustrates Amdahl's law. Accelerating the filter can save only the time the tracker spends on filtering. We used the remaining time to tune CPU matching. Component grouping and separate worker counts improved full-tracker time, and the follow-up tuning produced smaller gains (§4.5). Next time, we would profile the full CPU pipeline earlier and budget time for the bottlenecks that emerge after GPU integration. [Benchmark summary](../../../3610233/comparison/tracker_summary.csv) · [Filter summary](../../../3610233/comparison/filter_summary.csv)
 
-Three changes would improve a repeat project. Define an accuracy metric and dataset at proposal time so a target like “70% less stutter” is testable. Record an exact commit for each submitted job so a teammate can reproduce a figure without guessing which source archive ran. Finally, make the final-config Nsight Systems trace and both sanitizer checks explicit milestones. That would catch toolchain problems and missing timing categories before report preparation.
+We would also define a temporal accuracy metric and dataset at proposal time, record an exact commit for each batch job, and schedule the final Nsight Systems trace and sanitizer checks before report preparation.
 
 ## 7. Reproducing our results
 
